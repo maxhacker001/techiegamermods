@@ -805,7 +805,6 @@
     try {
       const saved = localStorage.getItem("tgm-theme");
       if (saved === "dark" || saved === "light") chosen = saved;
-      else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) chosen = "dark";
     } catch (_) {}
     document.documentElement.dataset.theme = chosen;
     const button = $("#theme-toggle");
