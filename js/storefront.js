@@ -40,8 +40,10 @@
   const initials = name => String(name || "TG").replace(/\b(MOD|PREMIUM)\b/ig, "").trim().split(/\s+/).slice(0, 2).map(part => part[0] || "").join("").toUpperCase() || "TG";
 
   function safeExternalUrl(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "";
     try {
-      const url = new URL(String(value || ""), location.href);
+      const url = new URL(raw, location.href);
       return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
     } catch (_) {
       return "";
@@ -85,8 +87,10 @@
     const raw = String(value || "").trim();
     if (!raw) return "";
     if (/^https?:\/\//i.test(raw)) return safeExternalUrl(raw);
-    if (raw.startsWith("/media/") && window.TGMApi && window.TGMApi.base) return window.TGMApi.base + raw;
-    return raw.replace(/^\/+/, "");
+    const clean = raw.replace(/^\/+/, "");
+    const base = window.TGMApi && window.TGMApi.base ? window.TGMApi.base : "";
+    if (clean.startsWith("media/") && base) return base + "/" + clean;
+    return clean;
   }
 
   function normalizeLive(row) {

@@ -107,7 +107,7 @@ jobs:
       - name: Live GitHub Pages smoke test
         env:
           SITE_URL: https://maxhacker001.github.io/techiegamermods/
-          EXPECTED_ASSET_VERSION: 20261204-1
+          EXPECTED_ASSET_VERSION: 20261204-2
         run: |
           python - <<'PY'
           import os
