@@ -1,0 +1,76 @@
+name: Techie Gamer Mods Live Pages Smoke Test
+
+on:
+  workflow_run:
+    workflows:
+      - pages build and deployment
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout deployed revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Verify live GitHub Pages storefront
+        env:
+          SITE_URL: https://maxhacker001.github.io/techiegamermods/
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import urllib.request
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          required_paths = [
+              "css/style.css",
+              "js/pwa.js",
+              "js/api.js",
+              "js/storefront.js",
+          ]
+          versions = set()
+          for asset in required_paths:
+              match = re.search(re.escape(asset) + r'\?v=([^"\']+)', html)
+              if not match:
+                  raise SystemExit("Missing versioned asset reference: " + asset)
+              versions.add(match.group(1))
+
+          if len(versions) != 1:
+              raise SystemExit("Storefront assets do not share one cache version: " + ", ".join(sorted(versions)))
+
+          site = os.environ["SITE_URL"]
+          request = urllib.request.Request(site, headers={"User-Agent": "TGM-Storefront-Live-Audit/1.0"})
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  live_html = response.read().decode("utf-8", "replace")
+                  status = response.status
+          except (HTTPError, URLError, TimeoutError) as error:
+              raise SystemExit(f"Live GitHub Pages check failed: {error}")
+
+          if status != 200:
+              raise SystemExit(f"Live GitHub Pages returned HTTP {status}")
+
+          version = next(iter(versions))
+          missing = [asset + "?v=" + version for asset in required_paths if asset + "?v=" + version not in live_html]
+          if missing:
+              raise SystemExit("Live page is not yet serving the deployed assets: " + ", ".join(missing))
+
+          for marker in ('class="site-header"', 'class="mobile-nav"', 'id="app"'):
+              if marker not in live_html:
+                  raise SystemExit("Live storefront is missing required markup: " + marker)
+
+          print(f"Live GitHub Pages storefront smoke test passed: {site}")
+          print(f"HTTP {status}; deployed asset version {version} is live.")
+          PY
