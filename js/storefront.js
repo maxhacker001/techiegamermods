@@ -451,6 +451,21 @@
     return "<h2>Description</h2><div class=\"detail-prose\">" + renderDescription(app) + "</div>";
   }
 
+  function renderVideoTutorials(tutorials) {
+    const items = (tutorials || []).filter(item => item && item.title);
+    if (!items.length) return "";
+    return '<section class="catalog-section"><div class="section-heading"><div><h2>Video tutorials</h2><p>Guides published through the Techie Gamer Mods Admin CMS.</p></div></div><div class="guide-grid">' +
+      items.map(item => {
+        const video = safeExternalUrl(item.video_url);
+        const body = plain(item.body || "");
+        return '<article class="guide-card"><span class="guide-label">Admin tutorial</span><h3>' + esc(item.title) + '</h3>' +
+          (body ? '<p>' + esc(body.slice(0, 180)) + (body.length > 180 ? "…" : "") + '</p>' : '<p>Video tutorial and installation notes for this listing.</p>') +
+          (video ? '<a class="section-link" href="' + esc(video) + '" target="_blank" rel="noopener noreferrer">Watch video ' + icon("external") + '</a>' : '<span class="legacy-label">Video link not supplied</span>') +
+          '</article>';
+      }).join("") +
+      "</div></section>";
+  }
+
   function renderAppDetail(app, detail) {
     const versions = detail && Array.isArray(detail.versions) ? detail.versions : [];
     const files = detail && Array.isArray(detail.files) ? detail.files : [];
@@ -483,6 +498,7 @@
         '<button type="button" class="detail-tab' + (state.detailTab === entry[0] ? " active" : "") + '" role="tab" aria-selected="' + (state.detailTab === entry[0] ? "true" : "false") + '" data-detail-tab="' + entry[0] + '">' + entry[1] + "</button>"
       ).join("") + "</div>" +
       '<section class="detail-tab-panel" id="detail-tab-panel">' + renderTabsContent(state.detailTab, app, versions, files, detail) + "</section>" +
+      renderVideoTutorials(detail && detail.tutorials) +
       (detail && Array.isArray(detail.related_apps) && detail.related_apps.length ? '<section class="catalog-section"><div class="section-heading"><div><h2>Related listings</h2><p>Other entries in the same app or game category.</p></div></div><div class="related-grid">' +
         detail.related_apps.map(row => renderCard(normalizeLive(row))).join("") + "</div></section>" : "") +
       "</div>";
@@ -534,8 +550,16 @@
   }
 
   function renderGuides() {
-    return '<div class="page-shell"><div class="page-heading"><div class="breadcrumbs"><a href="#/">Home</a><span>/</span><span>Tutorials</span></div><h1>Modding guides & tutorials</h1><p>Practical Android package, compatibility and installation guidance.</p></div>' +
-      '<div class="guide-grid">' + state.guides.map(guideCard).join("") + "</div></div>";
+    const liveTutorials = state.apps.filter(item => item.category === "tutorials");
+    const liveCards = liveTutorials.map(item =>
+      '<a class="guide-card" href="#/app/' + encodeURIComponent(item.slug) + '">' +
+      '<span class="guide-label">Admin tutorial listing</span><h3>' + esc(item.name) + '</h3>' +
+      '<p>' + esc(plain(item.description || "Open this tutorial to view the video and notes published in Admin.").slice(0, 180)) + '</p>' +
+      '<div class="guide-meta"><span>' + esc(item.publisher || "Techie Gamer Mods") + '</span></div></a>'
+    ).join("");
+    const cards = state.guides.map(guideCard).join("") + liveCards;
+    return '<div class="page-shell"><div class="page-heading"><div class="breadcrumbs"><a href="#/">Home</a><span>/</span><span>Tutorials</span></div><h1>Modding guides & tutorials</h1><p>Practical Android package, compatibility and installation guidance, including tutorials published through Admin.</p></div>' +
+      (cards ? '<div class="guide-grid">' + cards + "</div>" : emptyInline("No guides or Admin tutorials have been published yet.")) + "</div>";
   }
 
   function renderGuide(slug) {
@@ -572,7 +596,7 @@
   }
 
   function setActiveNav(routeName) {
-    const name = routeName === "apps" || routeName === "games" || routeName === "tutorials" || routeName === "updates" ? routeName : routeName === "search" ? "home" : "home";
+    const name = routeName === "apps" || routeName === "games" || routeName === "tutorials" || routeName === "updates" ? routeName : routeName === "tutorial" ? "tutorials" : routeName === "search" ? "home" : "home";
     $$(".desktop-nav a").forEach(link => link.classList.toggle("active", link.dataset.nav === name));
     $$("[data-mobile-nav]").forEach(link => link.classList.toggle("active", link.dataset.mobileNav === name));
   }
@@ -610,7 +634,23 @@
       root.innerHTML = renderHome();
     }
     root.setAttribute("aria-busy", "false");
-    document.title = route.name === "home" ? "Techie Gamer Mods — Android Apps, Games & Guides" : document.title;
+    const pageTitles = {
+      home: "Techie Gamer Mods — Android Apps, Games & Guides",
+      apps: "App Mods | Techie Gamer Mods",
+      games: "Game Mods | Techie Gamer Mods",
+      tutorials: "Modding Guides & Tutorials | Techie Gamer Mods",
+      updates: "Latest Updates | Techie Gamer Mods",
+      search: "Search the Catalogue | Techie Gamer Mods",
+      request: "Request a Mod | Techie Gamer Mods",
+      report: "Report a Broken Link | Techie Gamer Mods",
+      install: "Android Installation Help | Techie Gamer Mods"
+    };
+    if (route.name === "tutorial" && route.slug) {
+      const guide = state.guides.find(item => item.slug === route.slug);
+      document.title = (guide ? guide.title : "Tutorial") + " | Techie Gamer Mods";
+    } else {
+      document.title = pageTitles[route.name] || "Techie Gamer Mods";
+    }
     if (route.name !== "search") window.scrollTo({ top: 0, behavior: "instant" });
   }
 
