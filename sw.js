@@ -1,71 +1,61 @@
-const CACHE_NAME = 'tgm-shell-v2';
+const CACHE_NAME = "tgm-storefront-20261204-1";
 const SHELL = [
-  './',
-  './index.html',
-  './app.html',
-  './download.html',
-  './tutorial.html',
-  './offline.html',
-  './manifest.json',
-  './css/style.css',
-  './js/data.js',
-  './js/main.js',
-  './js/download.js',
-  './js/security.js',
-  './js/pwa.js',
-  './images/logo.png'
+  "./",
+  "./index.html",
+  "./css/style.css?v=20261204-1",
+  "./js/site-config.js",
+  "./js/api.js?v=20261204-1",
+  "./js/storefront.js?v=20261204-1",
+  "./data/apps.json",
+  "./data/games.json",
+  "./data/tutorials.json",
+  "./manifest.json",
+  "./offline.html",
+  "./images/techie-gamer-icon.svg",
+  "./images/techie-gamer-icon.webp"
 ];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL))
-  );
-  self.skipWaiting();
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 
-self.addEventListener('activate', (event) => {
+self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      )
-    )
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => key.startsWith("tgm-") && key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-self.addEventListener('fetch', (event) => {
+self.addEventListener("fetch", event => {
   const request = event.request;
-
-  if (request.method !== 'GET') return;
-
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (url.pathname.includes("/admin/") || url.pathname.includes("/api/")) return;
 
-  if (request.mode === 'navigate') {
+  if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
+      fetch(request).then(response => {
+        if (response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          return response;
-        })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match('./offline.html')))
+          caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
+        }
+        return response;
+      }).catch(() => caches.match("./index.html").then(response => response || caches.match("./offline.html")))
     );
     return;
   }
 
   event.respondWith(
-    fetch(request)
-      .then((response) => {
-        if (response.ok) {
+    caches.match(request).then(cached => {
+      const network = fetch(request).then(response => {
+        if (response.ok && (url.pathname.includes("/css/") || url.pathname.includes("/js/") || url.pathname.includes("/data/") || url.pathname.includes("/images/"))) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
         }
         return response;
-      })
-      .catch(() => caches.match(request))
+      }).catch(() => cached);
+      return cached || network;
+    })
   );
 });

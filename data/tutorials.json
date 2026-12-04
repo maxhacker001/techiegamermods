@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "check-an-apk-before-installing",
+    "title": "How to check an APK before installing it",
+    "category": "Security basics",
+    "readingMinutes": 5,
+    "difficulty": "Beginner",
+    "excerpt": "A practical checklist for checking the source, file integrity, app identity and permissions before sideloading.",
+    "sections": [
+      {
+        "heading": "Start with the source",
+        "body": "Prefer a publisher's official store listing or a release page that clearly identifies the maintainer. Treat file mirrors, shortened links and re-upload channels as untrusted until you can establish where the package came from."
+      },
+      {
+        "heading": "Compare the package identity",
+        "body": "Check the app name and package name against the publisher's official listing. A familiar icon or display name is not proof that a package is genuine."
+      },
+      {
+        "heading": "Check the file record",
+        "body": "When a SHA-256 checksum is provided, calculate the checksum of the downloaded file and compare the two values exactly. A mismatch means the file is not the same byte-for-byte release."
+      },
+      {
+        "heading": "Review permissions and scan results",
+        "body": "Read the requested permissions and consider whether they make sense for the app's purpose. A clean result from one scanner does not guarantee a file is safe; keep device protections enabled and avoid installing packages you cannot verify."
+      }
+    ]
+  },
+  {
+    "slug": "install-apk-xapk-and-split-packages",
+    "title": "Installing APK, XAPK and split APK packages",
+    "category": "Installation guide",
+    "readingMinutes": 6,
+    "difficulty": "Beginner",
+    "excerpt": "Understand the difference between a single APK and bundled or split packages, then install using a trusted installer.",
+    "sections": [
+      {
+        "heading": "APK files",
+        "body": "An APK is a single Android application package. Open it with Android's package installer and review the app identity before confirming installation. Android may ask you to allow installs from the browser or file manager you used."
+      },
+      {
+        "heading": "XAPK and bundled packages",
+        "body": "Some releases bundle an APK with additional data or expansion files. An XAPK is not a special Android package format understood by every file manager, so use a reputable installer that clearly explains what it will install."
+      },
+      {
+        "heading": "Split APKs",
+        "body": "Split packages contain a base APK and one or more configuration splits, such as language, screen density or CPU architecture. All required splits must be installed together; installing only the base package can fail."
+      },
+      {
+        "heading": "Before opening the app",
+        "body": "Check that the package name and version match the listing. Keep a copy of your existing app data before replacing an installation, and do not remove an original app unless you understand whether the package signature allows an in-place update."
+      }
+    ]
+  },
+  {
+    "slug": "understand-android-cpu-architectures",
+    "title": "Understanding arm64-v8a, armeabi-v7a and Android versions",
+    "category": "Compatibility",
+    "readingMinutes": 4,
+    "difficulty": "Intermediate",
+    "excerpt": "Learn what CPU architecture and minimum Android requirements mean when choosing a release for your device.",
+    "sections": [
+      {
+        "heading": "arm64-v8a",
+        "body": "arm64-v8a is the 64-bit ARM application binary interface used by most modern Android phones. A 64-bit-only package will not install on a device that supports only 32-bit ARM applications."
+      },
+      {
+        "heading": "armeabi-v7a",
+        "body": "armeabi-v7a is the 32-bit ARM ABI. Some 64-bit Android devices also retain 32-bit compatibility, but support depends on the device firmware and the app package."
+      },
+      {
+        "heading": "Universal packages",
+        "body": "A universal APK may include multiple native libraries and can be larger than an architecture-specific build. Split packages can deliver only the variants needed for the device."
+      },
+      {
+        "heading": "Minimum Android version",
+        "body": "The minimum Android requirement indicates the oldest platform version the app declares support for. A device can meet the version requirement but still fail because of CPU architecture, missing libraries, signature conflicts or unsupported features."
+      }
+    ]
+  }
+]

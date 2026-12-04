@@ -1,0 +1,171 @@
+[
+  {
+    "slug": "capcut-mod",
+    "name": "CapCut MOD",
+    "publisher": "ByteDance Pte. Ltd.",
+    "genre": "Video Players & Editors",
+    "packageName": "com.lemon.lvoverseas",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.lemon.lvoverseas",
+    "icon": "images/capcut.png",
+    "legacyVersion": "12.3.0",
+    "legacySize": "78 MB",
+    "featureTag": "Pro tools listed",
+    "featureTags": [
+      "Pro tools",
+      "Premium effects",
+      "No watermark"
+    ],
+    "description": "A multi-track video editor with keyframe animation, templates, effects, transitions, voice-over, speed controls and chroma key. The former Techie Gamer Mods catalogue listed a Pro-unlocked build; no verified release file is attached to this archived entry.",
+    "screenshots": [
+      "images/screenshots/capcut1.png",
+      "images/screenshots/capcut2.png",
+      "images/screenshots/capcut3.png",
+      "images/screenshots/capcut4.png"
+    ],
+    "category": "apps",
+    "catalogOnly": true
+  },
+  {
+    "slug": "spotify-mod",
+    "name": "Spotify MOD",
+    "publisher": "Spotify AB",
+    "genre": "Music & Audio",
+    "packageName": "com.spotify.music",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.spotify.music",
+    "icon": "images/spotify.png",
+    "legacyVersion": "8.9.18",
+    "legacySize": "45 MB",
+    "featureTag": "Ad-free listening listed",
+    "featureTags": [
+      "Ad-free listening",
+      "Unlimited skips",
+      "On-demand playback"
+    ],
+    "description": "Music and podcast streaming with playlists, artist pages and personalised recommendations. The archived listing described premium-style listening features; no verified modified release file is attached.",
+    "screenshots": [
+      "images/screenshots/spotify1.png",
+      "images/screenshots/spotify2.png",
+      "images/screenshots/spotify3.png"
+    ],
+    "category": "apps",
+    "catalogOnly": true
+  },
+  {
+    "slug": "remini-mod",
+    "name": "Remini MOD",
+    "publisher": "Bending Spoons",
+    "genre": "Photo Editing",
+    "packageName": "com.remini.app",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.remini.app",
+    "icon": "images/remini.png",
+    "legacyVersion": "3.8.5",
+    "legacySize": "65 MB",
+    "featureTag": "Photo enhancement listed",
+    "featureTags": [
+      "HD enhancement",
+      "Batch processing",
+      "Ad-free claim"
+    ],
+    "description": "An AI-assisted photo enhancer focused on improving portraits and restoring older or low-resolution images. The archived catalogue described unlimited enhancement access; that claim is not independently verified.",
+    "category": "apps",
+    "catalogOnly": true
+  },
+  {
+    "slug": "alight-motion-mod",
+    "name": "Alight Motion MOD",
+    "publisher": "Alight Creative, Inc.",
+    "genre": "Video Editing",
+    "packageName": "com.alightcreative.motion",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.alightcreative.motion",
+    "icon": "images/alightmotion.png",
+    "legacyVersion": "5.0.0",
+    "legacySize": "100 MB",
+    "featureTag": "Pro effects listed",
+    "featureTags": [
+      "Keyframe animation",
+      "Premium effects",
+      "No watermark claim"
+    ],
+    "description": "Motion graphics and video editing with keyframes, vector tools, visual effects and XML project support. The former listing described Pro features; the archived record has no verified release attached.",
+    "category": "apps",
+    "catalogOnly": true
+  },
+  {
+    "slug": "kinemaster-mod",
+    "name": "KineMaster MOD",
+    "publisher": "KineMaster Corporation",
+    "genre": "Video Editing",
+    "packageName": "com.nexstreaming.app.kinemasterfree",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.nexstreaming.app.kinemasterfree",
+    "icon": "images/kinemaster.png",
+    "legacyVersion": "7.4.0",
+    "legacySize": "95 MB",
+    "featureTag": "Premium assets listed",
+    "featureTags": [
+      "Chroma key",
+      "Multi-layer editing",
+      "4K export"
+    ],
+    "description": "A mobile video editor with a multi-layer timeline, chroma key, audio tools, transitions and high-resolution export. The archived record described unlocked premium assets; no verified modified file is available here.",
+    "category": "apps",
+    "catalogOnly": true
+  },
+  {
+    "slug": "inshot-mod",
+    "name": "InShot MOD",
+    "publisher": "InShot Inc.",
+    "genre": "Video Editing",
+    "packageName": "com.camerasideas.instashot",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.camerasideas.instashot",
+    "icon": "images/inshot.png",
+    "legacyVersion": "2.0.0",
+    "legacySize": "70 MB",
+    "featureTag": "Pro filters listed",
+    "featureTags": [
+      "Pro filters",
+      "Premium effects",
+      "No watermark claim"
+    ],
+    "description": "A video and photo editor with filters, transitions, music, text, stickers and social-ready export tools. This is the original catalogue entry; check the live release record for current files and version data.",
+    "category": "apps",
+    "catalogOnly": true
+  },
+  {
+    "slug": "picsart-mod",
+    "name": "PicsArt MOD",
+    "publisher": "PicsArt Inc.",
+    "genre": "Photo & Video Editor",
+    "packageName": "com.picsart.studio",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.picsart.studio",
+    "icon": "images/picsart.png",
+    "legacyVersion": "25.0.0",
+    "featureTag": "Gold tools listed",
+    "featureTags": [
+      "Photo effects",
+      "Stickers and fonts",
+      "Background tools"
+    ],
+    "description": "A creative editing suite with photo effects, layers, masks, stickers, fonts and AI-assisted editing tools. The former listing described premium access; release availability must be checked separately.",
+    "category": "apps",
+    "catalogOnly": true
+  },
+  {
+    "slug": "truecaller-premium-mod",
+    "name": "Truecaller Premium MOD",
+    "publisher": "Truecaller",
+    "genre": "Communication",
+    "packageName": "com.truecaller",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.truecaller",
+    "icon": "images/truecaller.png",
+    "legacyVersion": "13.5.0",
+    "featureTag": "Caller ID tools listed",
+    "featureTags": [
+      "Caller ID",
+      "Spam protection",
+      "Ad-free claim"
+    ],
+    "description": "Caller identification, spam warnings and call management. The archived listing described premium-style features, but this entry does not have a verified modified release file.",
+    "category": "apps",
+    "catalogOnly": true
+  }
+]

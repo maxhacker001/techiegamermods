@@ -1,0 +1,168 @@
+[
+  {
+    "slug": "free-fire-mod",
+    "name": "Free Fire MOD",
+    "publisher": "Garena International",
+    "genre": "Action · Battle Royale",
+    "packageName": "com.dts.freefireth",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.dts.freefireth",
+    "icon": "images/freefire.png",
+    "legacyVersion": "1.104.1",
+    "legacySize": "650 MB",
+    "featureTag": "Resource unlock listed",
+    "featureTags": [
+      "Character access claim",
+      "Cosmetic unlock claim",
+      "Resource listing"
+    ],
+    "description": "A fast-paced battle royale shooter with short matches, character abilities and a broad collection of cosmetic items. This archived catalogue entry includes historical mod claims; no current release file or anti-ban guarantee is supplied.",
+    "screenshots": [
+      "images/screenshots/freefire1.png",
+      "images/screenshots/freefire2.png",
+      "images/screenshots/freefire3.png",
+      "images/screenshots/freefire4.png"
+    ],
+    "category": "games",
+    "catalogOnly": true
+  },
+  {
+    "slug": "pubg-mobile-mod",
+    "name": "PUBG Mobile MOD",
+    "publisher": "Level Infinite",
+    "genre": "Action · Battle Royale",
+    "packageName": "com.tencent.ig",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.tencent.ig",
+    "icon": "images/pubg.png",
+    "legacyVersion": "3.5.0",
+    "legacySize": "1.2 GB",
+    "featureTag": "Cosmetic unlock listed",
+    "featureTags": [
+      "Battle royale",
+      "Weapon cosmetics",
+      "Vehicle skins"
+    ],
+    "description": "A tactical battle royale game with large maps, squad play, vehicles, weapons and seasonal cosmetics. The old catalogue contains mod-related claims that are not verified for a currently available build.",
+    "screenshots": [
+      "images/screenshots/pubg1.png",
+      "images/screenshots/pubg2.png",
+      "images/screenshots/pubg3.png",
+      "images/screenshots/pubg4.png"
+    ],
+    "category": "games",
+    "catalogOnly": true
+  },
+  {
+    "slug": "mobile-legends-mod",
+    "name": "Mobile Legends MOD",
+    "publisher": "MOONTON",
+    "genre": "MOBA",
+    "packageName": "com.mobile.legends",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.mobile.legends",
+    "legacyVersion": "1.8.66",
+    "legacySize": "140 MB",
+    "featureTag": "Cosmetic access listed",
+    "featureTags": [
+      "5v5 MOBA",
+      "Hero collection",
+      "Cosmetic listing"
+    ],
+    "description": "A five-versus-five multiplayer battle arena with heroes, lanes, team roles and ranked matches. Archived mod descriptions are historical catalogue text and do not establish that a current modified build works.",
+    "category": "games",
+    "catalogOnly": true
+  },
+  {
+    "slug": "subway-surfers-mod",
+    "name": "Subway Surfers MOD",
+    "publisher": "SYBO Games",
+    "genre": "Endless Runner",
+    "packageName": "com.kiloo.subwaysurf",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf",
+    "legacyVersion": "3.25.0",
+    "legacySize": "170 MB",
+    "featureTag": "Coins and keys listed",
+    "featureTags": [
+      "Coin listing",
+      "Key listing",
+      "Character collection"
+    ],
+    "description": "An endless runner built around obstacle dodging, hoverboards, missions and character collections. The former catalogue listed coin and key modifications; no current file is attached to this archived record.",
+    "category": "games",
+    "catalogOnly": true
+  },
+  {
+    "slug": "candy-crush-saga-mod",
+    "name": "Candy Crush Saga MOD",
+    "publisher": "King",
+    "genre": "Puzzle",
+    "packageName": "com.king.candycrushsaga",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.king.candycrushsaga",
+    "legacyVersion": "1.290.0",
+    "legacySize": "90 MB",
+    "featureTag": "Lives and boosters listed",
+    "featureTags": [
+      "Puzzle levels",
+      "Boosters",
+      "Lives claim"
+    ],
+    "description": "A match-three puzzle game with level objectives, boosters and seasonal events. Historical catalogue notes describe modified lives and boosters, but there is no verified release file on this entry.",
+    "category": "games",
+    "catalogOnly": true
+  },
+  {
+    "slug": "clash-of-clans-mod",
+    "name": "Clash of Clans MOD",
+    "publisher": "Supercell",
+    "genre": "Strategy",
+    "packageName": "com.supercell.clashofclans",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.supercell.clashofclans",
+    "legacyVersion": "16.0.0",
+    "legacySize": "300 MB",
+    "featureTag": "Resource listing",
+    "featureTags": [
+      "Base building",
+      "Clan battles",
+      "Resource listing"
+    ],
+    "description": "A strategy game focused on building villages, training troops, joining clans and planning attacks. Legacy records mention resource changes, but no current modified package is verified here.",
+    "category": "games",
+    "catalogOnly": true
+  },
+  {
+    "slug": "roblox-mod",
+    "name": "Roblox MOD",
+    "publisher": "Roblox Corporation",
+    "genre": "Adventure · Sandbox",
+    "packageName": "com.roblox.client",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.roblox.client",
+    "legacyVersion": "2.644.704",
+    "legacySize": "150 MB",
+    "featureTag": "Legacy client listing",
+    "featureTags": [
+      "User-created worlds",
+      "Multiplayer",
+      "Avatar customisation"
+    ],
+    "description": "A platform for user-created games and experiences spanning adventure, role-playing, simulation and social play. The archived entry is retained for catalogue continuity; check the publisher listing for the supported client.",
+    "category": "games",
+    "catalogOnly": true
+  },
+  {
+    "slug": "call-of-duty-mobile-mod",
+    "name": "Call of Duty Mobile MOD",
+    "publisher": "Activision",
+    "genre": "FPS · Action",
+    "packageName": "com.activision.callofduty.shooter",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.activision.callofduty.shooter",
+    "legacyVersion": "1.0.45",
+    "legacySize": "2.5 GB",
+    "featureTag": "Legacy shooter listing",
+    "featureTags": [
+      "Multiplayer",
+      "Battle Royale",
+      "Weapon loadouts"
+    ],
+    "description": "A first-person shooter with multiplayer modes, a battle royale experience, weapon customisation and seasonal events. Historical mod claims are not a guarantee of compatibility or account safety.",
+    "category": "games",
+    "catalogOnly": true
+  }
+]
