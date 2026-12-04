@@ -552,7 +552,8 @@
     const links = window.TGM_CONTACT_LINKS || {};
     const href = safeExternalUrl(isRequest ? links.telegramChannel : links.whatsappCommunity) || "https://t.me/techiegamer10";
     const label = isRequest ? "Send a request on Telegram" : "Report through WhatsApp";
-    return '<div class="page-shell"><div class="guide-detail"><div class="breadcrumbs"><a href="#/">Home</a><span>/</span><span>' + esc(heading) + "</span></div><h1>" + esc(heading) + "</h1><p class=\"lead\">" + esc(description) + "</p><p class=\"detail-prose\">No request is automatically accepted or published. The catalogue is updated after each entry has been checked.</p><a class=\"button button-primary\" href=\"' + esc(href) + '\" target=\"_blank\" rel=\"noopener noreferrer">' + icon("message") + esc(label) + "</a></div></div>";
+    return '<div class="page-shell"><div class="guide-detail"><div class="breadcrumbs"><a href="#/">Home</a><span>/</span><span>' + esc(heading) + "</span></div><h1>" + esc(heading) + "</h1><p class=\"lead\">" + esc(description) + "</p><p class=\"detail-prose\">No request is automatically accepted or published. The catalogue is updated after each entry has been checked.</p>" +
+      '<a class="button button-primary" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + icon("message") + esc(label) + "</a></div></div>";
   }
 
   function renderInstall() {
