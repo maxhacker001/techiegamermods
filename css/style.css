@@ -483,3 +483,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.icon-fallback-text { display: grid; place-items: center; width: 100%; height: 100%; color: var(--text-soft); font-size: 15px; font-weight: 800; letter-spacing: -.04em; }
+.app-icon, .detail-icon { position: relative; }
+.app-icon > img, .detail-icon > img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
