@@ -271,20 +271,26 @@
   function renderDirectory(category, title, subtitle) {
     const list = category ? byCategory(category) : state.apps;
     const sorted = sortItems(list);
+    const hasPopularity = list.some(item => Number(item.downloads) > 0);
+    const hasRatings = list.some(item => Number(item.rating) > 0);
     const heading = title || (category === "games" ? "Game Mods" : category === "apps" ? "App Mods" : "Catalogue");
     const countLabel = sorted.length + (sorted.length === 1 ? " listing" : " listings");
     return '<div class="page-shell"><div class="page-heading"><div class="breadcrumbs"><a href="#/">Home</a><span>/</span><span>' + esc(heading) + "</span></div>" +
       "<h1>" + esc(heading) + "</h1><p>" + esc(subtitle || "Browse the catalogue and open a listing to see its release information.") + "</p></div>" +
       (state.quickFilter ? '<div class="notice">' + icon("filter") + "<div>Filter: <strong>" + esc(state.quickFilter) + '</strong> <button class="button button-secondary" type="button" data-clear-filter style="min-height:26px;padding:0 8px;margin-left:6px">Clear</button></div></div>' : "") +
       '<div class="listing-toolbar"><span class="listing-count">' + esc(countLabel) + "</span>" +
-      '<label class="sort-control">Sort by <select id="sort-listings"><option value="latest"' + (state.sort === "latest" ? " selected" : "") + '>Latest updated</option><option value="popular"' + (state.sort === "popular" ? " selected" : "") + '>Most popular</option><option value="rated"' + (state.sort === "rated" ? " selected" : "") + '>Highest rated</option></select></label></div>' +
+      '<label class="sort-control">Sort by <select id="sort-listings"><option value="latest"' + (state.sort === "latest" ? " selected" : "") + '>Latest updated</option><option value="popular"' + (state.sort === "popular" ? " selected" : "") + (!hasPopularity ? " disabled" : "") + '>Most popular' + (!hasPopularity ? " (data unavailable)" : "") + '</option><option value="rated"' + (state.sort === "rated" ? " selected" : "") + (!hasRatings ? " disabled" : "") + '>Highest rated' + (!hasRatings ? " (data unavailable)" : "") + '</option></select></label></div>' +
       '<div class="card-grid">' + (sorted.length ? sorted.map(renderCard).join("") : emptyInline("No listings match this selection.")) + "</div></div>";
   }
 
   function sortItems(items) {
     const copy = items.slice();
-    if (state.sort === "popular") return copy.sort((a, b) => (b.downloads || 0) - (a.downloads || 0) || a.name.localeCompare(b.name));
-    if (state.sort === "rated") return copy.sort((a, b) => (b.rating || 0) - (a.rating || 0) || a.name.localeCompare(b.name));
+    if (state.sort === "popular" && copy.some(item => Number(item.downloads) > 0)) {
+      return copy.sort((a, b) => (b.downloads || 0) - (a.downloads || 0) || a.name.localeCompare(b.name));
+    }
+    if (state.sort === "rated" && copy.some(item => Number(item.rating) > 0)) {
+      return copy.sort((a, b) => (b.rating || 0) - (a.rating || 0) || a.name.localeCompare(b.name));
+    }
     return copy.sort(dateSort);
   }
 
@@ -293,9 +299,10 @@
     if (!filter) return state.apps.slice();
     if (filter === "trending") return state.apps.slice().sort((a, b) => (b.downloads || 0) - (a.downloads || 0) || dateSort(a, b));
     if (filter === "editor's choice") return state.apps.filter(item => item.editorChoice === true);
-    if (filter === "no root") return state.apps.filter(item => (item.featureTags || []).some(tag => /no root/i.test(tag)));
-    if (filter === "premium unlocked") return state.apps.filter(item => /premium|pro unlocked|paid features/i.test((item.featureTags || []).join(" ") + " " + item.featureTag));
-    if (filter === "unlimited money") return state.apps.filter(item => /unlimited (money|coins|gems|diamonds|cash)|money|coins|gems|diamonds/i.test((item.featureTags || []).join(" ") + " " + item.featureTag));
+    const descriptions = item => norm([(item.featureTags || []).join(" "), item.featureTag, item.description].join(" "));
+    if (filter === "no root") return state.apps.filter(item => /no root/.test(descriptions(item)));
+    if (filter === "premium unlocked") return state.apps.filter(item => /premium|pro unlocked|paid features/.test(descriptions(item)));
+    if (filter === "unlimited money") return state.apps.filter(item => /unlimited (money|coins|gems|diamonds|cash)|money|coins|gems|diamonds/.test(descriptions(item)));
     return state.apps;
   }
 
@@ -306,9 +313,11 @@
   }
 
   function renderSearch() {
+    const hasPopularity = state.apps.some(item => Number(item.downloads) > 0);
+    const hasRatings = state.apps.some(item => Number(item.rating) > 0);
     return '<div class="page-shell"><div class="page-heading"><div class="breadcrumbs"><a href="#/">Home</a><span>/</span><span>Search</span></div><h1>Search the catalogue</h1><p>Search by app name, publisher, category or listed mod feature.</p></div>' +
       '<label class="hero-search" for="page-search"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><input id="page-search" type="search" placeholder="Try CapCut, Action, Pro unlocked…" value="' + esc(state.search) + '" autocomplete="off"></label>' +
-      '<div class="listing-toolbar"><span class="listing-count" id="search-count"></span><label class="sort-control">Sort by <select id="sort-listings"><option value="latest">Latest updated</option><option value="popular">Most popular</option><option value="rated">Highest rated</option></select></label></div>' +
+      '<div class="listing-toolbar"><span class="listing-count" id="search-count"></span><label class="sort-control">Sort by <select id="sort-listings"><option value="latest">Latest updated</option><option value="popular"' + (!hasPopularity ? " disabled" : "") + '>Most popular' + (!hasPopularity ? " (data unavailable)" : "") + '</option><option value="rated"' + (!hasRatings ? " disabled" : "") + '>Highest rated' + (!hasRatings ? " (data unavailable)" : "") + '</option></select></label></div>' +
       '<div class="card-grid" id="search-results"></div></div>';
   }
 
