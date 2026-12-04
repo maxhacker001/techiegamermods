@@ -1,4 +1,4 @@
-name: V2 Site Audit
+name: Techie Gamer Mods Storefront Audit
 
 on:
   push:
@@ -17,11 +17,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Audit V2 foundation
+      - name: Audit storefront and preserved Admin CMS
         run: |
           python - <<'PY'
           import json
-          import re
           from pathlib import Path
 
           root = Path(".")
@@ -30,103 +29,118 @@ jobs:
               "app.html",
               "download.html",
               "tutorial.html",
+              "css/style.css",
+              "js/site-config.js",
+              "js/api.js",
+              "js/pwa.js",
+              "js/storefront.js",
+              "data/apps.json",
+              "data/games.json",
+              "data/tutorials.json",
+              "admin/index.html",
+              "worker/src/index.js",
               "manifest.json",
               "sw.js",
               "offline.html",
-              "robots.txt",
-              "sitemap.xml",
-              "js/pwa.js",
           ]
-
-          missing = [p for p in required if not (root / p).exists()]
+          missing = [p for p in required if not (root / p).is_file()]
           if missing:
-              raise SystemExit("Missing V2 foundation files: " + ", ".join(missing))
+              raise SystemExit("Missing production files: " + ", ".join(missing))
 
           manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
           assert manifest["start_url"] == "./", "manifest start_url must be relative"
           assert manifest["scope"] == "./", "manifest scope must be relative"
 
-          for page in ("index.html", "app.html", "download.html", "tutorial.html"):
-              text = (root / page).read_text(encoding="utf-8")
-              if 'href="manifest.json"' not in text:
-                  print(f"::warning file={page}::manifest.json is not linked")
-              if 'js/pwa.js' not in text:
-                  print(f"::warning file={page}::PWA registration script is not linked")
+          apps = json.loads((root / "data/apps.json").read_text(encoding="utf-8"))
+          games = json.loads((root / "data/games.json").read_text(encoding="utf-8"))
+          guides = json.loads((root / "data/tutorials.json").read_text(encoding="utf-8"))
+          assert len(apps) + len(games) >= 12, "Expected at least 12 archived app/game catalogue records"
+          assert len(guides) >= 1, "At least one guide is required"
 
-          data = (root / "js/data.js").read_text(encoding="utf-8")
-          ids = re.findall(r'\bid\s*:\s*["\']([^"\']+)["\']', data)
-          duplicates = sorted({x for x in ids if ids.count(x) > 1})
-          if duplicates:
-              print("::warning::Duplicate catalog IDs remain: " + ", ".join(duplicates))
+          for item in apps + games:
+              assert item.get("slug") and item.get("name"), "Catalogue records need slug and name"
+              assert item.get("catalogOnly") is True, "Static legacy records must stay marked as archived"
+              serialized = json.dumps(item).lower()
+              if "example.com" in serialized or "your_" in serialized:
+                  raise SystemExit("Placeholder URL or token found in JSON catalogue record: " + item["slug"])
 
-          placeholders = len(re.findall(r'(?:example\\.com|YOUR_[A-Z0-9_]+)', data, flags=re.I))
-          if placeholders:
-              print(f"::warning::{placeholders} legacy placeholder URL/token references remain in js/data.js")
+          html = (root / "index.html").read_text(encoding="utf-8")
+          for expected in [
+              'class="site-header"',
+              'class="desktop-nav"',
+              'class="mobile-nav"',
+              'id="theme-toggle"',
+              'id="header-search"',
+              'id="app"',
+          ]:
+              if expected not in html:
+                  raise SystemExit("Missing storefront shell element: " + expected)
 
-          print("V2 foundation audit passed.")
+          if 'id="sidebar"' in html or 'id="menuToggle"' in html:
+              raise SystemExit("Retired duplicate drawer navigation is still present in the public shell")
+
+          print("Storefront file, data, navigation and Admin-preservation audit passed.")
           PY
-
 
       - name: JavaScript syntax
         run: |
-          node --check js/data.js
-          node --check js/main.js
-          node --check js/security.js
-          node --check js/pwa.js
+          node --check js/site-config.js
           node --check js/api.js
-          node --check js/live-catalog.js
+          node --check js/pwa.js
+          node --check js/storefront.js
           python - <<'PY'
           import re
+          import subprocess
           from pathlib import Path
-          for page in ("index.html","app.html","download.html","tutorial.html"):
+
+          for page in ("index.html", "app.html", "download.html", "tutorial.html"):
               html = Path(page).read_text(encoding="utf-8")
               scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.S|re.I)
               for i, script in enumerate(scripts, 1):
                   if not script.strip():
                       continue
-                  p=Path("/tmp") / (page.replace(".html","") + f"-inline-{i}.js")
-                  p.write_text(script, encoding="utf-8")
-                  # Each script block is checked independently, matching browser script boundaries.
-                  import subprocess
-                  subprocess.run(["node","--check",str(p)],check=True)
+                  path = Path("/tmp") / (page.replace(".html", "") + f"-inline-{i}.js")
+                  path.write_text(script, encoding="utf-8")
+                  subprocess.run(["node", "--check", str(path)], check=True)
           PY
 
       - name: Live GitHub Pages smoke test
         env:
           SITE_URL: https://maxhacker001.github.io/techiegamermods/
-          EXPECTED_ASSET_VERSION: 20261005-11
+          EXPECTED_ASSET_VERSION: 20261204-1
         run: |
           python - <<'PY'
-          import os, re, sys, urllib.request
+          import os
+          import urllib.request
           from urllib.error import HTTPError, URLError
 
-          site = os.environ['SITE_URL']
-          version = os.environ['EXPECTED_ASSET_VERSION']
-          req = urllib.request.Request(site, headers={'User-Agent':'TGM-Live-Audit/1.0'})
+          site = os.environ["SITE_URL"]
+          version = os.environ["EXPECTED_ASSET_VERSION"]
+          request = urllib.request.Request(site, headers={"User-Agent": "TGM-Storefront-Audit/1.0"})
           try:
-              with urllib.request.urlopen(req, timeout=30) as r:
-                  html = r.read().decode('utf-8', 'replace')
-                  code = r.status
-          except (HTTPError, URLError, TimeoutError) as e:
-              raise SystemExit(f'Live GitHub Pages check failed: {e}')
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  html = response.read().decode("utf-8", "replace")
+                  status = response.status
+          except (HTTPError, URLError, TimeoutError) as error:
+              raise SystemExit(f"Live GitHub Pages check failed: {error}")
 
-          if code != 200:
-              raise SystemExit(f'Live GitHub Pages returned HTTP {code}')
+          if status != 200:
+              raise SystemExit(f"Live GitHub Pages returned HTTP {status}")
 
           required = [
-              f'css/style.css?v={version}',
-              f'js/pwa.js?v={version}',
-              f'js/site-ui.js?v={version}',
-              f'js/live-catalog.js?v={version}',
-              f'js/home-sections.js?v={version}',
+              f"css/style.css?v={version}",
+              f"js/pwa.js?v={version}",
+              f"js/api.js?v={version}",
+              f"js/storefront.js?v={version}",
           ]
-          missing = [x for x in required if x not in html]
+          missing = [asset for asset in required if asset not in html]
           if missing:
-              raise SystemExit('Live GitHub Pages is serving an older HTML build. Missing: ' + ', '.join(missing))
+              raise SystemExit("Live page is serving an older build. Missing: " + ", ".join(missing))
 
-          if 'id="menuToggle"' not in html or 'id="sidebar"' not in html:
-              raise SystemExit('Live GitHub Pages is missing the drawer shell.')
+          for marker in ('class="site-header"', 'class="mobile-nav"', 'id="app"'):
+              if marker not in html:
+                  raise SystemExit("Live page is missing required storefront markup: " + marker)
 
-          print(f'Live GitHub Pages check passed: {site}')
-          print(f'HTTP {code}; expected frontend asset version {version} is live.')
+          print(f"Live GitHub Pages storefront check passed: {site}")
+          print(f"HTTP {status}; storefront asset set {version} is live.")
           PY
