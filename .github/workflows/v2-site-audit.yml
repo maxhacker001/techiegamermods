@@ -124,7 +124,7 @@ jobs:
           ]
           versions = set()
           for asset in assets:
-              match = re.search(re.escape(asset) + r"\\?v=([A-Za-z0-9._-]+)", local_html)
+              match = re.search(re.escape(asset) + r"\?v=([A-Za-z0-9._-]+)", local_html)
               if not match:
                   raise SystemExit("Missing versioned asset reference: " + asset)
               versions.add(match.group(1))
