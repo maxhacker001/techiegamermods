@@ -103,3 +103,60 @@ jobs:
                   path.write_text(script, encoding="utf-8")
                   subprocess.run(["node", "--check", str(path)], check=True)
           PY
+      - name: Wait for GitHub Pages and verify the live storefront
+        env:
+          SITE_URL: https://maxhacker001.github.io/techiegamermods/
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import time
+          import urllib.request
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+
+          local_html = Path("index.html").read_text(encoding="utf-8")
+          assets = [
+              "css/style.css",
+              "js/pwa.js",
+              "js/api.js",
+              "js/storefront.js",
+          ]
+          versions = set()
+          for asset in assets:
+              match = re.search(re.escape(asset) + r"\\?v=([A-Za-z0-9._-]+)", local_html)
+              if not match:
+                  raise SystemExit("Missing versioned asset reference: " + asset)
+              versions.add(match.group(1))
+
+          if len(versions) != 1:
+              raise SystemExit("Storefront assets do not share one cache version: " + ", ".join(sorted(versions)))
+
+          version = next(iter(versions))
+          site = os.environ["SITE_URL"]
+          last_error = "The public page has not served the expected asset version yet."
+
+          for attempt in range(1, 25):
+              try:
+                  request = urllib.request.Request(site, headers={"User-Agent": "TGM-Storefront-Live-Audit/1.0"})
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      live_html = response.read().decode("utf-8", "replace")
+                      status = response.status
+
+                  missing = [asset + "?v=" + version for asset in assets if asset + "?v=" + version not in live_html]
+                  shell_missing = [marker for marker in ('class="site-header"', 'class="mobile-nav"', 'id="app"') if marker not in live_html]
+
+                  if status == 200 and not missing and not shell_missing:
+                      print(f"Live GitHub Pages storefront smoke test passed: {site}")
+                      print(f"HTTP {status}; deployed asset version {version} is live.")
+                      raise SystemExit(0)
+
+                  last_error = "Live HTML is not yet current. Missing assets: " + ", ".join(missing) + "; missing shell markers: " + ", ".join(shell_missing)
+              except (HTTPError, URLError, TimeoutError) as error:
+                  last_error = str(error)
+
+              print(f"Attempt {attempt}/24: {last_error}")
+              time.sleep(10)
+
+          raise SystemExit("GitHub Pages did not serve the new storefront build within the validation window: " + last_error)
+          PY
