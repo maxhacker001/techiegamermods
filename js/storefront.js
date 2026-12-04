@@ -384,7 +384,12 @@
   }
 
   function fileForVersion(files, versionId) {
-    return (files || []).find(file => file.version_id === versionId && String(file.file_type || "").toLowerCase() === "apk") || null;
+    const candidates = (files || []).filter(file =>
+      file.version_id === versionId && ["apk", "xapk", "apks"].includes(String(file.file_type || "").toLowerCase())
+    );
+    return candidates.find(file => String(file.file_type).toLowerCase() === "apk") ||
+      candidates.find(file => String(file.file_type).toLowerCase() === "xapk") ||
+      candidates.find(file => String(file.file_type).toLowerCase() === "apks") || null;
   }
 
   function versionSize(version, files) {
@@ -436,7 +441,8 @@
       versions.map(version => {
         const file = fileForVersion(files, version.id);
         const size = versionSize(version, files);
-        const action = file ? '<button class="button button-secondary" type="button" data-download="' + esc(file.id) + '">Download</button>' : '<span>Not published</span>';
+        const fileLabel = file ? String(file.file_type || "file").toUpperCase() : "file";
+        const action = file ? '<button class="button button-secondary" type="button" data-download="' + esc(file.id) + '">Download ' + esc(fileLabel) + '</button>' : '<span>Not published</span>';
         return "<tr><td>v" + esc(version.version_name) + "</td><td>" + esc(formatDate(version.updated_at || version.created_at) || "—") + "</td><td>" + esc(size || "—") + "</td><td>" + action + "</td></tr>";
       }).join("") + "</tbody></table></div>";
   }
@@ -484,7 +490,7 @@
     const notice = isLegacy(app) ? '<div class="notice">' + icon("shield") + '<div><strong>Archived listing.</strong> The version and size shown here are retained from the previous catalogue and have not been verified as a current release. This page will show a download button only after a release file is published in Admin.</div></div>' : "";
     const titleVersion = latest ? "v" + latest.version_name : app.version ? "v" + app.version : "";
     const action = latestFile
-      ? '<button class="button button-primary button-wide" type="button" data-download="' + esc(latestFile.id) + '">' + icon("download") + "Download APK (" + esc(bytesLabel(latestFile.bytes)) + ")</button>"
+      ? '<button class="button button-primary button-wide" type="button" data-download="' + esc(latestFile.id) + '">' + icon("download") + "Download " + esc(String(latestFile.file_type || "APK").toUpperCase()) + " (" + esc(bytesLabel(latestFile.bytes)) + ")</button>"
       : '<button class="button button-secondary button-wide" type="button" disabled> No published APK file </button>';
     const official = safeExternalUrl(app.play_store_url || app.officialUrl);
     state.downloadFiles = new Map();
