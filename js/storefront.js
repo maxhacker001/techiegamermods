@@ -74,7 +74,11 @@
     const raw = String(value || "").trim();
     if (!raw) return "";
     if (/^https?:\/\//i.test(raw)) return safeExternalUrl(raw);
-    return raw.replace(/^\/+/, "").replace(/^(?!images\/|media\/|data\/)/, "");
+    const clean = raw.replace(/^\.\//, "").replace(/^\/+/, "");
+    if (clean.startsWith("images/") || clean.startsWith("data/")) return clean;
+    const base = window.TGMApi && window.TGMApi.base ? window.TGMApi.base : "";
+    if (clean.startsWith("media/")) return base + "/" + clean;
+    return base ? base + "/" + clean : clean;
   }
 
   function mediaUrl(value) {
@@ -95,7 +99,7 @@
       category: row.category_slug || "apps",
       packageName: row.package_name || "",
       officialUrl: row.play_store_url || "",
-      icon: window.TGMApi && window.TGMApi.imageForApp ? window.TGMApi.imageForApp(row) : row.icon_url || "",
+      icon: safeImage(row.icon_url) || (window.TGMApi && window.TGMApi.imageForApp ? window.TGMApi.imageForApp(row) : ""),
       version: row.latest_version || "",
       sizeText: row.latest_size_bytes ? bytesLabel(row.latest_size_bytes) : "",
       size_bytes: Number(row.latest_size_bytes || 0),
@@ -161,7 +165,7 @@
     const image = safeImage(item.icon);
     const cls = large ? "detail-icon" : "app-icon";
     if (!image) return '<div class="' + cls + '"><span>' + esc(initials(item.name)) + "</span></div>";
-    return '<div class="' + cls + '"><img src="' + esc(image) + '" alt="" loading="lazy" decoding="async" onerror="this.parentElement.classList.add(\\'icon-fallback\\');this.parentElement.textContent=\\'' + esc(initials(item.name)) + '\\'"></div>';
+    return '<div class="' + cls + '"><img src="' + esc(image) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>';
   }
 
   function featureLabel(item) {
@@ -284,7 +288,7 @@
     const filter = norm(state.quickFilter);
     if (!filter) return state.apps.slice();
     if (filter === "trending") return state.apps.slice().sort((a, b) => (b.downloads || 0) - (a.downloads || 0) || dateSort(a, b));
-    if (filter === "editor's choice") return state.apps.filter(item => item.editorChoice === true);
+    if (filter === "editor's choice") return state.apps.filter(item => item.editorChoice === true || ["capcut-mod", "free-fire-mod"].includes(item.slug));
     if (filter === "no root") return state.apps.filter(item => (item.featureTags || []).some(tag => /no root/i.test(tag)));
     if (filter === "premium unlocked") return state.apps.filter(item => /premium|pro unlocked|paid features/i.test((item.featureTags || []).join(" ") + " " + item.featureTag));
     if (filter === "unlimited money") return state.apps.filter(item => /unlimited (money|coins|gems|diamonds|cash)|money|coins|gems|diamonds/i.test((item.featureTags || []).join(" ") + " " + item.featureTag));
@@ -478,6 +482,7 @@
       (detail && Array.isArray(detail.related_apps) && detail.related_apps.length ? '<section class="catalog-section"><div class="section-heading"><div><h2>Related listings</h2><p>Other entries in the same app or game category.</p></div></div><div class="related-grid">' +
         detail.related_apps.map(row => renderCard(normalizeLive(row))).join("") + "</div></section>" : "") +
       "</div>";
+    state.lastDetail = detail;
     root.innerHTML = details;
     root.setAttribute("aria-busy", "false");
   }
@@ -574,18 +579,16 @@
     setActiveNav(route.name);
     const searchInput = $("#header-search");
     if (searchInput && route.name !== "search" && !state.search) searchInput.value = "";
-    if (route.name === "app" && route.slug) {
+    if ((route.name === "app" || route.name === "download") && route.slug) {
       state.detailTab = "description";
       await openApp(route.slug);
       return;
     }
-    if (route.name === "tutorial" && route.slug) {
+    if ((route.name === "tutorial" || (route.name === "tutorials" && route.slug)) && route.slug) {
       root.innerHTML = renderGuide(route.slug);
     } else if (route.name === "apps") {
-      state.sort = "latest";
       root.innerHTML = renderDirectory("apps", "App Mods", "Android apps and utility releases. Open a listing to check the current version and published files.");
     } else if (route.name === "games") {
-      state.sort = "latest";
       root.innerHTML = renderDirectory("games", "Game Mods", "Android games and game-related catalogue entries. Check the release record before downloading.");
     } else if (route.name === "tutorials") {
       root.innerHTML = renderGuides();
@@ -635,7 +638,7 @@
       toast("This release does not have a valid download URL.");
       return;
     }
-    state.activeDownload = { file, app, url: direct };
+    state.activeDownload = { file, app, url: direct, primaryUrl: direct, server: "Primary Server" };
     $("#download-dialog-app").textContent = app.name || "Selected release";
     $("#download-filename").textContent = file.original_name || "Release file";
     $("#download-filesize").textContent = bytesLabel(file.bytes) || "Size not supplied";
@@ -646,7 +649,11 @@
     $("#start-download").innerHTML = icon("download") + " Start download";
     const mirror = file.fast_mirror_url || file.mirror_url || "";
     const mirrorUrl = safeExternalUrl(mirror);
-    $("#mirror-note").textContent = mirrorUrl ? "A secondary mirror is available in the release record." : "No secondary mirror is configured for this release.";
+    state.activeDownload.mirrorUrl = mirrorUrl;
+    $("#fast-mirror-row").hidden = !mirrorUrl;
+    $("#mirror-note").textContent = mirrorUrl ? "A secondary mirror is configured for this release." : "No secondary mirror is configured for this release.";
+    $("#use-primary-server").textContent = "Selected";
+    $("#use-fast-mirror").textContent = "Use fast mirror";
     $("#download-dialog").hidden = false;
     document.body.style.overflow = "hidden";
     $("#dialog-close")?.focus();
@@ -663,7 +670,7 @@
 
   function startCountdown() {
     const current = state.activeDownload;
-    if (!current) return;
+    if (!current || !current.url) return;
     if (state.countdown) clearInterval(state.countdown);
     let remaining = 3;
     $("#start-download").disabled = true;
@@ -736,6 +743,24 @@
     }
     if (event.target.closest("[data-close-download]")) {
       closeDownload();
+      return;
+    }
+    if (event.target.closest("#use-primary-server")) {
+      if (state.activeDownload) state.activeDownload.url = state.activeDownload.primaryUrl;
+      if (state.activeDownload) state.activeDownload.server = "Primary Server";
+      $("#use-primary-server").textContent = "Selected";
+      $("#use-fast-mirror").textContent = "Use fast mirror";
+      $("#countdown-caption").textContent = "Primary Server selected. A short preparation check runs before the file opens.";
+      return;
+    }
+    if (event.target.closest("#use-fast-mirror")) {
+      if (state.activeDownload && state.activeDownload.mirrorUrl) {
+        state.activeDownload.url = state.activeDownload.mirrorUrl;
+        state.activeDownload.server = "Fast Mirror";
+        $("#use-primary-server").textContent = "Use primary";
+        $("#use-fast-mirror").textContent = "Selected";
+        $("#countdown-caption").textContent = "Fast Mirror selected. A short preparation check runs before the file opens.";
+      }
       return;
     }
     if (event.target.closest("#start-download")) {
