@@ -1,11 +1,11 @@
-const CACHE_NAME = "tgm-storefront-20261204-2";
+const CACHE_NAME = "tgm-storefront-20261204-3";
 const SHELL = [
   "./",
   "./index.html",
-  "./css/style.css?v=20261204-2",
+  "./css/style.css?v=20261204-3",
   "./js/site-config.js",
-  "./js/api.js?v=20261204-2",
-  "./js/storefront.js?v=20261204-2",
+  "./js/api.js?v=20261204-3",
+  "./js/storefront.js?v=20261204-3",
   "./data/apps.json",
   "./data/games.json",
   "./data/tutorials.json",

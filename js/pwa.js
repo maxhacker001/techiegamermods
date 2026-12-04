@@ -1,8 +1,8 @@
 (() => {
   if (!('serviceWorker' in navigator)) return;
 
-  const SW_URL = './sw.js?v=20261204-2';
-  const CLEAN_KEY = 'tgm-sw-clean-20261204-2';
+  const SW_URL = './sw.js?v=20261204-3';
+  const CLEAN_KEY = 'tgm-sw-clean-20261204-3';
 
   window.addEventListener('load', () => {
     const cleanLegacy = async () => {
