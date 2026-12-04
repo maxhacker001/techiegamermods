@@ -263,7 +263,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .detail-meta-item span { display: block; color: var(--text-faint); font-size: 10px; }
 .detail-meta-item strong { display: block; overflow-wrap: anywhere; margin-top: 3px; color: var(--text); font: 600 11px var(--mono); }
 .mod-info-panel { margin: 15px 0; padding: 16px 18px; border: 1px solid rgba(16, 185, 129, .36); border-left: 3px solid var(--accent); border-radius: 12px; background: var(--accent-soft); color: var(--text); }
-.mod-info-panel h2 { margin: 0 0 8px; color: var(--accent-strong); font-size: 14px; }
+.mod-info-panel h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--accent-strong); font-size: 14px; }
+.feature-source { padding: 3px 6px; border: 1px solid rgba(16, 185, 129, .25); border-radius: 5px; color: var(--text-faint); font-size: 9px; font-weight: 650; letter-spacing: 0; }
+.server-select { min-height: 30px; padding: 0 10px; font-size: 10px; white-space: nowrap; }
+.fast-mirror-row { border-top: 1px solid var(--border); }
 .feature-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
 .feature-list li { padding: 5px 8px; border: 1px solid rgba(16, 185, 129, .24); border-radius: 7px; background: var(--surface); color: var(--text-soft); font-size: 11px; }
 .integrity-panel { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 14px 0 20px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); }
