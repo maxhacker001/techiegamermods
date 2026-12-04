@@ -165,7 +165,7 @@
     const image = safeImage(item.icon);
     const cls = large ? "detail-icon" : "app-icon";
     if (!image) return '<div class="' + cls + '"><span>' + esc(initials(item.name)) + "</span></div>";
-    return '<div class="' + cls + '"><img src="' + esc(image) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>';
+    return '<div class="' + cls + '"><span class="icon-fallback-text">' + esc(initials(item.name)) + '</span><img src="' + esc(image) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>';
   }
 
   function featureLabel(item) {
