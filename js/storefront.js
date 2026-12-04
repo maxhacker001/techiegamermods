@@ -292,7 +292,7 @@
     const filter = norm(state.quickFilter);
     if (!filter) return state.apps.slice();
     if (filter === "trending") return state.apps.slice().sort((a, b) => (b.downloads || 0) - (a.downloads || 0) || dateSort(a, b));
-    if (filter === "editor's choice") return state.apps.filter(item => item.editorChoice === true || ["capcut-mod", "free-fire-mod"].includes(item.slug));
+    if (filter === "editor's choice") return state.apps.filter(item => item.editorChoice === true);
     if (filter === "no root") return state.apps.filter(item => (item.featureTags || []).some(tag => /no root/i.test(tag)));
     if (filter === "premium unlocked") return state.apps.filter(item => /premium|pro unlocked|paid features/i.test((item.featureTags || []).join(" ") + " " + item.featureTag));
     if (filter === "unlimited money") return state.apps.filter(item => /unlimited (money|coins|gems|diamonds|cash)|money|coins|gems|diamonds/i.test((item.featureTags || []).join(" ") + " " + item.featureTag));
@@ -361,7 +361,7 @@
   }
 
   function renderDescription(item) {
-    if (item.description && !item.catalogOnly) return safeDescriptionHtml(item.description);
+    if (item.description) return safeDescriptionHtml(item.description);
     const lines = String(item.description || "").split(/\n+/).map(plain).filter(Boolean);
     if (lines.length) return lines.map(line => "<p>" + esc(line) + "</p>").join("");
     return "<p>Detailed description has not been supplied for this listing.</p>";
