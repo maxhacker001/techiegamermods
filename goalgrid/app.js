@@ -180,6 +180,7 @@ async function refreshFixtures() {
 }
 
 function renderResults(data) {
+  state.analysis = data;
   $("#results").classList.remove("hidden");
   $("#overview").textContent = data.overview || "The shortlist is based on recent results for both teams.";
   $("#result-meta").textContent = data.matchesChecked + " matches and " + data.teamsChecked + " team histories checked.";
@@ -292,10 +293,4 @@ $("#build").addEventListener("click", () => void buildShortlist());
 $("#copy").addEventListener("click", () => {
   if (state.analysis) void copyShortlist();
 });
-const originalRenderResults = renderResults;
-const renderResultsWithState = (data) => {
-  state.analysis = data;
-  originalRenderResults(data);
-};
-renderResults = renderResultsWithState;
 void refreshFixtures();
