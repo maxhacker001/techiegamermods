@@ -20,8 +20,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check Worker syntax
-        run: node --check worker/src/index.js
+      - name: Check Worker and GoalGrid syntax
+        run: |
+          node --check worker/src/index.js
+          node --check worker/src/goalgrid.js
+          node --check goalgrid/app.js
 
       - name: Check configuration placeholders
         run: |
