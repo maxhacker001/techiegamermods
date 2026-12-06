@@ -1,3 +1,5 @@
+import { handleGoalGrid } from "./goalgrid.js";
+
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
   "cache-control": "no-store"
@@ -1493,6 +1495,10 @@ export default {
     const path = url.pathname.replace(/\/+$/, "") || "/";
 
     try {
+      if (path.startsWith("/api/goalgrid/")) {
+        return handleGoalGrid(request, env, json);
+      }
+
       if (path === "/api/health" && request.method === "GET") {
         return json({ ok: true, service: "techie-gamer-mods-api", version: "v2" }, 200, env);
       }
