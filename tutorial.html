@@ -1,12 +1,360 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Opening guides | Techie Gamer Mods</title></head>
+<head>
+  <meta charset="UTF-8">
+  <title>Tutorial | Techie Gamer Mods</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Techie Gamer Mods tutorial guides for Android app and game modding workflows.">
+  <meta name="robots" content="index,follow">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b0f0c">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
 <body>
-  <p>Opening guides…</p>
-  <script>
-    const params = new URLSearchParams(location.search);
-    const slug = params.get("slug") || params.get("id");
-    location.replace("./#/tutorials" + (slug ? "/" + encodeURIComponent(slug) : ""));
-  </script>
+
+<!-- MATRIX RAIN -->
+<canvas id="matrix-canvas"></canvas>
+
+<!-- HAMBURGER BUTTON -->
+<div id="menuToggle">≡</div>
+
+<!-- SIDEBAR DRAWER -->
+<div id="sidebar">
+  <a href="index.html" class="sidebar-item home">🏠 Home</a>
+  <a href="index.html#apps" class="sidebar-item apps">📱 App Mods</a>
+  <a href="index.html#games" class="sidebar-item games">🎮 Game Mods</a>
+  <a href="index.html#tutorials" class="sidebar-item tutorials">🔧 Modding Tutorials</a>
+  <a href="index.html#blog" class="sidebar-item blog">📝 Blog</a>
+  <a href="index.html#faq" class="sidebar-item faq">❓ FAQ</a>
+  <a href="#" class="sidebar-item mode-toggle">
+    <span id="modeText">☀ Light Mode</span>
+  </a>
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay"></div>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <img src="images/logo.png" style="height:28px">
+      <span>TECHIE GAMER MODS</span>
+    </div>
+  </div>
+</header>
+
+<div class="app-page">
+
+  <div class="app-header">
+    <img id="appImage" src="images/logo.png" alt="Tutorial Icon">
+    <div>
+      <h1 id="appName">Loading...</h1>
+      <div class="meta">
+        <span id="appVersion">2025</span> • Tutorial Guide
+      </div>
+    </div>
+  </div>
+  
+  <div class="warning-box">
+    <strong>📌 Guide</strong><br><br>
+    Full step-by-step tutorial in the video below.
+  </div>
+
+  <div class="info-box">
+    <div><strong>Version</strong><br><span id="appVersion2">2025</span></div>
+    <div><strong>Updated</strong><br>December 2025</div>
+    <div><strong>Requires</strong><br>Android 5.0+</div>
+  </div>
+
+  <div class="features-box">
+    <h3 style="color:var(--neon); margin-bottom:10px;">📋 Video Outline</h3>
+    <ul id="features"></ul>
+  </div>
+
+  <!-- Screenshots Gallery -->
+  <div class="screenshots-section" style="margin:30px 0;">
+    <h3 style="color:var(--neon); margin-bottom:15px; text-align:center;">📸 Screenshots</h3>
+    <div class="grid" id="screenshotsGrid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px;">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+
+  <div class="trust-box">
+    <span>✓ Verified Steps</span>
+    <span>✓ Beginner Friendly</span>
+    <span>✓ Updated 2025</span>
+    <span>✓ No Root Needed</span>
+  </div>
+
+  <!-- BIG YOUTUBE BUTTON WITH COUNTDOWN -->
+  <div style="text-align:center; margin:40px 0;">
+    <button class="download-btn" id="youtubeBtn" style="background:var(--neon); color:black; font-size:18px; padding:18px;">
+      📺 Watch Tutorial on YouTube
+    </button>
+  </div>
+
+  <div class="ad-slot">
+    <span>— Advertisement —</span>
+    <div class="ad-box">Your ad here (728x90)</div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="margin:20px 0; font-size:14px;">
+    <div style="margin-bottom:8px;">
+      <span style="color:var(--neon); font-weight:700;">Total Downloads:</span>
+      <span style="color:white; font-size:20px; font-weight:800; margin-left:8px;">1,234,567</span>
+    </div>
+    <div>
+      <span style="color:var(--neon); font-weight:700;">Active Users:</span>
+      <span style="color:white; font-size:20px; font-weight:800; margin-left:8px;">8,901</span>
+    </div>
+  </div>
+  © 2026 TECHIE GAMER MODS • Clean • Safe • Hacker-Styled
+</footer>
+
+<script src="js/pwa.js"></script>
+<script src="js/site-config.js"></script>
+<script src="js/api.js?v=20261006-2"></script>
+<script src="js/data.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    if (window.TGM_LIVE_READY) {
+      try { await window.TGM_LIVE_READY; } catch (_) {}
+    }
+    const params = new URLSearchParams(window.location.search);
+    const tutorialId = params.get("id");
+    const fail = (title, message) => {
+      document.getElementById("appName").textContent = title;
+      document.getElementById("appVersion").textContent = "";
+      document.getElementById("appVersion2").textContent = "";
+      document.getElementById("features").innerHTML =
+        "<li>" + message + "</li>";
+      document.getElementById("screenshotsGrid").innerHTML = "";
+      document.getElementById("youtubeBtn").style.display = "none";
+    };
+
+    if (!tutorialId) {
+      fail("No tutorial selected", "Open a tutorial from the catalog to view the guide.");
+      return;
+    }
+
+    const tutorial = apps.find(a => a.id === tutorialId);
+    if (!tutorial) {
+      fail("Tutorial not found", "That tutorial is not in the current catalog.");
+      return;
+    }
+
+    document.getElementById("appImage").src = tutorial.image;
+    document.getElementById("appName").textContent = tutorial.name;
+    document.getElementById("appVersion").textContent = tutorial.version;
+    document.getElementById("appVersion2").textContent = tutorial.version;
+
+    const featuresList = document.getElementById("features");
+    featuresList.innerHTML = "";
+    tutorial.features.forEach(f => featuresList.innerHTML += `<li>${f}</li>`);
+
+    // Screenshots
+    const screenshotsGrid = document.getElementById("screenshotsGrid");
+    const currentScreenshots = tutorial.screenshots || [];
+
+    if (currentScreenshots.length > 0) {
+      currentScreenshots.forEach((src, index) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = "Screenshot " + (index + 1);
+        img.style.width = '100%';
+        img.style.height = 'auto';
+        img.style.borderRadius = '8px';
+        img.style.border = '1px solid rgba(0,255,156,.3)';
+        img.style.cursor = 'pointer';
+        img.onclick = () => openLightbox(index);
+        img.onerror = () => img.src = 'images/logo.png';
+        screenshotsGrid.appendChild(img);
+      });
+    } else {
+      screenshotsGrid.innerHTML = "<p style='grid-column:1/-1; text-align:center; color:var(--muted);'>No screenshots yet</p>";
+    }
+
+    // YouTube button with countdown
+    const youtubeBtn = document.getElementById("youtubeBtn");
+    if (tutorial.youtube) {
+      youtubeBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        youtubeBtn.textContent = "Redirecting to video... 3";
+        youtubeBtn.disabled = true;
+
+        let count = 2;
+        const interval = setInterval(() => {
+          youtubeBtn.textContent = `Redirecting to video... ${count}`;
+          count--;
+          if (count < 0) {
+            clearInterval(interval);
+            window.open(tutorial.youtube, "_blank");
+          }
+        }, 1000);
+      });
+    }
+
+    // LIGHTBOX
+    const lightbox = document.createElement('div');
+    lightbox.id = 'lightbox';
+    lightbox.style.display = 'none';
+    lightbox.style.position = 'fixed';
+    lightbox.style.top = '0';
+    lightbox.style.left = '0';
+    lightbox.style.width = '100%';
+    lightbox.style.height = '100%';
+    lightbox.style.background = 'rgba(0,0,0,0.95)';
+    lightbox.style.zIndex = '9999';
+    lightbox.style.justifyContent = 'center';
+    lightbox.style.alignItems = 'center';
+    lightbox.style.flexDirection = 'column';
+
+    const lightboxClose = document.createElement('span');
+    lightboxClose.textContent = '×';
+    lightboxClose.style.position = 'absolute';
+    lightboxClose.style.top = '20px';
+    lightboxClose.style.right = '30px';
+    lightboxClose.style.color = 'white';
+    lightboxClose.style.fontSize = '40px';
+    lightboxClose.style.cursor = 'pointer';
+
+    const lightboxPrev = document.createElement('span');
+    lightboxPrev.textContent = '‹';
+    lightboxPrev.style.position = 'absolute';
+    lightboxPrev.style.left = '20px';
+    lightboxPrev.style.top = '50%';
+    lightboxPrev.style.transform = 'translateY(-50%)';
+    lightboxPrev.style.color = 'white';
+    lightboxPrev.style.fontSize = '50px';
+    lightboxPrev.style.cursor = 'pointer';
+
+    const lightboxNext = document.createElement('span');
+    lightboxNext.textContent = '›';
+    lightboxNext.style.position = 'absolute';
+    lightboxNext.style.right = '20px';
+    lightboxNext.style.top = '50%';
+    lightboxNext.style.transform = 'translateY(-50%)';
+    lightboxNext.style.color = 'white';
+    lightboxNext.style.fontSize = '50px';
+    lightboxNext.style.cursor = 'pointer';
+
+    const lightboxImg = document.createElement('img');
+    lightboxImg.style.maxWidth = '95%';
+    lightboxImg.style.maxHeight = '80vh';
+    lightboxImg.style.borderRadius = '10px';
+    lightboxImg.style.boxShadow = '0 0 30px rgba(0,255,156,0.8)';
+
+    lightbox.appendChild(lightboxClose);
+    lightbox.appendChild(lightboxPrev);
+    lightbox.appendChild(lightboxNext);
+    lightbox.appendChild(lightboxImg);
+    document.body.appendChild(lightbox);
+
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+      currentIndex = index;
+      lightboxImg.src = currentScreenshots[currentIndex];
+      lightbox.style.display = 'flex';
+    }
+
+    function closeLightbox() {
+      lightbox.style.display = 'none';
+    }
+
+    function showPrev() {
+      currentIndex = (currentIndex - 1 + currentScreenshots.length) % currentScreenshots.length;
+      lightboxImg.src = currentScreenshots[currentIndex];
+    }
+
+    function showNext() {
+      currentIndex = (currentIndex + 1) % currentScreenshots.length;
+      lightboxImg.src = currentScreenshots[currentIndex];
+    }
+
+    lightboxClose.onclick = closeLightbox;
+    lightbox.onclick = (e) => {
+      if (e.target === lightbox) closeLightbox();
+    };
+    lightboxPrev.onclick = showPrev;
+    lightboxNext.onclick = showNext;
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.style.display === 'flex') {
+        if (e.key === 'ArrowLeft') showPrev();
+        if (e.key === 'ArrowRight') showNext();
+        if (e.key === 'Escape') closeLightbox();
+      }
+    });
+
+    // DRAWER
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    menuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('open');
+    });
+
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+    });
+  });
+</script>
+
+<!-- MATRIX RAIN SCRIPT -->
+<script>
+  const canvas = document.getElementById('matrix-canvas');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#\( %^&*()*&^%# \)@!~";
+  const matrixArray = matrix.split("");
+
+  let fontSize = 14;
+  let columns = canvas.width / fontSize;
+
+  const drops = [];
+  for (let x = 0; x < columns; x++) {
+    drops[x] = 1;
+  }
+
+  function draw() {
+    ctx.fillStyle = 'rgba(11, 15, 12, 0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = '#00ff9c';
+    ctx.font = fontSize + 'px monospace';
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+  }
+
+  setInterval(draw, 35);
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    columns = canvas.width / fontSize;
+  });
+</script>
+
 </body>
-</html>
+  </html>

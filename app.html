@@ -1,11 +1,1141 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Opening app listing | Techie Gamer Mods</title></head>
+<head>
+  <meta charset="UTF-8">
+  <title>Techie Gamer Mods</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Techie Gamer Mods app and game details, version information, screenshots, and tutorials.">
+  <meta name="robots" content="index,follow">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b0f0c">
+  <link rel="stylesheet" href="css/style.css?v=20261005-17">
+  <link rel="icon" type="image/webp" href="images/techie-gamer-icon.webp?v=20261005-logo2">
+</head>
+
 <body>
-  <p>Opening app listing…</p>
-  <script>
-    const id = new URLSearchParams(location.search).get("id") || new URLSearchParams(location.search).get("slug");
-    location.replace("./#/app/" + encodeURIComponent(id || ""));
-  </script>
+
+
+
+
+<!-- MATRIX RAIN -->
+<canvas id="matrix-canvas"></canvas>
+
+<!-- HAMBURGER BUTTON -->
+<div id="menuToggle">≡</div>
+
+<!-- SIDEBAR DRAWER -->
+<div id="sidebar">
+  <a href="index.html" class="sidebar-item home">🏠 Home</a>
+  <a href="index.html#apps" class="sidebar-item apps">📱 App Mods</a>
+  <a href="index.html#games" class="sidebar-item games">🎮 Game Mods</a>
+  <a href="index.html#tutorials" class="sidebar-item tutorials">🔧 Modding Tutorials</a>
+  <a href="index.html#blog" class="sidebar-item blog">📝 Blog</a>
+  <a href="index.html#faq" class="sidebar-item faq">❓ FAQ</a>
+  <a href="#" class="sidebar-item mode-toggle">
+    <span id="modeText">☀ Light Mode</span>
+  </a>
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay"></div>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <img src="images/techie-gamer-icon.webp?v=20261005-logo2" style="height:32px;width:32px;object-fit:contain;border-radius:6px">
+      <span>TECHIE GAMER MODS</span>
+    </div>
+  </div>
+</header>
+
+<div class="app-page">
+
+  <!-- APP HEADER WITH ICON LEFT -->
+  <div class="app-header">
+    <img id="appImage" src="images/logo.png" alt="Icon">
+    <div>
+      <h1 id="modTitle">Loading...</h1>
+      <p id="updatedText" style="color:var(--muted); margin:5px 0;">Loading...</p>
+      <div class="meta" id="contentTypeMeta">Premium Mod</div>
+    </div>
+  </div>
+
+  <!-- WARNING BOX -->
+  <div class="warning-box" id="warningBox">
+    <strong>⚠ Download Information</strong><br><br>
+    Use the <b>DOWNLOAD APK</b> button below to open the release download page.<br>
+    <span style="color:#9fbfb1">
+      Published files are served directly from Techie Gamer Mods storage.
+    </span>
+  </div>
+
+  <!-- GUIDE BOX FOR TUTORIALS -->
+  <div class="warning-box" id="guideBox">
+    <strong>📌 Guide</strong><br><br>
+    Check the video for full step-by-step guide.
+  </div>
+
+  <!-- INFO TABLE -->
+  <div class="info-table">
+    <div class="info-row">
+      <span class="info-label" id="labelName">🎬 App Name</span>
+      <span class="info-value" id="appNameTable">Loading...</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label" id="labelPublisher">👤 Publisher</span>
+      <span class="info-value" id="appPublisher">Loading...</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label" id="labelGenre">📂 Genre</span>
+      <span class="info-value" id="appGenre">Loading...</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label" id="labelSize">💾 Size</span>
+      <span class="info-value" id="appSizeTable">Loading...</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label" id="labelVersion">🔥 Latest Version</span>
+      <span class="info-value" id="appVersionTable">Loading...</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label" id="labelPrimaryInfo">🔓 MOD Info</span>
+      <span class="info-value" id="modInfo">Loading...</span>
+    </div>
+    <div class="info-row" id="androidMinRow">
+      <span class="info-label">🤖 Android</span>
+      <span class="info-value" id="appAndroidMin">Loading...</span>
+    </div>
+    <div class="info-row" id="architectureRow">
+      <span class="info-label">🏗 Architecture</span>
+      <span class="info-value" id="appArchitecture">Loading...</span>
+    </div>
+    <div class="info-row" id="minSdkRow">
+      <span class="info-label">🧩 Minimum SDK</span>
+      <span class="info-value" id="appMinSdk">Loading...</span>
+    </div>
+    <div class="info-row" id="targetSdkRow">
+      <span class="info-label">🎯 Target SDK</span>
+      <span class="info-value" id="appTargetSdk">Loading...</span>
+    </div>
+    <div class="info-row" id="changelogRow">
+      <span class="info-label">📝 Changelog</span>
+      <span class="info-value" id="appChangelog">Loading...</span>
+    </div>
+    <div class="info-row play-store" id="playStoreRow">
+      <span class="info-label">📱 Get it On</span>
+      <a href="#" id="playstoreLink" target="_blank">
+        <span style="display:inline-block;padding:10px 14px;border:1px solid rgba(0,255,156,.35);border-radius:10px;color:var(--neon);font-weight:700;">Google Play</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- MOD INFO BULLET LIST -->
+  <div class="mod-info-table">
+    <div class="mod-info-header">
+      <span class="info-label" id="featureSectionLabel">🔓 MOD Info</span>
+    </div>
+    <div class="mod-info-content">
+      <ul id="modFeaturesList">
+        <!-- Filled by JS -->
+      </ul>
+    </div>
+  </div>
+
+  <!-- LONG DESCRIPTION -->
+  <div class="description-section" id="descriptionSection">
+    <p id="appDescription">Loading...</p>
+  </div>
+
+  <!-- SCREENSHOTS -->
+  <div class="screenshots-section" id="screenshotsSection">
+    <h3 style="color:var(--neon); text-align:center; margin:30px 0 15px;">📸 Screenshots</h3>
+    <div class="grid" id="screenshotsGrid">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+
+  <!-- TRUST BADGES -->
+  <div class="trust-box" id="trustBox">
+    <span>✓ VirusTotal Clean</span>
+    <span>✓ No Malware</span>
+    <span>✓ Signed APK</span>
+    <span>✓ Daily Scans</span>
+  </div>
+
+  <!-- VIDEO ACTIONS -->
+  <div style="text-align:center; margin:40px 0;" id="videoActions">
+    <button class="download-btn" id="youtubeBtn">
+      ▶ Watch Video
+    </button>
+    <button class="download-btn" id="youtubeChannelBtn" style="display:none; margin-top:12px;">
+      🔔 View YouTube Channel / Subscribe
+    </button>
+  </div>
+
+  <!-- DOWNLOAD BUTTON -->
+  <button class="download-btn" id="downloadBtn">
+    ⬇ DOWNLOAD APK
+  </button>
+
+  <div id="releaseAssetsSection" style="display:none; margin:24px 0 12px;">
+    <h3 id="releaseAssetsTitle" style="color:var(--neon); text-align:center; margin:0 0 14px;">🧩 CONFIG / EXTRA DOWNLOADS</h3>
+    <div id="releaseAssetsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+  </div>
+
+  <!-- SOCIAL ICONS -->
+  <div class="social-section" style="text-align:center; margin:40px 0;">
+    <a href="https://chat.whatsapp.com/I4Wvi5vhWHYGNEfrlwgEMv" target="_blank" rel="noopener noreferrer" style="margin:0 15px;" title="Join Techie Gamer Mods on WhatsApp">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Community" width="45" height="45">
+    </a>
+    <a href="https://t.me/techiegamer10" target="_blank" rel="noopener noreferrer" style="margin:0 15px;" title="Join Techie Gamer Mods on Telegram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" width="45" height="45">
+    </a>
+    <a href="https://youtube.com/yourchannel" target="_blank" style="margin:0 15px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" width="45" height="45">
+    </a>
+    <a href="https://instagram.com/yourinsta" target="_blank" style="margin:0 15px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" width="45" height="45">
+    </a>
+    <a href="https://facebook.com/yourpage" target="_blank" style="margin:0 15px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" width="45" height="45">
+    </a>
+  </div>
+
+  <!-- RECOMMENDED -->
+  <div class="recommended-section">
+    <h3 style="color:var(--neon); text-align:center; margin:40px 0 20px;" id="recommendedTitle">🔥 Apps Related to This</h3>
+    <div class="grid" id="recommendedGrid">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+
+  <div class="ad-slot">
+    <span>— Advertisement —</span>
+    <div class="ad-box">Your ad here (728x90)</div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="margin:20px 0; font-size:14px;">
+    <div style="margin-bottom:8px;">
+      <span style="color:var(--neon); font-weight:700;">Total Downloads:</span>
+      <span style="color:white; font-size:20px; font-weight:800; margin-left:8px;">1,234,567</span>
+    </div>
+    <div>
+      <span style="color:var(--neon); font-weight:700;">Active Users:</span>
+      <span style="color:white; font-size:20px; font-weight:800; margin-left:8px;">8,901</span>
+    </div>
+  </div>
+  © 2026 TECHIE GAMER MODS • All Rights Reserved
+</footer>
+
+<script src="js/pwa.js?v=20261005-11"></script>
+<script src="js/site-config.js"></script>
+<script src="js/api.js?v=20261006-3"></script>
+<script src="js/data.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    // Fetch the requested app directly. The full compatibility catalog can hydrate in the background.
+    // This prevents detail pages from waiting for dozens of unrelated catalog requests.
+    const params = new URLSearchParams(window.location.search);
+    const appId = params.get("id");
+    const fail = (title, message) => {
+      document.getElementById("modTitle").textContent = title;
+      document.getElementById("updatedText").textContent = "";
+      document.getElementById("appNameTable").textContent = "—";
+      document.getElementById("appPublisher").textContent = "—";
+      document.getElementById("appGenre").textContent = "—";
+      document.getElementById("appSizeTable").textContent = "—";
+      document.getElementById("appVersionTable").textContent = "—";
+      document.getElementById("modInfo").textContent = "—";
+      document.getElementById("descriptionSection").innerHTML = "<p>" + message + "</p>";
+      document.getElementById("warningBox").style.display = "none";
+      document.getElementById("guideBox").style.display = "none";
+      document.getElementById("screenshotsGrid").innerHTML = "";
+      document.getElementById("youtubeBtn").style.display = "none";
+      document.getElementById("downloadBtn").style.display = "none";
+      document.getElementById("releaseAssetsSection").style.display = "none";
+      document.getElementById("recommendedGrid").innerHTML = "";
+    };
+
+    if (!appId) {
+      fail("No app selected", "Open an app from the Techie Gamer Mods catalog to view its details.");
+      return;
+    }
+
+    // Initialize the app-page shell immediately. Network requests below must
+    // never prevent the drawer, overlay, or theme switch from responding.
+    const setupAppShell = () => {
+      if (window.__TGM_APP_SHELL_READY) return;
+      window.__TGM_APP_SHELL_READY = true;
+
+      const menuToggle = document.getElementById("menuToggle");
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("overlay");
+
+      if (menuToggle && window.matchMedia("(max-width:680px)").matches) {
+        menuToggle.style.position = "absolute";
+        menuToggle.style.top = "3px";
+        menuToggle.style.left = "4px";
+      }
+
+      if (menuToggle && sidebar && overlay) {
+        const setDrawer = (open) => {
+          sidebar.classList.toggle("open", open);
+          overlay.classList.toggle("open", open);
+          document.documentElement.classList.toggle("tgm-drawer-open", open);
+          document.body.classList.toggle("tgm-drawer-open", open);
+        };
+        menuToggle.addEventListener("click", () => {
+          setDrawer(!sidebar.classList.contains("open"));
+        });
+        overlay.addEventListener("click", () => setDrawer(false));
+      }
+
+      const modeToggle = document.querySelector(".mode-toggle");
+      const modeText = document.getElementById("modeText");
+      const body = document.body;
+
+      if (modeText) {
+        if (localStorage.getItem("theme") === "light") {
+          body.classList.add("light");
+          modeText.textContent = "🌙 Dark Mode";
+        } else {
+          modeText.textContent = "☀ Light Mode";
+        }
+      }
+
+      if (modeToggle) {
+        modeToggle.addEventListener("click", (e) => {
+          e.preventDefault();
+          body.classList.toggle("light");
+          const light = body.classList.contains("light");
+          localStorage.setItem("theme", light ? "light" : "dark");
+          if (modeText) modeText.textContent = light ? "🌙 Dark Mode" : "☀ Light Mode";
+        });
+      }
+    };
+
+    setupAppShell();
+
+    const catalogApps = Array.isArray(window.apps) ? window.apps : [];
+    let app = catalogApps.find(a => a.id === appId);
+    const hasLegacyApp = Boolean(app);
+    let foundLiveApp = false;
+    let relatedApps = [];
+
+    // Keep the legacy catalog entry when one exists. For live-only apps,
+    // resolve the exact published record through the catalog endpoint if the
+    // detail endpoint is temporarily unavailable.
+
+    // Prefer the published Worker record when it exists. Fall back to the
+    // original local catalog so every legacy page keeps its existing layout.
+    if (window.TGMApi) {
+      try {
+        let live = null;
+        try {
+          live = await window.TGMApi.getApp(appId, { timeoutMs: 5000 });
+        } catch (_) {
+          // Resolve the exact published slug through the catalog endpoint.
+          // This prevents a live app from being misclassified as a tutorial
+          // when its detailed endpoint is temporarily unavailable.
+          try {
+            const matches = await window.TGMApi.listApps({ search: appId, limit: 100 }, { timeoutMs: 5000 });
+            const exact = (matches.apps || []).find(row =>
+              String(row.slug || row.id || "").trim().toLowerCase() ===
+              String(appId || "").trim().toLowerCase()
+            );
+            if (exact) {
+              foundLiveApp = true;
+              const legacy = app || {};
+              const liveApp = exact;
+              app = {
+                id: liveApp.slug || liveApp.id || appId,
+                name: liveApp.name || legacy.name || appId,
+                category: liveApp.category_slug || legacy.category || "apps",
+                version: liveApp.latest_version || legacy.version || "—",
+                size: liveApp.latest_size_bytes
+                  ? window.TGMApi.formatBytes(liveApp.latest_size_bytes)
+                  : (legacy.size || "—"),
+                image: liveApp.icon_url
+                  ? window.TGMApi.imageUrl(liveApp.icon_url)
+                  : (legacy.image || "images/logo.png"),
+                modTitle: liveApp.latest_mod_info || legacy.modTitle || "Release information",
+                androidMin: legacy.androidMin || "",
+                architecture: legacy.architecture || "",
+                minSdk: legacy.minSdk || "",
+                targetSdk: legacy.targetSdk || "",
+                changelog: legacy.changelog || "",
+                releaseAssets: legacy.releaseAssets || [],
+                updated: liveApp.updated_at || legacy.updated || "",
+                publisher: liveApp.publisher || legacy.publisher || "",
+                genre: liveApp.genre || legacy.genre || "",
+                playstore: liveApp.play_store_url || legacy.playstore || "",
+                description: liveApp.description_html || legacy.description || "",
+                features: liveApp.latest_mod_info ? [liveApp.latest_mod_info] : (legacy.features || []),
+                screenshots: legacy.screenshots || [],
+                youtube: legacy.youtube || "",
+                tutorialBody: ""
+              };
+            } else if (hasLegacyApp && app.name) {
+              const matchesByName = await window.TGMApi.listApps({
+                search: app.name,
+                limit: 100
+              }, { timeoutMs: 5000 });
+              const exactByName = (matchesByName.apps || []).find(row =>
+                String(row.name || "").trim().toLowerCase() ===
+                String(app.name || "").trim().toLowerCase()
+              );
+              if (exactByName) {
+                live = await window.TGMApi.getApp(exactByName.slug || exactByName.id);
+              }
+            }
+          } catch (_) {}
+        }
+
+        if (live && live.app) {
+          foundLiveApp = true;
+          const legacy = app || {};
+          const liveApp = live.app;
+          const versions = live.versions || [];
+          const latest = versions[0] || null;
+          const files = live.files || [];
+          const assets = live.assets || [];
+          const latestFile = latest ? files.find(file => file.version_id === latest.id) : null;
+          const liveShots = (live.screenshots || []).map(shot =>
+            window.TGMApi.imageUrl(shot.media_url)
+          );
+          const liveTutorial = (live.tutorials || []).find(t => t.video_url);
+          relatedApps = Array.isArray(live.related_apps) ? live.related_apps : [];
+
+          // Guard the public result with the same functional-domain rules
+          // used by the Worker. This prevents unrelated apps such as Telegram
+          // or WhatsApp from appearing beside a video editor simply because
+          // they were mentioned in descriptive text.
+          const normalizeRelated = value => String(value || "")
+            .toLowerCase()
+            .replace(/<[^>]*>/g, " ")
+            .replace(/[^a-z0-9&]+/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+
+          const relatedDomains = record => {
+            const normalize = value => String(value || "")
+              .toLowerCase()
+              .replace(/<[^>]*>/g, " ")
+              .replace(/[^a-z0-9&]+/g, " ")
+              .replace(/\s+/g, " ")
+              .trim();
+
+            const name = normalize(record.name);
+            const genre = normalize(record.genre);
+            const mod = normalize(record.modTitle || record.mod_info);
+
+            // App relationships are based on the app's primary/secondary
+            // purpose, not incidental words inside a description.
+            if (String(record.category || record.category_slug || "").toLowerCase() === "games") {
+              const gameText = name + " " + genre + " " + mod;
+              const domains = [];
+              if (
+                /free fire|pubg|call of duty|cod mobile|blood strike|modern combat|standoff/.test(name) ||
+                /fps|first person shooter|shooter|battle royale/.test(genre) ||
+                /aimbot|wallhack|headshot|no recoil|magic bullet/.test(gameText)
+              ) domains.push("shooter-battle");
+
+              if (/efootball|dream league|fifa|football manager/.test(name) || /football|soccer/.test(genre)) {
+                domains.push("football");
+              }
+              if (/asphalt|need for speed|carx|hill climb/.test(name) || /racing/.test(genre)) {
+                domains.push("racing");
+              }
+              if (/clash|warcraft|civilization|tactics/.test(name) || /strategy/.test(genre)) {
+                domains.push("strategy");
+              }
+              if (/puzzle|trivia|solitaire|chess|sudoku/.test(name) || /puzzle|word|trivia|board|card/.test(genre)) {
+                domains.push("puzzle");
+              }
+              if (/simulation|simulator|tycoon/.test(name + " " + genre)) {
+                domains.push("simulation");
+              }
+              if (/online|multiplayer|pvp|battle royale/.test(gameText)) {
+                domains.push("online-multiplayer");
+              }
+              return [...new Set(domains)];
+            }
+
+            const domains = [];
+
+            // InShot intentionally belongs to both editing families.
+            if (
+              /inshot/.test(name) ||
+              /video editing|video editor|video players? (and|&) editors?|video production|motion graphics/.test(genre) ||
+              /capcut|kinemaster|alight motion|vn video|powerdirector|videoleap|filmora|viva video/.test(name)
+            ) domains.push("video-editing");
+
+            if (
+              /inshot|picsart|remini|lightroom|snapseed|photoshop|photoroom|pixlr|canva/.test(name) ||
+              /photo editing|photo editor|photography/.test(genre)
+            ) domains.push("photo-editing");
+
+            if (
+              /snaptube|vidmate|tubemate|videoder/.test(name) ||
+              /video downloader|downloader|download manager/.test(genre)
+            ) domains.push("video-downloader");
+
+            if (
+              /spotify|audiomack|youtube music|soundcloud|poweramp|apple music|deezer/.test(name) ||
+              /music|audio|music player|audio player|music streaming/.test(genre)
+            ) domains.push("music-audio");
+
+            if (
+              /instagram|whatsapp|gbwhatsapp|telegram|facebook|messenger|twitter|twitter x|tiktok|snapchat/.test(name) ||
+              /social|communication|social networking/.test(genre)
+            ) domains.push("social-media");
+
+            if (
+              /chrome|firefox|edge|opera|brave|browser/.test(name) ||
+              /browser|web browser/.test(genre)
+            ) domains.push("browser");
+
+            if (
+              /zarchiver|file manager|file explorer|solid explorer|7zip|rar/.test(name) ||
+              /file manager|file explorer|archive/.test(genre)
+            ) domains.push("file-tools");
+
+            if (
+              /protonvpn|nordvpn|surfshark|mullvad|warp|vpn/.test(name) ||
+              /vpn|privacy|proxy/.test(genre)
+            ) domains.push("vpn-privacy");
+
+            if (
+              /crunchyroll|anime|manga/.test(name) ||
+              /anime|manga|otaku/.test(genre)
+            ) domains.push("anime-manga");
+
+            return [...new Set(domains)];
+          };
+
+          const sourceRecord = {
+            name: liveApp.name || legacy.name,
+            genre: liveApp.genre || legacy.genre,
+            category: liveApp.category_slug || legacy.category,
+            mod_info: latest?.mod_info || legacy.modTitle,
+            description_html: liveApp.description_html || ""
+          };
+          const sourceDomains = new Set(relatedDomains(sourceRecord));
+          const currentCategory = String(liveApp.category_slug || legacy.category || "")
+            .trim()
+            .toLowerCase();
+
+          relatedApps = relatedApps.filter(rec => {
+            if (currentCategory &&
+                String(rec.category_slug || "").trim().toLowerCase() !== currentCategory) {
+              return false;
+            }
+            const candidateDomains = relatedDomains(rec);
+            return candidateDomains.some(domain => sourceDomains.has(domain));
+          });
+
+          // Keep the richer original catalog copy when a migrated database
+          // record only contains a short summary. Combine feature lists so a
+          // value such as "Pro Unlocked" cannot erase the original bullets.
+          const liveDescription = String(liveApp.description_html || "");
+          const legacyDescription = String(legacy.description || "");
+          // A live CMS description is editable from Admin and therefore
+          // takes precedence over the legacy static copy.
+          const chosenDescription = liveDescription;
+          // For a migrated/live app, the Admin-controlled version field is
+          // the source of truth for MOD information/features. Legacy bullets
+          // are used only when there is no live MOD information yet.
+          const liveFeatures = latest?.mod_info
+            ? latest.mod_info.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean)
+            : [];
+          const legacyFeatures = Array.isArray(legacy.features) ? legacy.features : [];
+          const legacySummary = String(legacy.modTitle || "").trim();
+          const liveSummary = liveFeatures[0] || "";
+
+          // Preserve the original catalog presentation for existing releases.
+          // Legacy releases normally store the full MOD feature list in
+          // data.js while the migrated CMS version contains only the short
+          // headline. Use the CMS values when an administrator has actually
+          // supplied a detailed multiline value.
+          const liveHasDetailedFeatures = liveFeatures.length > 1;
+          const allFeatures = liveHasDetailedFeatures
+            ? liveFeatures
+            : legacyFeatures;
+
+          app = {
+            id: liveApp.slug || liveApp.id || appId,
+            name: liveApp.name || legacy.name,
+            category: liveApp.category_slug || legacy.category,
+            version: latest?.version_name || legacy.version || "—",
+            size: latestFile
+              ? window.TGMApi.formatBytes(latestFile.bytes)
+              : (latest?.size_bytes ? window.TGMApi.formatBytes(latest.size_bytes) : (legacy.size || "—")),
+            image: liveApp.icon_url
+              ? window.TGMApi.imageUrl(liveApp.icon_url)
+              : legacy.image,
+            modTitle: liveSummary || legacySummary || "Release information",
+            androidMin: latest?.android_min || legacy.androidMin || "",
+            architecture: latest?.architecture || legacy.architecture || "",
+            minSdk: latest?.min_sdk || legacy.minSdk || "",
+            targetSdk: latest?.target_sdk || legacy.targetSdk || "",
+            changelog: latest?.changelog || legacy.changelog || "",
+            releaseAssets: assets,
+            updated: liveApp.updated_at || legacy.updated || "",
+            publisher: liveApp.publisher || legacy.publisher || "",
+            genre: liveApp.genre || legacy.genre || "",
+            playstore: liveApp.play_store_url || legacy.playstore || "",
+            description: chosenDescription,
+            features: allFeatures,
+            screenshots: liveShots.length ? liveShots : (legacy.screenshots || []),
+            youtube: liveTutorial?.video_url || legacy.youtube || "",
+            tutorialBody: liveTutorial?.body || ""
+          };
+        }
+      } catch (error) {
+        console.warn("Live app data unavailable; using legacy catalog:", error);
+      }
+    }
+
+    if (!hasLegacyApp && !foundLiveApp) {
+      fail("App not found", "This app is not available in the live catalog right now.");
+      return;
+    }
+
+    const isTutorial = app.category === "tutorials";
+
+    const htmlToPlainLines = (value) => {
+      const holder = document.createElement("div");
+      holder.innerHTML = String(value || "")
+        .replace(/<br\s*\/?>/gi, "\n")
+        .replace(/<\/p>/gi, "\n")
+        .replace(/<\/li>/gi, "\n");
+      return String(holder.textContent || holder.innerText || "")
+        .split(/\r?\n+/)
+        .map(s => s.replace(/\s+/g, " ").trim())
+        .filter(Boolean);
+    };
+
+    const tutorialInfoLines = isTutorial
+      ? htmlToPlainLines(app.tutorialBody || "")
+      : [];
+
+    // Dynamic search metadata for app-specific pages.
+    const plainDescription = String(app.description || "")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 155);
+
+    document.title = isTutorial
+      ? app.name + " | Techie Gamer Mods"
+      : app.name + " v" + app.version + " | Techie Gamer Mods";
+
+    let descriptionMeta = document.querySelector('meta[name="description"]');
+    if (!descriptionMeta) {
+      descriptionMeta = document.createElement("meta");
+      descriptionMeta.name = "description";
+      document.head.appendChild(descriptionMeta);
+    }
+    descriptionMeta.content = plainDescription || `Details, screenshots, version information, and tutorial for ${app.name}.`;
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = window.location.href;
+
+    // Header
+    document.getElementById("appImage").src = app.image;
+
+    // Title
+    document.getElementById("modTitle").textContent = isTutorial
+      ? app.name + " — Modding Tutorial"
+      : app.name + " v" + app.version + " MOD APK (" + (app.modTitle || "Premium Unlocked") + ")";
+    document.getElementById("updatedText").textContent = app.updated || "Release date unavailable";
+
+    // Table
+    document.getElementById("appNameTable").textContent = app.name;
+    document.getElementById("appPublisher").textContent = isTutorial ? (app.publisher || "TECHIE GAMER MODS") : (app.publisher || "TECHIE GAMER MODS");
+    document.getElementById("appGenre").textContent = isTutorial ? (app.genre || "Modding Tutorial") : (app.genre || "Tools");
+    document.getElementById("appSizeTable").textContent = isTutorial ? "Watch online" : (app.size || "—");
+    document.getElementById("appVersionTable").textContent = isTutorial ? (app.version && app.version !== "—" ? app.version : "Online") : app.version;
+    document.getElementById("modInfo").textContent = isTutorial
+      ? (tutorialInfoLines[0] || "Step-by-step video guide")
+      : (app.modTitle || "Premium Unlocked");
+
+    const extraRows = [
+      ["androidMinRow", "appAndroidMin", isTutorial ? "" : app.androidMin],
+      ["architectureRow", "appArchitecture", isTutorial ? "" : app.architecture],
+      ["minSdkRow", "appMinSdk", isTutorial ? "" : app.minSdk],
+      ["targetSdkRow", "appTargetSdk", isTutorial ? "" : app.targetSdk],
+      ["changelogRow", "appChangelog", isTutorial ? "" : app.changelog]
+    ];
+    extraRows.forEach(([rowId, valueId, value]) => {
+      const row = document.getElementById(rowId);
+      const target = document.getElementById(valueId);
+      const text = String(value || "").trim();
+      if (row && target) {
+        row.style.display = text ? "flex" : "none";
+        target.textContent = text || "—";
+      }
+    });
+
+    document.getElementById("contentTypeMeta").textContent = isTutorial ? "🎬 Modding Tutorial" : "Premium Mod";
+    document.getElementById("labelName").textContent = isTutorial ? "🎥 Video Title" : "🎬 App Name";
+    document.getElementById("labelPublisher").textContent = isTutorial ? "👤 Creator" : "👤 Publisher";
+    document.getElementById("labelGenre").textContent = isTutorial ? "📂 Topic" : "📂 Genre";
+    document.getElementById("labelSize").textContent = isTutorial ? "⏱ Duration" : "💾 Size";
+    document.getElementById("labelVersion").textContent = isTutorial ? "📅 Published" : "🔥 Latest Version";
+    document.getElementById("labelPrimaryInfo").textContent = isTutorial ? "💡 Video Info" : "🔓 MOD Info";
+    document.getElementById("featureSectionLabel").textContent = isTutorial ? "💡 Video Info" : "🔓 MOD Info";
+    document.getElementById("playStoreRow").style.display = isTutorial ? "none" : "flex";
+    document.getElementById("screenshotsSection").style.display = isTutorial ? "none" : "block";
+
+    // Play Store
+    function isUsableUrl(value) {
+      if (!value || value === "#") return false;
+      try {
+        const u = new URL(value, window.location.href);
+        return (u.protocol === "http:" || u.protocol === "https:") &&
+          !/(example\.com|YOUR_|yournumber|yourchannel|yourinsta)/i.test(value);
+      } catch (_) { return false; }
+    }
+
+    const playstoreLink = document.getElementById("playstoreLink");
+    if (isUsableUrl(app.playstore)) {
+      playstoreLink.href = app.playstore;
+      playstoreLink.style.display = "inline-block";
+    } else {
+      playstoreLink.style.display = "none";
+    }
+
+    // Warning / Guide
+    document.getElementById("warningBox").style.display = isTutorial ? "none" : "block";
+    document.getElementById("guideBox").style.display = isTutorial ? "block" : "none";
+
+    // Long description
+    document.getElementById("descriptionSection").innerHTML = app.description || "No description has been published for this release yet.";
+
+    const stripHtml = (value) => {
+      const holder = document.createElement("div");
+      holder.innerHTML = String(value || "")
+        .replace(/<br\s*\/?>/gi, "\n")
+        .replace(/<\/p>/gi, "\n")
+        .replace(/<\/li>/gi, "\n");
+      return String(holder.textContent || holder.innerText || "")
+        .replace(/\s+$/gm, "")
+        .trim();
+    };
+
+    // Some older tutorial records stored the same HTML write-up in both
+    // description and tutorial-body. Do not render that content twice.
+    const cleanDescription = stripHtml(app.description || "").replace(/\s+/g, " ").toLowerCase();
+    const cleanTutorialBody = stripHtml(app.tutorialBody || "").replace(/\s+/g, " ").toLowerCase();
+    const duplicateTutorialBody = isTutorial && cleanTutorialBody && cleanDescription &&
+      (cleanTutorialBody === cleanDescription ||
+       cleanTutorialBody.includes(cleanDescription) ||
+       cleanDescription.includes(cleanTutorialBody));
+
+    if (isTutorial && app.tutorialBody && !duplicateTutorialBody) {
+      const tutorialBody = document.createElement("div");
+      tutorialBody.className = "tutorial-body";
+      tutorialBody.style.cssText = "margin-top:18px;padding:18px;border:1px solid rgba(0,255,156,.22);border-radius:14px;background:rgba(0,255,156,.04);line-height:1.75;white-space:pre-wrap;";
+      tutorialBody.textContent = stripHtml(app.tutorialBody);
+      document.getElementById("descriptionSection").appendChild(tutorialBody);
+    }
+
+    // VIDEO INFO / MOD INFO bullet list
+    const modFeaturesList = document.getElementById("modFeaturesList");
+    modFeaturesList.innerHTML = "";
+    const tutorialPoints = tutorialInfoLines;
+    const featureSource = isTutorial
+      ? (tutorialPoints.length ? tutorialPoints : (app.features || []))
+      : app.features;
+    const featuresToShow = featureSource.length
+      ? featureSource
+      : (isTutorial ? ["Complete step-by-step video guide"] : ["Release information"]);
+    featuresToShow.forEach(feature => {
+      const li = document.createElement('li');
+      li.textContent = feature;
+      modFeaturesList.appendChild(li);
+    });
+
+    // Screenshots
+    const screenshotsGrid = document.getElementById("screenshotsGrid");
+    const currentScreenshots = app.screenshots || [];
+
+    if (currentScreenshots.length > 0) {
+      currentScreenshots.forEach((src, index) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = "Screenshot";
+        img.style.width = '100%';
+        img.style.height = 'auto';
+        img.style.borderRadius = '10px';
+        img.style.border = '1px solid rgba(0,255,156,.3)';
+        img.style.cursor = 'pointer';
+        img.onclick = () => openLightbox(index);
+        img.onerror = () => img.src = 'images/logo.png';
+        screenshotsGrid.appendChild(img);
+      });
+    }
+
+    // Verification state: never claim a package is clean or signed unless the V2 verifier has actually checked it.
+    const trustBox = document.getElementById("trustBox");
+    trustBox.innerHTML = isTutorial
+      ? "<span>✓ Tutorial metadata</span><span>✓ Updated when source is verified</span>"
+      : "<span>ℹ Verification status shown when available</span><span>ℹ Modified package</span><span>ℹ Inspect before installing</span>";
+
+    // Related apps are managed from the Admin CMS. Legacy records fall back
+    // to same-category/same-genre recommendations until relations are set.
+    const recommendedGrid = document.getElementById("recommendedGrid");
+    document.getElementById("recommendedTitle").textContent = isTutorial
+      ? "🎬 Videos Related to This"
+      : "🔥 Apps Related to This";
+    if (!relatedApps.length) {
+      const currentCategory = String(app.category || "").trim().toLowerCase();
+      const sourceFallback = {
+        name: app.name,
+        genre: app.genre,
+        category: currentCategory,
+        mod_info: app.modTitle
+      };
+      const sourceDomains = new Set(relatedDomains(sourceFallback));
+
+      relatedApps = sourceDomains.size
+        ? catalogApps
+            .filter(candidate =>
+              candidate.id !== appId &&
+              String(candidate.category || "").trim().toLowerCase() === currentCategory
+            )
+            .filter(candidate => {
+              const candidateDomains = relatedDomains({
+                name: candidate.name,
+                genre: candidate.genre,
+                category: candidate.category,
+                mod_info: candidate.modTitle
+              });
+              return candidateDomains.some(domain => sourceDomains.has(domain));
+            })
+            .slice(0, 12)
+            .map(a => ({
+              id: a.id,
+              slug: a.id,
+              name: a.name,
+              version: a.version,
+              size: a.size,
+              image: a.image,
+              genre: a.genre,
+              category_slug: a.category
+            }))
+        : [];
+    }
+    // Show the full ranked related set returned by the live API.
+    relatedApps.slice(0, 12).forEach(rec => {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const image = document.createElement('img');
+      image.src = rec.image || 'images/logo.png';
+      image.style.width = '70px';
+      image.style.height = '70px';
+      image.style.borderRadius = '14px';
+      image.style.marginBottom = '10px';
+      image.onerror = () => { image.src = 'images/logo.png'; };
+      card.appendChild(image);
+
+      const h3 = document.createElement('h3');
+      h3.textContent = rec.name || 'Related app';
+      card.appendChild(h3);
+
+      const p = document.createElement('p');
+      const versionText = rec.version && rec.version !== '—' ? rec.version : 'Release';
+      let sizeText = '';
+      if (rec.size && rec.size !== '—') {
+        sizeText = ' • ' + (typeof rec.size === 'number'
+          ? (window.TGMApi ? window.TGMApi.formatBytes(rec.size) : String(rec.size))
+          : rec.size);
+      }
+      p.textContent = versionText + sizeText;
+      card.appendChild(p);
+
+      const a = document.createElement('a');
+      a.href = 'app.html?id=' + encodeURIComponent(rec.slug || rec.id);
+      a.textContent = isTutorial ? 'Watch Tutorial' : 'View Mod';
+      card.appendChild(a);
+
+      recommendedGrid.appendChild(card);
+    });
+
+    // Keep related releases in a compact clustered grid instead of a long
+    // single vertical/horizontal strip on mobile.
+    if (recommendedGrid) {
+      recommendedGrid.classList.add("tgm-related-cluster-grid");
+      recommendedGrid.style.display = "grid";
+      recommendedGrid.style.width = "100%";
+      recommendedGrid.style.minWidth = "0";
+      recommendedGrid.style.gridTemplateColumns =
+        window.matchMedia("(max-width:680px)").matches
+          ? "repeat(2,minmax(0,1fr))"
+          : "repeat(3,minmax(0,1fr))";
+      recommendedGrid.style.gap = "10px";
+    }
+
+    // Optional release config / extra downloads.
+    const assetsSection = document.getElementById("releaseAssetsSection");
+    const assetsList = document.getElementById("releaseAssetsList");
+    if (assetsSection && assetsList) {
+      assetsList.innerHTML = "";
+      const visibleAssets = isTutorial ? [] : (app.releaseAssets || []);
+      if (visibleAssets.length) {
+        assetsSection.style.display = "block";
+        const hasConfig = visibleAssets.some(asset => String(asset.asset_type || "").toLowerCase() === "config");
+        document.getElementById("releaseAssetsTitle").textContent =
+          hasConfig ? "🧩 CONFIG / EXTRA DOWNLOADS" : "📦 EXTRA DOWNLOADS";
+
+        visibleAssets.forEach(asset => {
+          const row = document.createElement("div");
+          row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid rgba(0,255,156,.22);border-radius:12px;background:rgba(0,255,156,.04);";
+
+          const labelWrap = document.createElement("div");
+          labelWrap.style.display = "flex";
+          labelWrap.style.flexDirection = "column";
+          labelWrap.style.gap = "3px";
+
+          const label = document.createElement("span");
+          label.textContent = asset.label || asset.original_name || "Extra download";
+          label.style.fontWeight = "700";
+          label.style.color = "var(--text)";
+          labelWrap.appendChild(label);
+
+          const meta = document.createElement("span");
+          meta.textContent =
+            String(asset.asset_type || "asset").toUpperCase() + " • " +
+            window.TGMApi.formatBytes(asset.bytes);
+          meta.style.cssText = "font-size:13px;color:var(--muted);";
+          labelWrap.appendChild(meta);
+
+          row.appendChild(labelWrap);
+
+          const button = document.createElement("button");
+          button.className = "download-btn";
+          button.style.margin = "0";
+          button.textContent = "⬇ " + (asset.label || "DOWNLOAD");
+          button.addEventListener("click", () => {
+            window.location.href = window.TGMApi.base + "/download-asset/" + encodeURIComponent(asset.id);
+          });
+          row.appendChild(button);
+
+          assetsList.appendChild(row);
+        });
+      } else {
+        assetsSection.style.display = "none";
+      }
+    }
+
+    // Download button
+    const downloadBtn = document.getElementById("downloadBtn");
+    const originalDownloadText = "⬇ DOWNLOAD APK";
+    if (isTutorial) {
+      downloadBtn.style.display = "none";
+    } else {
+      downloadBtn.style.display = "block";
+      downloadBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        downloadBtn.textContent = "Preparing download... 3";
+        let count = 2;
+        const interval = setInterval(() => {
+          downloadBtn.textContent = `Preparing download... ${count}`;
+          count--;
+          if (count < 0) {
+            clearInterval(interval);
+            window.location.href = `download.html?id=${app.id}`;
+          }
+        }, 1000);
+      });
+    }
+
+    window.addEventListener("pageshow", () => {
+      downloadBtn.textContent = originalDownloadText;
+    });
+
+    // Tutorial video actions
+    const youtubeBtn = document.getElementById("youtubeBtn");
+    const youtubeChannelBtn = document.getElementById("youtubeChannelBtn");
+    const videoActions = document.getElementById("videoActions");
+    const youtubeChannel = window.TGM_CONTACT_LINKS?.youtubeChannel || "";
+
+    if (isTutorial) {
+      videoActions.style.display = "block";
+      youtubeBtn.textContent = "▶ Watch Video";
+      youtubeBtn.style.display = isUsableUrl(app.youtube) ? "block" : "none";
+
+      youtubeChannelBtn.style.display = isUsableUrl(youtubeChannel) ? "block" : "none";
+      if (isUsableUrl(youtubeChannel)) {
+        youtubeChannelBtn.onclick = (e) => {
+          e.preventDefault();
+          window.open(youtubeChannel + (youtubeChannel.includes("?") ? "&" : "?") + "sub_confirmation=1", "_blank");
+        };
+      }
+
+      youtubeBtn.onclick = (e) => {
+        e.preventDefault();
+        if (isUsableUrl(app.youtube)) window.open(app.youtube, "_blank");
+      };
+    } else {
+      videoActions.style.display = "none";
+    }
+
+    // LIGHTBOX
+    const lightbox = document.createElement('div');
+    lightbox.id = 'lightbox';
+    lightbox.style.display = 'none';
+    lightbox.style.position = 'fixed';
+    lightbox.style.top = '0';
+    lightbox.style.left = '0';
+    lightbox.style.width = '100%';
+    lightbox.style.height = '100%';
+    lightbox.style.background = 'rgba(0,0,0,0.95)';
+    lightbox.style.zIndex = '9999';
+    lightbox.style.justifyContent = 'center';
+    lightbox.style.alignItems = 'center';
+    lightbox.style.flexDirection = 'column';
+
+    const lightboxClose = document.createElement('span');
+    lightboxClose.textContent = '×';
+    lightboxClose.style.position = 'absolute';
+    lightboxClose.style.top = '20px';
+    lightboxClose.style.right = '30px';
+    lightboxClose.style.color = 'white';
+    lightboxClose.style.fontSize = '40px';
+    lightboxClose.style.cursor = 'pointer';
+
+    const lightboxPrev = document.createElement('span');
+    lightboxPrev.textContent = '‹';
+    lightboxPrev.style.position = 'absolute';
+    lightboxPrev.style.left = '20px';
+    lightboxPrev.style.top = '50%';
+    lightboxPrev.style.transform = 'translateY(-50%)';
+    lightboxPrev.style.color = 'white';
+    lightboxPrev.style.fontSize = '50px';
+    lightboxPrev.style.cursor = 'pointer';
+
+    const lightboxNext = document.createElement('span');
+    lightboxNext.textContent = '›';
+    lightboxNext.style.position = 'absolute';
+    lightboxNext.style.right = '20px';
+    lightboxNext.style.top = '50%';
+    lightboxNext.style.transform = 'translateY(-50%)';
+    lightboxNext.style.color = 'white';
+    lightboxNext.style.fontSize = '50px';
+    lightboxNext.style.cursor = 'pointer';
+
+    const lightboxImg = document.createElement('img');
+    lightboxImg.style.maxWidth = '95%';
+    lightboxImg.style.maxHeight = '80vh';
+    lightboxImg.style.borderRadius = '10px';
+    lightboxImg.style.boxShadow = '0 0 30px rgba(0,255,156,0.8)';
+
+    lightbox.appendChild(lightboxClose);
+    lightbox.appendChild(lightboxPrev);
+    lightbox.appendChild(lightboxNext);
+    lightbox.appendChild(lightboxImg);
+    document.body.appendChild(lightbox);
+
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+      currentIndex = index;
+      lightboxImg.src = currentScreenshots[currentIndex];
+      lightbox.style.display = 'flex';
+    }
+
+    function closeLightbox() {
+      lightbox.style.display = 'none';
+    }
+
+    function showPrev() {
+      currentIndex = (currentIndex - 1 + currentScreenshots.length) % currentScreenshots.length;
+      lightboxImg.src = currentScreenshots[currentIndex];
+    }
+
+    function showNext() {
+      currentIndex = (currentIndex + 1) % currentScreenshots.length;
+      lightboxImg.src = currentScreenshots[currentIndex];
+    }
+
+    lightboxClose.onclick = closeLightbox;
+    lightbox.onclick = (e) => {
+      if (e.target === lightbox) closeLightbox();
+    };
+    lightboxPrev.onclick = showPrev;
+    lightboxNext.onclick = showNext;
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.style.display === 'flex') {
+        if (e.key === 'ArrowLeft') showPrev();
+        if (e.key === 'ArrowRight') showNext();
+        if (e.key === 'Escape') closeLightbox();
+      }
+    });
+
+    // Drawer/theme were initialized immediately at page start.
+    // Do not bind them again after the network-dependent detail work.
+  });
+</script>
+
+<!-- MATRIX RAIN -->
+<script>
+  const canvas = document.getElementById('matrix-canvas');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#\( %^&*()*&^%# \)@!~";
+  const matrixArray = matrix.split("");
+
+  let fontSize = 14;
+  let columns = canvas.width / fontSize;
+
+  const drops = [];
+  for (let x = 0; x < columns; x++) {
+    drops[x] = 1;
+  }
+
+  function draw() {
+    ctx.fillStyle = 'rgba(11, 15, 12, 0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = '#00ff9c';
+    ctx.font = fontSize + 'px monospace';
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+  }
+
+  setInterval(draw, 35);
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    columns = canvas.width / fontSize;
+  });
+</script>
+
 </body>
-</html>
+  </html>

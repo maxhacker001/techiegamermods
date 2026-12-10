@@ -1,11 +1,723 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Opening release details | Techie Gamer Mods</title></head>
+<head>
+  <meta charset="UTF-8">
+  <title>Download | Techie Gamer Mods</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Download and version information for Techie Gamer Mods releases.">
+  <meta name="robots" content="noindex,follow">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b0f0c">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
 <body>
-  <p>Opening release details…</p>
-  <script>
-    const id = new URLSearchParams(location.search).get("id") || new URLSearchParams(location.search).get("slug");
-    location.replace("./#/app/" + encodeURIComponent(id || ""));
-  </script>
+
+
+
+
+<!-- MATRIX RAIN -->
+<canvas id="matrix-canvas"></canvas>
+
+<!-- HAMBURGER BUTTON -->
+<div id="menuToggle">≡</div>
+
+<!-- SIDEBAR DRAWER -->
+<div id="sidebar">
+  <a href="index.html" class="sidebar-item home">🏠 Home</a>
+  <a href="index.html#apps" class="sidebar-item apps">📱 App Mods</a>
+  <a href="index.html#games" class="sidebar-item games">🎮 Game Mods</a>
+  <a href="index.html#tutorials" class="sidebar-item tutorials">🔧 Modding Tutorials</a>
+  <a href="index.html#blog" class="sidebar-item blog">📝 Blog</a>
+  <a href="index.html#faq" class="sidebar-item faq">❓ FAQ</a>
+  <a href="#" class="sidebar-item mode-toggle">
+    <span id="modeText">☀ Light Mode</span>
+  </a>
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay"></div>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <!-- ONLY SITE LOGO IN HEADER -->
+      <img src="images/logo.png" alt="TECHIE GAMER MODS" style="height:28px; border-radius:8px; margin-right:10px;">
+      <span>TECHIE GAMER MODS</span>
+    </div>
+  </div>
+</header>
+
+<div class="app-page">
+
+  <!-- APP ICON LEFT + TITLE RIGHT (EXACTLY LIKE APP.HTML) -->
+  <div class="app-header" style="display:flex; align-items:center; padding:20px; gap:20px;">
+    <img id="appIconDownload" src="images/logo.png" alt="App Icon" style="width:80px; height:80px; border-radius:15px;">
+    <div>
+      <h1 id="downloadTitle">Download: Loading...</h1>
+      <p id="downloadDate" style="color:var(--muted); margin:5px 0;">Loading...</p>
+    </div>
+  </div>
+
+  <!-- RED BANNER -->
+  <div class="red-banner" style="background:#c00; color:white; padding:15px; text-align:center; font-size:20px; font-weight:bold; margin:0 20px 20px;">
+    <span id="redBannerText">Loading... - All Mod</span>
+  </div>
+
+  <!-- MOD VERSIONS -->
+  <div class="download-section" style="margin:0 20px 20px;">
+    <div id="modVersions">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+
+  <!-- GREEN BANNER -->
+  <div class="green-banner" style="background:#0a0; color:white; padding:15px; text-align:center; font-size:18px; font-weight:bold; margin:0 20px 20px;">
+    Original file on Google Play
+  </div>
+
+  <!-- ORIGINAL VERSIONS -->
+  <div class="download-section" style="margin:0 20px 30px;">
+    <div id="originalVersions">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="notes-section" style="background:rgba(255,255,255,0.05); padding:20px; margin:0 20px 30px; border-radius:15px; border:1px solid rgba(0,255,156,0.3);">
+    <p>You are now ready to download <span id="notesAppName">Loading...</span> for free. Here are some notes:</p>
+    <ul style="padding-left:20px; margin:15px 0;">
+      <li>Please read our MOD Info and installation instructions carefully for the game & app to work properly</li>
+      <li>Published files are served directly from Techie Gamer Mods storage.</li>
+    </ul>
+  </div>
+
+  <!-- RATING -->
+  <div style="text-align:center; margin:30px 0;">
+    <span style="font-size:30px; color:#ff0;">★★★★★</span>
+    <p style="color:var(--muted); margin:5px 0;">5/5 (2 votes)</p>
+  </div>
+
+  <!-- SOCIAL ICONS -->
+  <div class="social-section" style="text-align:center; margin:40px 0;">
+    <a href="https://chat.whatsapp.com/I4Wvi5vhWHYGNEfrlwgEMv" target="_blank" rel="noopener noreferrer" style="margin:0 15px;" title="Join Techie Gamer Mods on WhatsApp">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Community" width="45" height="45">
+    </a>
+    <a href="https://t.me/techiegamer10" target="_blank" rel="noopener noreferrer" style="margin:0 15px;" title="Join Techie Gamer Mods on Telegram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" width="45" height="45">
+    </a>
+    <a href="https://youtube.com/yourchannel" target="_blank" style="margin:0 15px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" width="45" height="45">
+    </a>
+    <a href="https://instagram.com/yourinsta" target="_blank" style="margin:0 15px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" width="45" height="45">
+    </a>
+    <a href="https://facebook.com/yourpage" target="_blank" style="margin:0 15px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" width="45" height="45">
+    </a>
+  </div>
+
+  <!-- RECOMMENDED -->
+  <div class="recommended-section">
+    <h3 style="color:var(--neon); text-align:center; margin:40px 0 20px;">🔥 Apps Related to This</h3>
+    <div class="grid" id="recommendedGrid">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+
+  <div class="ad-slot">
+    <span>— Advertisement —</span>
+    <div class="ad-box">Your ad here (728x90)</div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="margin:20px 0; font-size:14px;">
+    <div style="margin-bottom:8px;">
+      <span style="color:var(--neon); font-weight:700;">Total Downloads:</span>
+      <span style="color:white; font-size:20px; font-weight:800; margin-left:8px;">1,234,567</span>
+    </div>
+    <div>
+      <span style="color:var(--neon); font-weight:700;">Active Users:</span>
+      <span style="color:white; font-size:20px; font-weight:800; margin-left:8px;">8,901</span>
+    </div>
+  </div>
+  © 2026 TECHIE GAMER MODS • Clean • Safe • Hacker-Styled
+</footer>
+
+<script src="js/pwa.js"></script>
+<script src="js/site-ui.js"></script>
+<script src="js/site-config.js"></script>
+<script src="js/api.js?v=20261006-2"></script>
+<script src="js/data.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    if (window.TGM_LIVE_READY) {
+      try { await window.TGM_LIVE_READY; } catch (_) {}
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const appId = params.get("id");
+
+    if (!appId) {
+      document.getElementById("downloadTitle").textContent = "Download page";
+      document.getElementById("downloadDate").textContent = "No app selected";
+      document.getElementById("redBannerText").textContent = "Please choose an app first";
+      document.getElementById("modVersions").innerHTML =
+        '<div class="download-box"><p style="margin:0;color:var(--muted)">Open an app from the catalog and use its Download button to reach the correct release.</p></div>';
+      document.getElementById("originalVersions").innerHTML = "";
+      document.getElementById("notesAppName").textContent = "the selected app";
+      return;
+    }
+
+    const normalizeRelated = value => String(value || "")
+      .toLowerCase()
+      .replace(/<[^>]*>/g, " ")
+      .replace(/[^a-z0-9&]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    const relatedDomains = record => {
+      const name = normalizeRelated(record.name);
+      const genre = normalizeRelated(record.genre);
+      const mod = normalizeRelated(record.modTitle || record.mod_info);
+      const desc = normalizeRelated(record.description || record.description_html);
+
+      const rules = [
+        ["video-editing", /(video editing|video editor|video players? (and|&) editors?|video production|motion graphics)/, /(capcut|inshot|kinemaster|alight motion|vn video|powerdirector|videoleap|filmora|viva video)/, /(video editor|video editing|edit (videos?|clips?)|video effects?|video transitions?|motion design)/],
+        ["photo-editing", /(photo editing|photo editor|photography|photo & video|photo and video)/, /(picsart|remini|lightroom|snapseed|photoshop|photoroom|pixlr)/, /(photo editor|photo editing|edit (photos?|pictures?)|retouch|image editor|photo effects?)/],
+        ["video-downloader", /(video downloader|downloader|download manager)/, /(snaptube|vidmate|tubemate|videoder)/, /(video downloader|download videos?|save videos?|media downloader)/],
+        ["music-audio", /(music|audio|music & audio|music player|audio player|music streaming)/, /(spotify|audiomack|youtube music|soundcloud|poweramp|apple music|deezer)/, /(music player|audio player|music streaming|stream music|podcast)/],
+        ["social-media", /(social|communication|social networking)/, /(instagram|whatsapp|gbwhatsapp|telegram|facebook|messenger|twitter|twitter x|tiktok|snapchat)/, /(social media|social networking|messaging app|chat app|instant messaging)/],
+        ["browser", /(browser|web browser)/, /(chrome|firefox|edge|opera|brave|browser)/, /(web browser|private browsing|browse the web)/],
+        ["file-tools", /(file manager|file explorer|archive)/, /(zarchiver|file manager|file explorer|solid explorer|7zip|rar)/, /(file manager|file explorer|archive manager|compress files?)/],
+        ["vpn-privacy", /(vpn|privacy|proxy)/, /(vpn|protonvpn|nordvpn|surfshark|mullvad|warp)/, /(virtual private network|vpn|proxy|privacy protection|dns)/],
+        ["anime-manga", /(anime|manga|otaku)/, /(crunchyroll|anime|manga)/, /(anime streaming|watch anime|read manga)/],
+        ["shooter-battle", /(fps|first person shooter|shooter|battle royale)/, /(free fire|pubg|call of duty|cod mobile|blood strike|modern combat|standoff)/, /(battle royale|battlefield|combat game|shooting game|aimbot|wallhack|headshot|no recoil|gunfight)/],
+        ["football", /(football|soccer)/, /(efootball|dream league|fifa|football manager)/, /(football game|soccer game)/],
+        ["racing", /(racing|racing game)/, /(asphalt|need for speed|carx|hill climb)/, /(racing game|race cars?|driving game)/],
+        ["strategy", /(strategy|strategy game)/, /(clash|warcraft|civilization|tactics)/, /(strategy game|tactical game|base building)/],
+        ["puzzle", /(puzzle|word game|trivia|board game|card game)/, /(puzzle|trivia|solitaire|chess|sudoku)/, /(puzzle game|word game|brain game|logic puzzle)/],
+        ["simulation", /(simulation|simulator|tycoon)/, /(simulator|tycoon|sandbox)/, /(simulation game|life simulator|city builder)/]
+      ];
+
+      const text = [name, genre, mod, desc].join(" ");
+      return rules
+        .filter(([,genreRx,nameRx,strongRx]) =>
+          genreRx.test(genre) || nameRx.test(name) || strongRx.test(text)
+        )
+        .map(([id]) => id);
+    };
+
+    const relatedDomains = record => {
+      const norm = value => String(value || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9&]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      const name = norm(record.name);
+      const genre = norm(record.genre);
+      const mod = norm(record.mod_info || record.modTitle);
+      const category = norm(record.category_slug || record.category);
+      const domains = [];
+
+      if (category === "games") {
+        const text = name + " " + genre + " " + mod;
+        if (
+          /free fire|pubg|call of duty|cod mobile|blood strike|modern combat|standoff/.test(name) ||
+          /fps|first person shooter|shooter|battle royale/.test(genre) ||
+          /aimbot|wallhack|headshot|no recoil|magic bullet/.test(text)
+        ) domains.push("shooter-battle");
+        if (/efootball|dream league|fifa|football manager/.test(name) || /football|soccer/.test(genre)) domains.push("football");
+        if (/asphalt|need for speed|carx|hill climb/.test(name) || /racing/.test(genre)) domains.push("racing");
+        if (/clash|warcraft|civilization|tactics/.test(name) || /strategy/.test(genre)) domains.push("strategy");
+        if (/puzzle|trivia|solitaire|chess|sudoku/.test(name) || /puzzle|word|trivia|board|card/.test(genre)) domains.push("puzzle");
+        if (/online|multiplayer|pvp|battle royale/.test(text)) domains.push("online-multiplayer");
+        return [...new Set(domains)];
+      }
+
+      if (
+        /inshot|capcut|kinemaster|alight motion|vn video|powerdirector|videoleap|filmora|viva video/.test(name) ||
+        /video editing|video editor|video players? (and|&) editors?|video production|motion graphics/.test(genre)
+      ) domains.push("video-editing");
+
+      if (
+        /inshot|picsart|remini|lightroom|snapseed|photoshop|photoroom|pixlr|canva/.test(name) ||
+        /photo editing|photo editor|photography/.test(genre)
+      ) domains.push("photo-editing");
+
+      if (
+        /snaptube|vidmate|tubemate|videoder/.test(name) ||
+        /video downloader|downloader|download manager/.test(genre)
+      ) domains.push("video-downloader");
+
+      if (
+        /spotify|audiomack|youtube music|soundcloud|poweramp|apple music|deezer/.test(name) ||
+        /music|audio|music player|audio player|music streaming/.test(genre)
+      ) domains.push("music-audio");
+
+      if (
+        /instagram|whatsapp|gbwhatsapp|telegram|facebook|messenger|twitter|twitter x|tiktok|snapchat/.test(name) ||
+        /social|communication|social networking/.test(genre)
+      ) domains.push("social-media");
+
+      if (/chrome|firefox|edge|opera|brave|browser/.test(name) || /browser|web browser/.test(genre)) domains.push("browser");
+      if (/zarchiver|file manager|file explorer|solid explorer|7zip|rar/.test(name) || /file manager|file explorer|archive/.test(genre)) domains.push("file-tools");
+      if (/vpn|protonvpn|nordvpn|surfshark|mullvad|warp/.test(name) || /vpn|privacy|proxy/.test(genre)) domains.push("vpn-privacy");
+      if (/crunchyroll|anime|manga/.test(name) || /anime|manga|otaku/.test(genre)) domains.push("anime-manga");
+
+      return [...new Set(domains)];
+    };
+
+    const renderRelated = (items, currentId, sourceApp) => {
+      const grid = document.getElementById("recommendedGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      const sourceDomains = new Set(relatedDomains(sourceApp || {}));
+      const sourceCategory = String((sourceApp || {}).category_slug || (sourceApp || {}).category || "")
+        .trim().toLowerCase();
+
+      const list = (items || [])
+        .filter(item => (item.slug || item.id) !== currentId)
+        .filter(item => {
+          const itemCategory = String(item.category_slug || item.category || "")
+            .trim().toLowerCase();
+          if (sourceCategory && itemCategory && itemCategory !== sourceCategory) return false;
+          if (!sourceDomains.size) return false;
+          const itemDomains = relatedDomains(item);
+          return itemDomains.some(domain => sourceDomains.has(domain));
+        })
+        .slice(0, 4);
+
+      list.forEach(rec => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const img = document.createElement("img");
+        img.src = rec.image || (rec.icon_url
+          ? (String(rec.icon_url).startsWith("http") ? rec.icon_url : window.TGMApi.base + "/" + String(rec.icon_url).replace(/^\//, ""))
+          : "images/logo.png");
+        img.onerror = () => { img.src = "images/logo.png"; };
+        card.appendChild(img);
+
+        const title = document.createElement("h3");
+        title.textContent = rec.name || "Related app";
+        card.appendChild(title);
+
+        const p = document.createElement("p");
+        const version = rec.version && rec.version !== "—" ? rec.version : "Release";
+        const size = rec.size_bytes
+          ? window.TGMApi.formatBytes(rec.size_bytes)
+          : (rec.size && rec.size !== "—" ? rec.size : "");
+        p.textContent = version + (size ? " • " + size : "");
+        card.appendChild(p);
+
+        const a = document.createElement("a");
+        a.href = "app.html?id=" + encodeURIComponent(rec.slug || rec.id);
+        a.textContent = "View Mod";
+        card.appendChild(a);
+
+        grid.appendChild(card);
+      });
+
+      if (!list.length) {
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted);">No related apps yet.</p>';
+      }
+    };
+
+    // Live release path: published Worker/R2 files get real internal download buttons.
+    if (window.TGMApi) {
+      try {
+        const live = await window.TGMApi.getApp(appId);
+        if (live && live.app) {
+          const app = live.app;
+          const versions = live.versions || [];
+          const files = live.files || [];
+          const assets = live.assets || [];
+          const tutorials = live.tutorials || [];
+
+          document.title = (app.name || "Download") + " | Techie Gamer Mods";
+          document.getElementById("appIconDownload").src = window.TGMApi.imageUrl(app.icon_url);
+          document.getElementById("downloadTitle").textContent =
+            "Download: " + app.name + (versions[0] ? " v" + versions[0].version_name : "");
+          document.getElementById("downloadDate").textContent =
+            app.updated_at || "Release date unavailable";
+          document.getElementById("redBannerText").textContent =
+            app.name + " - Available Releases";
+          document.getElementById("notesAppName").textContent = app.name;
+
+          const modVersions = document.getElementById("modVersions");
+          modVersions.innerHTML = "";
+
+          versions.forEach(version => {
+            const versionFiles = files.filter(file => file.version_id === version.id);
+            const box = document.createElement("div");
+            box.className = "download-box";
+
+            const heading = document.createElement("p");
+            heading.style.margin = "0 0 10px";
+            heading.style.color = "var(--neon)";
+            heading.style.fontWeight = "800";
+            heading.textContent = "v" + version.version_name +
+              (version.mod_info ? " — " + version.mod_info : "");
+            box.appendChild(heading);
+
+            const metadata = document.createElement("div");
+            metadata.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0 14px;";
+            const metaItems = [
+              ["Architecture", version.architecture || "Not specified"],
+              ["Minimum SDK", version.min_sdk || "Not specified"],
+              ["Target SDK", version.target_sdk || "Not specified"]
+            ];
+            metaItems.forEach(([label, value]) => {
+              const item = document.createElement("div");
+              item.style.cssText = "padding:8px 10px;border:1px solid rgba(0,255,156,.15);border-radius:10px;background:rgba(0,255,156,.03);";
+              item.textContent = label + ": " + value;
+              metadata.appendChild(item);
+            });
+            box.appendChild(metadata);
+
+            const apkFiles = versionFiles.filter(
+              file => String(file.file_type || "").toLowerCase() === "apk"
+            );
+
+            if (!apkFiles.length) {
+              const note = document.createElement("p");
+              note.textContent = versionFiles.length
+                ? "No published APK file is available for this version yet."
+                : "No published APK file is available for this version yet.";
+              box.appendChild(note);
+            } else {
+              // Public page exposes one APK download action per version.
+              const file = apkFiles[0];
+              const button = document.createElement("button");
+              button.className = "download-btn";
+              button.textContent = "⬇ DOWNLOAD MOD APK";
+              button.addEventListener("click", () => {
+                window.location.href =
+                  window.TGMApi.base + "/download/" + encodeURIComponent(file.id);
+              });
+              box.appendChild(button);
+
+              const info = document.createElement("p");
+              info.textContent =
+                String(file.original_name || "Download") + " • " +
+                window.TGMApi.formatBytes(file.bytes);
+              if (file.sha256) info.title = "SHA-256: " + file.sha256;
+              box.appendChild(info);
+            }
+
+            const versionAssets = assets.filter(asset => asset.version_id === version.id);
+            if (versionAssets.length) {
+              const assetTitle = document.createElement("p");
+              assetTitle.style.cssText = "margin:14px 0 8px;color:var(--neon);font-weight:800;";
+              assetTitle.textContent = "🧩 CONFIG / EXTRA DOWNLOADS";
+              box.appendChild(assetTitle);
+
+              versionAssets.forEach(asset => {
+                const row = document.createElement("div");
+                row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(0,255,156,.12);";
+
+                const labelWrap = document.createElement("div");
+                labelWrap.style.display = "flex";
+                labelWrap.style.flexDirection = "column";
+                labelWrap.style.gap = "3px";
+
+                const label = document.createElement("span");
+                label.textContent = asset.label || asset.original_name || "Extra download";
+                labelWrap.appendChild(label);
+
+                const meta = document.createElement("span");
+                meta.textContent =
+                  String(asset.asset_type || "asset").toUpperCase() + " • " +
+                  window.TGMApi.formatBytes(asset.bytes);
+                meta.style.cssText = "font-size:13px;color:var(--muted);";
+                labelWrap.appendChild(meta);
+
+                row.appendChild(labelWrap);
+
+                const button = document.createElement("button");
+                button.className = "download-btn";
+                button.style.margin = "0";
+                button.textContent = "⬇ " + (asset.label || "DOWNLOAD");
+                button.addEventListener("click", () => {
+                  window.location.href = window.TGMApi.base + "/download-asset/" + encodeURIComponent(asset.id);
+                });
+                row.appendChild(button);
+                box.appendChild(row);
+              });
+            }
+
+            modVersions.appendChild(box);
+          });
+
+          if (!versions.length) {
+            modVersions.innerHTML =
+              '<div class="download-box"><p style="margin:0;color:var(--muted)">No published release is available yet.</p></div>';
+          }
+
+          const originalVersions = document.getElementById("originalVersions");
+          originalVersions.innerHTML = "";
+          if (app.play_store_url) {
+            const box = document.createElement("div");
+            box.className = "download-box original";
+            const button = document.createElement("button");
+            button.className = "download-btn";
+            button.textContent = "↗ OPEN OFFICIAL STORE";
+            button.addEventListener("click", () =>
+              window.open(app.play_store_url, "_blank", "noopener")
+            );
+            box.appendChild(button);
+
+            const info = document.createElement("p");
+            info.textContent = "Official Google Play listing";
+            box.appendChild(info);
+            originalVersions.appendChild(box);
+          }
+
+          const tutorialLink = tutorials.find(t => t.video_url);
+          window.__TGM_RELATED_GENRE = String(app.genre || "").trim().toLowerCase();
+          window.__TGM_RELATED_CATEGORY = String(app.category_slug || "").trim().toLowerCase();
+          window.__TGM_RELATED_CATEGORY = String(app.category_slug || "").trim().toLowerCase();
+          window.__TGM_RELATED_DOMAINS = relatedDomains({
+            name: app.name,
+            genre: app.genre,
+            mod_info: versions[0]?.mod_info || "",
+            description_html: app.description_html || ""
+          });
+          renderRelated(live.related_apps || [], app.slug || app.id, app);
+          
+          if (tutorialLink) {
+            const social = document.querySelector(".social-section");
+            if (social && !social.querySelector(".live-tutorial-link")) {
+              const a = document.createElement("a");
+              a.className = "live-tutorial-link";
+              a.href = tutorialLink.video_url;
+              a.target = "_blank";
+              a.rel = "noopener";
+              a.textContent = "📺 Tutorial";
+              a.style.color = "var(--neon)";
+              a.style.display = "inline-block";
+              a.style.marginTop = "10px";
+              social.appendChild(a);
+            }
+          }
+          return;
+        }
+      } catch (error) {
+        console.warn("Live release unavailable; using legacy catalog:", error);
+      }
+    }
+
+    // Legacy fallback: keep one mod download slot and the official store.
+    // The live Worker/R2 path is used whenever a published database record exists.
+    if (typeof apps === "undefined") return;
+    const app = apps.find(a => a.id === appId);
+    if (!app) return;
+
+    document.getElementById("appIconDownload").src = app.image;
+    document.getElementById("downloadTitle").textContent =
+      "Download: " + app.name + " v" + app.version + " MOD APK (" +
+      (app.modTitle || "Premium Unlocked") + ")";
+    document.getElementById("downloadDate").textContent =
+      app.updated || "Release date unavailable";
+    document.getElementById("redBannerText").textContent =
+      app.name + " - All Mod";
+    document.getElementById("notesAppName").textContent = app.name;
+
+    const modVersions = document.getElementById("modVersions");
+    const originalVersions = document.getElementById("originalVersions");
+
+    modVersions.innerHTML = "";
+    originalVersions.innerHTML = "";
+
+    function isUsableUrl(value) {
+      if (!value || value === "#") return false;
+      try {
+        const url = new URL(value, window.location.href);
+        return (url.protocol === "http:" || url.protocol === "https:") &&
+          !/(example\.com|YOUR_|yournumber|yourchannel|yourinsta)/i.test(value);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    if (isUsableUrl(app.download_apk)) {
+      const box = document.createElement("div");
+      box.className = "download-box";
+      const button = document.createElement("button");
+      button.className = "download-btn";
+      button.textContent = "⬇ DOWNLOAD MOD APK";
+      button.addEventListener("click", () => { window.location.href = app.download_apk; });
+      box.appendChild(button);
+
+      const info = document.createElement("p");
+      info.textContent = "v" + app.version + " - " + (app.modTitle || "Premium Unlocked");
+      const size = document.createElement("span");
+      size.style.float = "right";
+      size.textContent = app.size || "—";
+      info.appendChild(size);
+      box.appendChild(info);
+      modVersions.appendChild(box);
+    }
+
+    if (isUsableUrl(app.playstore)) {
+      const box = document.createElement("div");
+      box.className = "download-box original";
+      const button = document.createElement("button");
+      button.className = "download-btn";
+      button.textContent = "↗ OPEN OFFICIAL STORE";
+      button.addEventListener("click", () => window.open(app.playstore, "_blank", "noopener"));
+      box.appendChild(button);
+
+      const info = document.createElement("p");
+      info.textContent = "Official Google Play listing";
+      box.appendChild(info);
+      originalVersions.appendChild(box);
+    }
+
+    window.__TGM_RELATED_GENRE = String(app.genre || "").trim().toLowerCase();
+    window.__TGM_RELATED_CATEGORY = String(app.category || "").trim().toLowerCase();
+
+    const normalizeRelated = (value) => String(value || "")
+      .toLowerCase()
+      .replace(/<[^>]*>/g, " ")
+      .replace(/[^a-z0-9]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    const domainGroups = [
+      ["video editing","video editor","video players & editors","video players and editors","video production","motion graphics","capcut","inshot","kinemaster","alight motion","vn video","powerdirector","videoleap"],
+      ["photo editing","photo editor","photography","photo & video","photo and video","picsart","lightroom","snapseed","photoshop","remini","photoroom"],
+      ["video downloader","downloader","download manager","snaptube","vidmate","tubemate"],
+      ["music & audio","music and audio","music player","audio player","music streaming","spotify","podcast"],
+      ["social media","social networking","social","communication","whatsapp","gbwhatsapp","telegram","instagram","facebook","messenger","twitter","tiktok"],
+      ["browser","web browser","firefox","chrome","edge","opera","brave"],
+      ["file manager","file explorer","zarchiver","archive","zip","rar"],
+      ["vpn","privacy","proxy","webrtc","dns"],
+      ["anime","manga","otaku","crunchyroll"],
+      ["shooter","first person shooter","fps","war","battle","battlefield","combat","shooting","battle royale","pubg","free fire","call of duty"],
+      ["football","soccer","fifa","efootball","dream league","football manager"],
+      ["racing","racing game","car game","asphalt","need for speed"],
+      ["strategy","strategy game","clash","warcraft","civilization","tactics"],
+      ["puzzle","puzzle game","word game","trivia","board game","card game","casino"],
+      ["simulation","simulation game","simulator","tycoon","sandbox","building"]
+    ];
+
+    const getDomains = (value) => {
+      const hay = normalizeRelated(value);
+      return domainGroups
+        .map((group, index) => ({
+          index,
+          hits: group.filter(term => hay.includes(normalizeRelated(term)))
+        }))
+        .filter(item => item.hits.length);
+    };
+
+    const sourceText = normalizeRelated(
+      [app.name, app.genre, app.description, app.modTitle].join(" ")
+    );
+    const sourceDomains = getDomains(sourceText);
+
+    window.__TGM_RELATED_CATEGORY = String(app.category || "").trim().toLowerCase();
+    window.__TGM_RELATED_DOMAINS = relatedDomains({
+      name: app.name,
+      genre: app.genre,
+      mod_info: app.modTitle || "",
+      description: app.description || ""
+    });
+
+    const sourceDomains = new Set(window.__TGM_RELATED_DOMAINS);
+    const relatedLegacy = apps
+      .filter(a => a.id !== appId && a.category === app.category)
+      .map(a => {
+        const candidateDomains = relatedDomains(a);
+        if (!candidateDomains.some(domain => sourceDomains.has(domain))) return null;
+        return {
+          id: a.id,
+          slug: a.id,
+          name: a.name,
+          version: a.version,
+          size: a.size,
+          image: a.image,
+          genre: a.genre,
+          category_slug: a.category
+        };
+      })
+      .filter(Boolean)
+      .slice(0, 4);
+    renderRelated(relatedLegacy, appId, app);
+  });
+</script>
+
+<!-- MATRIX RAIN -->
+<script>
+  const canvas = document.getElementById('matrix-canvas');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#\( %^&*()*&^%# \)@!~";
+  const matrixArray = matrix.split("");
+
+  let fontSize = 14;
+  let columns = canvas.width / fontSize;
+
+  const drops = [];
+  for (let x = 0; x < columns; x++) {
+    drops[x] = 1;
+  }
+
+  function draw() {
+    ctx.fillStyle = 'rgba(11, 15, 12, 0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = '#00ff9c';
+    ctx.font = fontSize + 'px monospace';
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+  }
+
+  setInterval(draw, 35);
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    columns = canvas.width / fontSize;
+  });
+</script>
+
+<!-- CSS FOR DOWNLOAD BOXES -->
+<style>
+.download-box {
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(0,255,156,0.3);
+}
+.download-box p {
+  margin: 10px 0 0;
+  color: white;
+}
+.original {
+  background: rgba(255,255,255,0.03);
+}
+</style>
+
 </body>
-</html>
+  </html>
