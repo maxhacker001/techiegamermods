@@ -552,13 +552,6 @@
     window.__TGM_RELATED_GENRE = String(app.genre || "").trim().toLowerCase();
     window.__TGM_RELATED_CATEGORY = String(app.category || "").trim().toLowerCase();
 
-    const normalizeRelated = (value) => String(value || "")
-      .toLowerCase()
-      .replace(/<[^>]*>/g, " ")
-      .replace(/[^a-z0-9]+/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-
     const domainGroups = [
       ["video editing","video editor","video players & editors","video players and editors","video production","motion graphics","capcut","inshot","kinemaster","alight motion","vn video","powerdirector","videoleap"],
       ["photo editing","photo editor","photography","photo & video","photo and video","picsart","lightroom","snapseed","photoshop","remini","photoroom"],
@@ -590,7 +583,6 @@
     const sourceText = normalizeRelated(
       [app.name, app.genre, app.description, app.modTitle].join(" ")
     );
-    const sourceDomains = getDomains(sourceText);
 
     window.__TGM_RELATED_CATEGORY = String(app.category || "").trim().toLowerCase();
     window.__TGM_RELATED_DOMAINS = relatedDomains({
