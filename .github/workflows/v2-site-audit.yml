@@ -118,6 +118,7 @@ jobs:
           import re
           import time
           import urllib.request
+          import urllib.parse
           from pathlib import Path
           from urllib.error import HTTPError, URLError
 
@@ -171,7 +172,7 @@ jobs:
                       raise RuntimeError("Cloudflare D1 public catalog did not return any published apps.")
 
                   slug = apps[0].get("slug") or apps[0].get("id")
-                  detail_status, _, detail_bytes = get(api + "/api/apps/" + urllib.request.quote(slug, safe=""))
+                  detail_status, _, detail_bytes = get(api + "/api/apps/" + urllib.parse.quote(slug, safe=""))
                   detail = json.loads(detail_bytes.decode("utf-8", "replace"))
                   if detail_status != 200 or not detail.get("app"):
                       raise RuntimeError("Cloudflare app-detail endpoint failed for " + str(slug))
