@@ -17,7 +17,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Audit storefront and preserved Admin CMS
+      - name: Audit restored green-neon storefront and preserved Admin CMS
         run: |
           python - <<'PY'
           import json
@@ -65,21 +65,24 @@ jobs:
                   raise SystemExit("Placeholder URL or token found in JSON catalogue record: " + item["slug"])
 
           html = (root / "index.html").read_text(encoding="utf-8")
+          css = (root / "css/style.css").read_text(encoding="utf-8")
           for expected in [
-              'class="site-header"',
-              'class="desktop-nav"',
-              'class="mobile-nav"',
-              'id="theme-toggle"',
-              'id="header-search"',
-              'id="app"',
+              'id="matrix-canvas"',
+              'id="menuToggle"',
+              'id="sidebar"',
+              'data-category="apps"',
+              'data-category="games"',
+              'data-category="tutorials"',
           ]:
               if expected not in html:
-                  raise SystemExit("Missing storefront shell element: " + expected)
+                  raise SystemExit("Missing restored green-neon storefront element: " + expected)
 
-          if 'id="sidebar"' in html or 'id="menuToggle"' in html:
-              raise SystemExit("Retired duplicate drawer navigation is still present in the public shell")
+          if "--neon:#00ff9c" not in css.replace(" ", "").lower():
+              raise SystemExit("Restored neon-green theme color #00ff9c is missing from css/style.css")
+          if "matrix-canvas" not in css:
+              raise SystemExit("Matrix background styling is missing from css/style.css")
 
-          print("Storefront file, data, navigation and Admin-preservation audit passed.")
+          print("Green-neon storefront, catalogue data and preserved Admin CMS audit passed.")
           PY
 
       - name: JavaScript syntax
@@ -103,7 +106,8 @@ jobs:
                   path.write_text(script, encoding="utf-8")
                   subprocess.run(["node", "--check", str(path)], check=True)
           PY
-      - name: Wait for GitHub Pages and verify the live storefront
+
+      - name: Wait for GitHub Pages and verify the live green-neon storefront
         env:
           SITE_URL: https://maxhacker001.github.io/techiegamermods/
         run: |
@@ -116,47 +120,45 @@ jobs:
           from urllib.error import HTTPError, URLError
 
           local_html = Path("index.html").read_text(encoding="utf-8")
-          assets = [
-              "css/style.css",
-              "js/pwa.js",
-              "js/api.js",
-              "js/storefront.js",
-          ]
-          versions = set()
-          for asset in assets:
-              match = re.search(re.escape(asset) + r"\?v=([A-Za-z0-9._-]+)", local_html)
-              if not match:
-                  raise SystemExit("Missing versioned asset reference: " + asset)
-              versions.add(match.group(1))
+          local_css = Path("css/style.css").read_text(encoding="utf-8")
+          css_match = re.search(r'css/style\.css\?v=([A-Za-z0-9._-]+)', local_html)
+          if not css_match:
+              raise SystemExit("Missing versioned stylesheet reference in index.html")
 
-          if len(versions) != 1:
-              raise SystemExit("Storefront assets do not share one cache version: " + ", ".join(sorted(versions)))
-
-          version = next(iter(versions))
+          css_url = "css/style.css?v=" + css_match.group(1)
           site = os.environ["SITE_URL"]
-          last_error = "The public page has not served the expected asset version yet."
+          last_error = "The live page has not served the restored storefront yet."
 
-          for attempt in range(1, 25):
+          for attempt in range(1, 13):
               try:
-                  request = urllib.request.Request(site, headers={"User-Agent": "TGM-Storefront-Live-Audit/1.0"})
-                  with urllib.request.urlopen(request, timeout=20) as response:
+                  request = urllib.request.Request(site, headers={"User-Agent": "TGM-Green-Theme-Live-Audit/1.0"})
+                  with urllib.request.urlopen(request, timeout=15) as response:
                       live_html = response.read().decode("utf-8", "replace")
                       status = response.status
 
-                  missing = [asset + "?v=" + version for asset in assets if asset + "?v=" + version not in live_html]
-                  shell_missing = [marker for marker in ('class="site-header"', 'class="mobile-nav"', 'id="app"') if marker not in live_html]
+                  markers = ('id="matrix-canvas"', 'id="menuToggle"', 'id="sidebar"')
+                  missing = [marker for marker in markers if marker not in live_html]
+                  if status == 200 and not missing:
+                      css_request = urllib.request.Request(
+                          urllib.request.urljoin(site, css_url),
+                          headers={"User-Agent": "TGM-Green-Theme-Live-Audit/1.0"}
+                      )
+                      with urllib.request.urlopen(css_request, timeout=15) as response:
+                          live_css = response.read().decode("utf-8", "replace")
+                          css_status = response.status
 
-                  if status == 200 and not missing and not shell_missing:
-                      print(f"Live GitHub Pages storefront smoke test passed: {site}")
-                      print(f"HTTP {status}; deployed asset version {version} is live.")
-                      raise SystemExit(0)
-
-                  last_error = "Live HTML is not yet current. Missing assets: " + ", ".join(missing) + "; missing shell markers: " + ", ".join(shell_missing)
+                      if css_status == 200 and "--neon:#00ff9c" in live_css.replace(" ", "").lower():
+                          print(f"Live green-neon storefront smoke test passed: {site}")
+                          print(f"HTTP {status}; matrix background, original drawer and neon-green stylesheet are live.")
+                          raise SystemExit(0)
+                      last_error = f"Live stylesheet did not return the expected neon-green CSS (HTTP {css_status})."
+                  else:
+                      last_error = f"Live HTML is not the restored storefront (HTTP {status}); missing markers: {missing}"
               except (HTTPError, URLError, TimeoutError) as error:
                   last_error = str(error)
 
-              print(f"Attempt {attempt}/24: {last_error}")
+              print(f"Attempt {attempt}/12: {last_error}")
               time.sleep(10)
 
-          raise SystemExit("GitHub Pages did not serve the new storefront build within the validation window: " + last_error)
+          raise SystemExit("GitHub Pages did not serve the restored green-neon storefront: " + last_error)
           PY
