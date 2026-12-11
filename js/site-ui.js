@@ -12,12 +12,20 @@
         if (!sidebar || !overlay) return;
         sidebar.classList.add("open");
         overlay.classList.add("open");
+        if (menu) {
+          menu.setAttribute("aria-expanded", "true");
+          menu.setAttribute("aria-label", "Close navigation");
+        }
         document.documentElement.classList.add("tgm-drawer-open");
         document.body.classList.add("tgm-drawer-open");
       },
       close() {
         if (sidebar) sidebar.classList.remove("open");
         if (overlay) overlay.classList.remove("open");
+        if (menu) {
+          menu.setAttribute("aria-expanded", "false");
+          menu.setAttribute("aria-label", "Open navigation");
+        }
         document.documentElement.classList.remove("tgm-drawer-open");
         document.body.classList.remove("tgm-drawer-open");
       },
@@ -27,12 +35,6 @@
       }
     };
     window.TGMDrawer = drawer;
-
-    if (menu && window.matchMedia("(max-width:680px)").matches) {
-      menu.style.position = "absolute";
-      menu.style.top = "3px";
-      menu.style.left = "4px";
-    }
 
     if (menu && sidebar && overlay && !menu.dataset.uiBound) {
       menu.dataset.uiBound = "1";
@@ -44,13 +46,13 @@
     }
 
     const modeToggles = document.querySelectorAll(".mode-toggle");
-    const modeTextNodes = document.querySelectorAll("#modeText");
+    const modeTextNodes = document.querySelectorAll("#modeText, .top-nav-theme");
     if (modeToggles.length) {
       const apply = () => {
-        const light = localStorage.getItem("theme") === "light";
-        document.body.classList.toggle("light", light);
+        const dark = localStorage.getItem("theme") === "dark";
+        document.body.classList.toggle("dark", dark);
         modeTextNodes.forEach(node => {
-          node.textContent = light ? "🌙 Dark Mode" : "☀ Light Mode";
+          node.textContent = dark ? "Light mode" : "Dark mode";
         });
       };
       apply();
@@ -59,10 +61,7 @@
         modeToggle.dataset.uiBound = "1";
         modeToggle.addEventListener("click", event => {
           event.preventDefault();
-          localStorage.setItem(
-            "theme",
-            document.body.classList.contains("light") ? "dark" : "light"
-          );
+          localStorage.setItem("theme", document.body.classList.contains("dark") ? "light" : "dark");
           apply();
         });
       });

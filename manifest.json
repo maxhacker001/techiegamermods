@@ -6,8 +6,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0f0c",
-  "theme_color": "#00ff9c",
+  "background_color": "#f3f5f6",
+  "theme_color": "#18242c",
   "icons": [
     {
       "src": "./images/techie-gamer-icon.webp",

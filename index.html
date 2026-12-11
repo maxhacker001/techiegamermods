@@ -6,40 +6,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Techie Gamer Mods — a mobile-first catalog for Android apps, games, and modding tutorials.">
   <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://maxhacker001.github.io/techiegamermods/">
+  <link rel="canonical" href="https://techiegamermods.vercel.app/">
   <meta property="og:title" content="Techie Gamer Mods">
   <meta property="og:description" content="Android apps, games, and modding tutorials.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://maxhacker001.github.io/techiegamermods/">
-  <link rel="stylesheet" href="css/style.css?v=20261005-11">
+  <meta property="og:url" content="https://techiegamermods.vercel.app/">
+  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261211-1">
 
   <!-- PWA MANIFEST & ICONS -->
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/webp" href="images/techie-gamer-icon.webp?v=20261005-logo2">
   <link rel="apple-touch-icon" href="images/techie-gamer-icon.webp?v=20261005-logo2">
-  <meta name="theme-color" content="#0b0f0c">
+  <meta name="theme-color" content="#18242c">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 
 <body>
 
-<!-- MATRIX RAIN -->
-<canvas id="matrix-canvas"></canvas>
-
 <!-- HAMBURGER BUTTON -->
-<div id="menuToggle">≡</div>
+<button id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
 
 <!-- SIDEBAR DRAWER -->
 <div id="sidebar">
-  <a href="#" class="sidebar-item home active">🏠 Home</a>
-  <a href="#" class="sidebar-item apps" data-category="apps">📱 App Mods</a>
-  <a href="#" class="sidebar-item games" data-category="games">🎮 Game Mods</a>
-  <a href="#" class="sidebar-item tutorials" data-category="tutorials">🔧 Modding Tutorials</a>
-  <a href="#" class="sidebar-item blog">📝 Blog</a>
-  <a href="#" class="sidebar-item faq">❓ FAQ</a>
+  <a href="#" class="sidebar-item home active">Home</a>
+  <a href="#" class="sidebar-item apps" data-category="apps">Apps</a>
+  <a href="#" class="sidebar-item games" data-category="games">Games</a>
+  <a href="#" class="sidebar-item tutorials" data-category="tutorials">Tutorials</a>
+  <a href="#" class="sidebar-item blog">Updates</a>
+  <a href="#" class="sidebar-item faq">FAQ</a>
   <a href="#" class="sidebar-item mode-toggle">
-    <span id="modeText">☀ Light Mode</span>
+    <span id="modeText">Dark mode</span>
   </a>
 </div>
 
@@ -68,31 +65,37 @@
         </div>
 
         <nav class="tgm-main-nav" aria-label="Primary">
-          <a href="#" class="top-nav-link home active">⌂ <span>Home</span></a>
-          <a href="#" class="top-nav-link" data-category="apps">▣ <span>Apps</span></a>
-          <a href="#" class="top-nav-link" data-category="games">🎮 <span>Games</span></a>
-          <a href="#" class="top-nav-link" data-category="tutorials">▤ <span>Tutorials</span></a>
-          <a href="#" class="top-nav-link blog updates" data-page="updates">◴ <span>Updates</span></a>
-          <button type="button" class="top-nav-theme mode-toggle" aria-label="Toggle theme">☼</button>
+          <a href="#" class="top-nav-link home active"><span>Home</span></a>
+          <a href="#" class="top-nav-link" data-category="apps"><span>Apps</span></a>
+          <a href="#" class="top-nav-link" data-category="games"><span>Games</span></a>
+          <a href="#" class="top-nav-link" data-category="tutorials"><span>Tutorials</span></a>
+          <a href="#" class="top-nav-link blog updates" data-page="updates"><span>Updates</span></a>
+          <button type="button" class="top-nav-theme mode-toggle" aria-label="Toggle theme">Dark mode</button>
         </nav>
       </div>
     </header>
 
-    <div class="hero tgm-hero">
-      <img class="tgm-reference-hero" src="images/tgm-reference-hero.webp" alt="Techie Gamer Mods reference banner">
-
-      <!-- Functional search overlay: the supplied banner remains the visual source. -->
-      <div class="tgm-reference-search">
-        <span aria-hidden="true">⌕</span>
-        <input id="searchInput" placeholder="Search mods, apps, games..." autocomplete="off">
-        <button id="searchBtn" type="button">GO</button>
+    <section class="hero tgm-hero" aria-labelledby="heroTitle">
+      <div class="tgm-hero-copy">
+        <span class="tgm-kicker">ANDROID APPS &amp; GAMES</span>
+        <h1 id="heroTitle">Find your next <span>favorite</span></h1>
+        <p>Browse the latest apps, games and helpful Android guides from Techie Gamer Mods.</p>
+        <div class="tgm-reference-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" placeholder="Search apps, games and mods" autocomplete="off" aria-label="Search apps, games and mods">
+          <button id="searchBtn" type="button">Search</button>
+        </div>
       </div>
-    </div>
+      <div class="tgm-hero-art" aria-hidden="true">
+        <div class="tgm-hero-mark"><img src="images/techie-gamer-icon.webp?v=20261005-logo2" alt=""></div>
+        <div class="tgm-hero-art-copy"><strong>TECHIE GAMER MODS</strong><span>Apps · Games · Guides</span></div>
+      </div>
+    </section>
 
     <div id="catalogDashboard" class="tgm-dashboard">
       <section class="tgm-catalog-section" id="trendingSection">
         <div class="tgm-section-head">
-          <div class="tgm-section-title"><span>🤖</span><h2>Essential Apps</h2><p>Popular modded apps with premium features unlocked</p></div>
+          <div class="tgm-section-title"><span>A</span><h2>Essential Apps</h2><p>Popular apps and tools</p></div>
           <a href="#essential-apps" class="tgm-view-more" data-home-section="essential-apps">View More <span>→</span></a>
         </div>
         <div class="tgm-two-col-grid" id="essentialAppsGrid"></div>
@@ -100,7 +103,7 @@
 
       <section class="tgm-catalog-section" id="games-mod-latest">
         <div class="tgm-section-head">
-          <div class="tgm-section-title"><span>🎮</span><h2>Games Mod - Latest</h2><p>Latest modded games with unlimited resources</p></div>
+          <div class="tgm-section-title"><span>G</span><h2>Latest Games</h2><p>New and updated games</p></div>
           <a href="#games-mod-latest" class="tgm-view-more" data-home-section="games-mod-latest">View More <span>→</span></a>
         </div>
         <div class="tgm-two-col-grid" id="gamesLatestGrid"></div>
@@ -108,7 +111,7 @@
 
       <section class="tgm-catalog-section" id="premium-apps-latest">
         <div class="tgm-section-head">
-          <div class="tgm-section-title"><span>♛</span><h2>Premium Apps - Latest</h2><p>Premium apps with unlocked features</p></div>
+          <div class="tgm-section-title"><span>P</span><h2>Premium Apps</h2><p>Apps with extra features</p></div>
           <a href="#premium-apps-latest" class="tgm-view-more" data-home-section="premium-apps-latest">View More <span>→</span></a>
         </div>
         <div class="tgm-two-col-grid" id="premiumAppsGrid"></div>
@@ -116,7 +119,7 @@
 
       <section class="tgm-catalog-section" id="editors-choice">
         <div class="tgm-section-head">
-          <div class="tgm-section-title"><span>★</span><h2>Editor's Choice</h2><p>Handpicked mods you shouldn't miss</p></div>
+          <div class="tgm-section-title"><span>★</span><h2>Editor's Choice</h2><p>Handpicked releases</p></div>
           <a href="#editors-choice" class="tgm-view-more" data-home-section="editors-choice">View More <span>→</span></a>
         </div>
         <div class="tgm-two-col-grid" id="editorsChoiceGrid"></div>
@@ -124,7 +127,7 @@
 
       <section class="tgm-catalog-section" id="early-access" hidden>
         <div class="tgm-section-head">
-          <div class="tgm-section-title"><span>🚀</span><h2>Early Access</h2><p>New and early releases</p></div>
+          <div class="tgm-section-title"><span>↗</span><h2>Early Access</h2><p>New and early releases</p></div>
           <a href="#early-access" class="tgm-view-more" data-home-section="early-access">View More <span>→</span></a>
         </div>
         <div class="tgm-two-col-grid" id="earlyAccessGrid"></div>
@@ -132,7 +135,7 @@
 
       <section class="tgm-category-section" id="catalog-categories">
         <div class="tgm-section-head">
-          <div class="tgm-section-title"><span>▦</span><h2>Categories</h2><p>Browse by agenda and genre</p></div>
+          <div class="tgm-section-title"><span>▦</span><h2>Browse by category</h2><p>Find apps and games by type</p></div>
         </div>
         <div class="tgm-category-columns">
           <div><h3>Apps</h3><div id="appCategoryLinks" class="tgm-category-grid"></div></div>
@@ -163,7 +166,7 @@
     </header>
 
     <div style="padding:20px;">
-      <h2 id="categoryTitle" style="color:var(--neon); text-align:center; margin:20px 0;">App Mods</h2>
+      <h2 id="categoryTitle" style="color:var(--accent); text-align:center; margin:20px 0;">Apps</h2>
       <div class="grid" id="categoryGrid"></div>
     </div>
   </div>
@@ -179,9 +182,9 @@
       </div>
     </header>
 
-    <h2 style="color:var(--neon); text-align:center; margin:30px 0;">📝 Blog</h2>
-    <div style="background:rgba(255,255,255,0.05); padding:20px; border-radius:15px; border:1px solid var(--neon);">
-      <h3 style="color:var(--neon);">Latest Updates</h3>
+    <h2 style="color:var(--accent); text-align:center; margin:30px 0;">Updates</h2>
+    <div style="background:rgba(255,255,255,0.05); padding:20px; border-radius:15px; border:1px solid var(--accent);">
+      <h3 style="color:var(--accent);">Latest Updates</h3>
       <p>Stay tuned for new releases, tutorials, and platform updates.</p>
       <p>Release dates, file information, and verification details will be shown from the new data system as the V2 backend is introduced.</p>
       <p>Use the contact links published on the site for updates.</p>
@@ -199,37 +202,31 @@
       </div>
     </header>
 
-    <h2 style="color:var(--neon); text-align:center; margin:30px 0;">❓ FAQ</h2>
-    <div style="background:rgba(255,255,255,0.05); padding:20px; border-radius:15px; border:1px solid var(--neon); line-height:1.6;">
-      <h3 style="color:var(--neon);">Are downloads verified?</h3>
+    <h2 style="color:var(--accent); text-align:center; margin:30px 0;">Frequently asked questions</h2>
+    <div style="background:rgba(255,255,255,0.05); padding:20px; border-radius:15px; border:1px solid var(--accent); line-height:1.6;">
+      <h3 style="color:var(--accent);">Are downloads verified?</h3>
       <p>Verification status will be shown from the V2 file-verification system. Until that system is live, treat third-party modified packages as unverified and inspect files yourself before installing.</p>
 
-      <h3 style="color:var(--neon);">How to install?</h3>
+      <h3 style="color:var(--accent);">How to install?</h3>
       <p>Uninstall original app → Install our mod → Open and enjoy premium features!</p>
 
-      <h3 style="color:var(--neon);">Can modified apps or games be risky?</h3>
+      <h3 style="color:var(--accent);">Can modified apps or games be risky?</h3>
       <p>Yes. Modified packages can behave differently from official releases and may carry security, account, or compatibility risks. Check the app-specific notes before installing.</p>
 
-      <h3 style="color:var(--neon);">New mods?</h3>
+      <h3 style="color:var(--accent);">New mods?</h3>
       <p>We update daily. Join WhatsApp for instant notifications.</p>
     </div>
   </div>
 
 </div>
 
-<!-- FOOTER WITH COUNTERS -->
-<footer>
-  <div style="margin:20px 0; font-size:14px;">
-    <div style="margin-bottom:8px;">
-      <span style="color:var(--neon); font-weight:700;">Total Downloads:</span>
-      <span style="color:white; font-size:20px; font-weight:800; margin-left:8px;">1,234,567</span>
-    </div>
-    <div>
-      <span style="color:var(--neon); font-weight:700;">Active Users:</span>
-      <span style="color:white; font-size:20px; font-weight:800; margin-left:8px;">8,901</span>
-    </div>
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-brand"><strong>TECHIE GAMER MODS</strong><p>Android apps, games and practical guides.</p></div>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="#" data-category="apps">Apps</a><a href="#" data-category="games">Games</a><a href="#" data-category="tutorials">Tutorials</a><a href="#" data-page="faq">FAQ</a></nav>
+    <small>© 2026 Techie Gamer Mods. All rights reserved.</small>
   </div>
-  © 2026 TECHIE GAMER MODS • All Rights Reserved
 </footer>
 
 <!-- FLOATING WHATSAPP BUTTON -->
@@ -241,19 +238,7 @@
 <script>
   let deferredPrompt;
   const installBtn = document.createElement('div');
-  installBtn.style.position = 'fixed';
-  installBtn.style.bottom = '80px';
-  installBtn.style.left = '50%';
-  installBtn.style.transform = 'translateX(-50%)';
-  installBtn.style.background = 'var(--neon)';
-  installBtn.style.color = 'black';
-  installBtn.style.padding = '12px 28px';
-  installBtn.style.borderRadius = '30px';
-  installBtn.style.fontWeight = '700';
-  installBtn.style.fontSize = '15px';
-  installBtn.style.boxShadow = '0 0 30px rgba(0,255,156,.6)';
-  installBtn.style.zIndex = '999';
-  installBtn.style.cursor = 'pointer';
+  installBtn.className = 'pwa-install-prompt';
   installBtn.style.display = 'none';
   installBtn.textContent = '📲 Install App';
   document.body.appendChild(installBtn);
@@ -284,58 +269,12 @@
 <script src="js/api.js?v=20261006-3"></script>
 <script src="js/data.js"></script>
 <script src="js/security.js"></script>
-<script src="js/pwa.js?v=20261211-1"></script>
-<script src="js/site-ui.js?v=20261005-11"></script>
+<script src="js/pwa.js?v=20261211-2"></script>
+<script src="js/site-ui.js?v=20261211-1"></script>
 <script src="js/live-catalog.js?v=20261005-13"></script>
-<script src="js/home-sections.js?v=20261005-11"></script>
+<script src="js/home-sections.js?v=20261211-1"></script>
 
 <!-- Live catalog renderer: js/live-catalog.js -->
-
-<!-- MATRIX RAIN SCRIPT -->
-<script>
-  const canvas = document.getElementById('matrix-canvas');
-  const ctx = canvas.getContext('2d');
-
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#\( %^&*()*&^%# \)@!~";
-  const matrixArray = matrix.split("");
-
-  let fontSize = 14;
-  let columns = canvas.width / fontSize;
-
-  const drops = [];
-  for (let x = 0; x < columns; x++) {
-    drops[x] = 1;
-  }
-
-  function draw() {
-    ctx.fillStyle = 'rgba(11, 15, 12, 0.05)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.fillStyle = '#00ff9c';
-    ctx.font = fontSize + 'px monospace';
-
-    for (let i = 0; i < drops.length; i++) {
-      const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
-      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-        drops[i] = 0;
-      }
-      drops[i]++;
-    }
-  }
-
-  setInterval(draw, 35);
-
-  window.addEventListener('resize', () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    columns = canvas.width / fontSize;
-  });
-</script>
 
 </body>
   </html>

@@ -30,14 +30,14 @@
     const badge = category === "games" ? "MOD" : "MOD";
 
     return `
-      <article class="tgm-app-row" data-app-href="app.html?id=${id}" role="link" tabindex="0" aria-label="View \${esc(name)}">
+      <article class="tgm-app-row" data-app-href="app.html?id=${id}" role="link" tabindex="0" aria-label="View ${esc(name)}">
         <a class="tgm-app-image-link" href="app.html?id=${id}" aria-label="View ${esc(name)}">
           <img src="${esc(image)}" alt="${esc(name)}" loading="lazy" onerror="this.src='images/logo.png'">
         </a>
         <div class="tgm-app-copy">
           <h3 title="${esc(name)}">${esc(name)}</h3>
-          <div class="tgm-meta">☁ <span>${esc(version)}</span> &nbsp;&nbsp; ▣ <span>${esc(size)}</span></div>
-          <div class="tgm-featureline">🛠 <span>${esc(featureLine(app))}</span></div>
+        <div class="tgm-meta"><span>v${esc(version)}</span><span aria-hidden="true">·</span><span>${esc(size)}</span></div>
+        <div class="tgm-featureline">${esc(featureLine(app))}</div>
         </div>
         <a class="tgm-badge" href="app.html?id=${id}">${badge}</a>
       </article>

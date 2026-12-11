@@ -1,4 +1,4 @@
-const CACHE_NAME = "tgm-shell-v3";
+const CACHE_NAME = "tgm-shell-v5";
 const SHELL = [
   "./",
   "./index.html",
@@ -7,7 +7,7 @@ const SHELL = [
   "./tutorial.html",
   "./offline.html",
   "./manifest.json",
-  "./css/style.css",
+  "./css/techie-gamer-ui.css",
   "./js/site-config.js",
   "./js/api.js",
   "./js/data.js",
@@ -20,7 +20,7 @@ const SHELL = [
   "./js/live-catalog.js",
   "./images/logo.png",
   "./images/techie-gamer-icon.webp",
-  "./images/tgm-reference-hero.webp"
+  "./images/techie-gamer-icon.svg"
 ];
 
 self.addEventListener("install", (event) => {

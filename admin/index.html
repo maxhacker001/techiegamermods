@@ -6,11 +6,11 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Techie Gamer Mods — Admin</title>
   <style>
-    :root{--bg:#07100c;--panel:#101b15;--panel2:#0b1510;--border:rgba(0,255,156,.2);--neon:#00ff9c;--muted:#9fbfb1;--text:#e6fff4;--danger:#ff6b6b;--warn:#ffd166}
+    :root{--bg:#f3f5f6;--panel:#fff;--panel2:#f7f9f8;--border:#e1e7e9;--accent:#557968;--muted:#697780;--text:#1d2932;--danger:#a24747;--warn:#876a2e}
     *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(circle at top,#0d1912,#060a08);color:var(--text);font-family:Segoe UI,Roboto,Arial,sans-serif}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
     main{max-width:1180px;margin:auto;padding:20px}
-    h1,h2,h3{color:var(--neon)}
+    h1,h2,h3{color:var(--accent)}
     .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:20px}
     .muted{color:var(--muted)}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
@@ -19,8 +19,8 @@
     label{display:block;margin:12px 0 6px;color:var(--muted);font-size:13px}
     input,textarea,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--text);outline:none;font:inherit}
     textarea{font-family:inherit;font-size:14px;line-height:1.55;resize:vertical;min-height:120px}
-    input:focus,textarea:focus,select:focus{border-color:var(--neon)}
-    button{border:0;border-radius:10px;padding:11px 15px;background:var(--neon);color:#05100a;font-weight:800;cursor:pointer}
+    input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+    button{border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
     button.secondary{background:#173127;color:var(--text)}
     button.danger{background:#7f1d1d;color:#fff}
     button.warn{background:#735b12;color:#fff}
@@ -28,15 +28,15 @@
     .toolbar{display:flex;gap:8px;flex-wrap:wrap}
     .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
     .stat{background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:14px}
-    .stat strong{display:block;font-size:26px;color:var(--neon)}
+    .stat strong{display:block;font-size:26px;color:var(--accent)}
     table{width:100%;border-collapse:collapse}
-    th,td{padding:10px;border-bottom:1px solid rgba(0,255,156,.1);text-align:left;font-size:13px;vertical-align:top}
+    th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left;font-size:13px;vertical-align:top}
     th{color:var(--muted)}
     .badge{display:inline-block;border-radius:999px;padding:4px 8px;font-size:11px;border:1px solid var(--border)}
-    .ok{color:var(--neon);border-color:rgba(0,255,156,.4)}
+    .ok{color:var(--accent);border-color:var(--border)}
     .bad{color:var(--danger);border-color:rgba(255,107,107,.4)}
-    pre{white-space:pre-wrap;word-break:break-word;background:#050a07;padding:12px;border-radius:10px;color:var(--muted);min-height:52px}
-    .notice{padding:12px;border-radius:12px;background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.22);color:#ffe9a7}
+    pre{white-space:pre-wrap;word-break:break-word;background:var(--panel2);padding:12px;border-radius:10px;color:var(--muted);min-height:52px}
+    .notice{padding:12px;border-radius:12px;background:#fbf7e9;border:1px solid #eee1b6;color:#755f2e}
     .hidden{display:none}
     button.loading{position:relative}
     button.loading::after{content:"";display:inline-block;width:11px;height:11px;margin-left:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-1px}
@@ -395,7 +395,7 @@ async function request(path, options={}) {
 
 function setConnectionState(message, ok=false) {
   $('conn').textContent = message;
-  $('conn').style.color = ok ? 'var(--neon)' : 'var(--warn)';
+  $('conn').style.color = ok ? 'var(--accent)' : 'var(--warn)';
 }
 
 function saveSession() {

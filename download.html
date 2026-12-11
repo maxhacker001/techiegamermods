@@ -7,8 +7,8 @@
   <meta name="description" content="Download and version information for Techie Gamer Mods releases.">
   <meta name="robots" content="noindex,follow">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0b0f0c">
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#18242c">
+  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261211-1">
 </head>
 
 <body>
@@ -16,22 +16,19 @@
 
 
 
-<!-- MATRIX RAIN -->
-<canvas id="matrix-canvas"></canvas>
-
 <!-- HAMBURGER BUTTON -->
-<div id="menuToggle">≡</div>
+<button id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
 
 <!-- SIDEBAR DRAWER -->
 <div id="sidebar">
-  <a href="index.html" class="sidebar-item home">🏠 Home</a>
-  <a href="index.html#apps" class="sidebar-item apps">📱 App Mods</a>
-  <a href="index.html#games" class="sidebar-item games">🎮 Game Mods</a>
-  <a href="index.html#tutorials" class="sidebar-item tutorials">🔧 Modding Tutorials</a>
-  <a href="index.html#blog" class="sidebar-item blog">📝 Blog</a>
-  <a href="index.html#faq" class="sidebar-item faq">❓ FAQ</a>
+  <a href="index.html" class="sidebar-item home">Home</a>
+  <a href="index.html#apps" class="sidebar-item apps">Apps</a>
+  <a href="index.html#games" class="sidebar-item games">Games</a>
+  <a href="index.html#tutorials" class="sidebar-item tutorials">Tutorials</a>
+  <a href="index.html#blog" class="sidebar-item blog">Updates</a>
+  <a href="index.html#faq" class="sidebar-item faq">FAQ</a>
   <a href="#" class="sidebar-item mode-toggle">
-    <span id="modeText">☀ Light Mode</span>
+    <span id="modeText">Dark mode</span>
   </a>
 </div>
 
@@ -50,7 +47,7 @@
 
 <div class="app-page">
 
-  <!-- APP ICON LEFT + TITLE RIGHT (EXACTLY LIKE APP.HTML) -->
+  <!-- App icon and release title -->
   <div class="app-header" style="display:flex; align-items:center; padding:20px; gap:20px;">
     <img id="appIconDownload" src="images/logo.png" alt="App Icon" style="width:80px; height:80px; border-radius:15px;">
     <div>
@@ -59,7 +56,7 @@
     </div>
   </div>
 
-  <!-- RED BANNER -->
+  <!-- Release download options -->
   <div class="red-banner" style="background:#c00; color:white; padding:15px; text-align:center; font-size:20px; font-weight:bold; margin:0 20px 20px;">
     <span id="redBannerText">Loading... - All Mod</span>
   </div>
@@ -71,7 +68,7 @@
     </div>
   </div>
 
-  <!-- GREEN BANNER -->
+  <!-- Original release option -->
   <div class="green-banner" style="background:#0a0; color:white; padding:15px; text-align:center; font-size:18px; font-weight:bold; margin:0 20px 20px;">
     Original file on Google Play
   </div>
@@ -83,19 +80,13 @@
     </div>
   </div>
 
-  <!-- NOTES -->
-  <div class="notes-section" style="background:rgba(255,255,255,0.05); padding:20px; margin:0 20px 30px; border-radius:15px; border:1px solid rgba(0,255,156,0.3);">
+  <!-- Download notes -->
+  <div class="notes-section" style="padding:20px; margin:0 20px 30px;">
     <p>You are now ready to download <span id="notesAppName">Loading...</span> for free. Here are some notes:</p>
     <ul style="padding-left:20px; margin:15px 0;">
       <li>Please read our MOD Info and installation instructions carefully for the game & app to work properly</li>
       <li>Published files are served directly from Techie Gamer Mods storage.</li>
     </ul>
-  </div>
-
-  <!-- RATING -->
-  <div style="text-align:center; margin:30px 0;">
-    <span style="font-size:30px; color:#ff0;">★★★★★</span>
-    <p style="color:var(--muted); margin:5px 0;">5/5 (2 votes)</p>
   </div>
 
   <!-- SOCIAL ICONS -->
@@ -119,7 +110,7 @@
 
   <!-- RECOMMENDED -->
   <div class="recommended-section">
-    <h3 style="color:var(--neon); text-align:center; margin:40px 0 20px;">🔥 Apps Related to This</h3>
+    <h3 style="color:var(--accent); text-align:center; margin:40px 0 20px;">Related apps</h3>
     <div class="grid" id="recommendedGrid">
       <!-- Filled by JS -->
     </div>
@@ -133,22 +124,10 @@
 </div>
 
 <!-- FOOTER -->
-<footer>
-  <div style="margin:20px 0; font-size:14px;">
-    <div style="margin-bottom:8px;">
-      <span style="color:var(--neon); font-weight:700;">Total Downloads:</span>
-      <span style="color:white; font-size:20px; font-weight:800; margin-left:8px;">1,234,567</span>
-    </div>
-    <div>
-      <span style="color:var(--neon); font-weight:700;">Active Users:</span>
-      <span style="color:white; font-size:20px; font-weight:800; margin-left:8px;">8,901</span>
-    </div>
-  </div>
-  © 2026 TECHIE GAMER MODS • Clean • Safe • Hacker-Styled
-</footer>
+<footer class="site-footer"><div class="site-footer-inner"><div class="site-footer-brand"><strong>TECHIE GAMER MODS</strong><p>Android apps, games and practical guides.</p></div><nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#apps">Apps</a><a href="index.html#games">Games</a><a href="index.html#tutorials">Tutorials</a><a href="index.html#faq">FAQ</a></nav><small>© 2026 Techie Gamer Mods. All rights reserved.</small></div></footer>
 
-<script src="js/pwa.js?v=20261211-1"></script>
-<script src="js/site-ui.js"></script>
+<script src="js/pwa.js?v=20261211-2"></script>
+<script src="js/site-ui.js?v=20261211-1"></script>
 <script src="js/site-config.js"></script>
 <script src="js/api.js?v=20261006-2"></script>
 <script src="js/data.js"></script>
@@ -329,7 +308,7 @@
 
             const heading = document.createElement("p");
             heading.style.margin = "0 0 10px";
-            heading.style.color = "var(--neon)";
+            heading.style.color = "var(--accent)";
             heading.style.fontWeight = "800";
             heading.textContent = "v" + version.version_name +
               (version.mod_info ? " — " + version.mod_info : "");
@@ -344,7 +323,7 @@
             ];
             metaItems.forEach(([label, value]) => {
               const item = document.createElement("div");
-              item.style.cssText = "padding:8px 10px;border:1px solid rgba(0,255,156,.15);border-radius:10px;background:rgba(0,255,156,.03);";
+              item.style.cssText = "padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-muted);";
               item.textContent = label + ": " + value;
               metadata.appendChild(item);
             });
@@ -383,13 +362,13 @@
             const versionAssets = assets.filter(asset => asset.version_id === version.id);
             if (versionAssets.length) {
               const assetTitle = document.createElement("p");
-              assetTitle.style.cssText = "margin:14px 0 8px;color:var(--neon);font-weight:800;";
+              assetTitle.style.cssText = "margin:14px 0 8px;color:var(--accent);font-weight:800;";
               assetTitle.textContent = "🧩 CONFIG / EXTRA DOWNLOADS";
               box.appendChild(assetTitle);
 
               versionAssets.forEach(asset => {
                 const row = document.createElement("div");
-                row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(0,255,156,.12);";
+                row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(85,121,104,.12);";
 
                 const labelWrap = document.createElement("div");
                 labelWrap.style.display = "flex";
@@ -469,7 +448,7 @@
               a.target = "_blank";
               a.rel = "noopener";
               a.textContent = "📺 Tutorial";
-              a.style.color = "var(--neon)";
+              a.style.color = "var(--accent)";
               a.style.display = "inline-block";
               a.style.marginTop = "10px";
               social.appendChild(a);
@@ -615,67 +594,23 @@
   });
 </script>
 
-<!-- MATRIX RAIN -->
-<script>
-  const canvas = document.getElementById('matrix-canvas');
-  const ctx = canvas.getContext('2d');
 
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#\( %^&*()*&^%# \)@!~";
-  const matrixArray = matrix.split("");
-
-  let fontSize = 14;
-  let columns = canvas.width / fontSize;
-
-  const drops = [];
-  for (let x = 0; x < columns; x++) {
-    drops[x] = 1;
-  }
-
-  function draw() {
-    ctx.fillStyle = 'rgba(11, 15, 12, 0.05)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.fillStyle = '#00ff9c';
-    ctx.font = fontSize + 'px monospace';
-
-    for (let i = 0; i < drops.length; i++) {
-      const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
-      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-        drops[i] = 0;
-      }
-      drops[i]++;
-    }
-  }
-
-  setInterval(draw, 35);
-
-  window.addEventListener('resize', () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    columns = canvas.width / fontSize;
-  });
-</script>
 
 <!-- CSS FOR DOWNLOAD BOXES -->
 <style>
 .download-box {
-  background: rgba(255,255,255,0.05);
+  background: var(--surface-muted);
   border-radius: 10px;
   padding: 15px;
   margin-bottom: 10px;
-  border: 1px solid rgba(0,255,156,0.3);
+  border: 1px solid var(--line);
 }
 .download-box p {
   margin: 10px 0 0;
-  color: white;
+  color: var(--text);
 }
 .original {
-  background: rgba(255,255,255,0.03);
+  background: var(--surface);
 }
 </style>
 

@@ -80,7 +80,7 @@ if (container) {
       const downloadBtn = document.getElementById("downloadBtn");
       downloadBtn.dataset.link = app.download;
     } else {
-      document.body.innerHTML = "<h1 style='text-align:center; margin:100px; color:var(--neon);'>Mod Not Found 😢</h1>";
+      document.body.innerHTML = "<h1 style='text-align:center; margin:100px; color:var(--accent);'>Mod Not Found 😢</h1>";
     }
   }
 }
