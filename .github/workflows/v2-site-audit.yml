@@ -66,6 +66,14 @@ jobs:
 
           html = (root / "index.html").read_text(encoding="utf-8")
           css = (root / "css/style.css").read_text(encoding="utf-8")
+          service_worker = (root / "sw.js").read_text(encoding="utf-8")
+          pwa = (root / "js/pwa.js").read_text(encoding="utf-8")
+          if 'ignoreSearch: true' not in service_worker:
+              raise SystemExit("Service worker must match cached navigation pages without query strings")
+          if "tgm-shell-v3" not in service_worker:
+              raise SystemExit("Updated service-worker cache version is missing")
+          if "20261211-1" not in pwa:
+              raise SystemExit("Updated service-worker registration version is missing")
           for expected in [
               'id="matrix-canvas"',
               'id="menuToggle"',
@@ -90,6 +98,7 @@ jobs:
           node --check js/site-config.js
           node --check js/api.js
           node --check js/pwa.js
+          node --check sw.js
           node --check js/storefront.js
           python - <<'PY'
           import re
