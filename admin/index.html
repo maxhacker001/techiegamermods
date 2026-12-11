@@ -340,7 +340,9 @@ const versionCache = new Map();
 const appAssetsCache = new Map();
 let assetRequestSeq = 0;
 
-const DEFAULT_API_BASE = "https://techie-gamer-mods-api.talktomartinz.workers.dev";
+const DEFAULT_API_BASE = window.location.hostname.endsWith(".vercel.app")
+  ? window.location.origin
+  : "https://techie-gamer-mods-api.talktomartinz.workers.dev";
 
 function apiBase() {
   return $('api').value.trim().replace(/\/$/, '');
@@ -1855,3 +1857,4 @@ clearAdminEditors();
 </script>
 </body>
 </html>
+

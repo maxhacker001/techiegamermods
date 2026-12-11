@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://techie-gamer-mods-api.talktomartinz.workers.dev/api/:path*"
+    },
+    {
+      "source": "/download/:path*",
+      "destination": "https://techie-gamer-mods-api.talktomartinz.workers.dev/download/:path*"
+    },
+    {
+      "source": "/download-asset/:path*",
+      "destination": "https://techie-gamer-mods-api.talktomartinz.workers.dev/download-asset/:path*"
+    },
+    {
+      "source": "/media/:path*",
+      "destination": "https://techie-gamer-mods-api.talktomartinz.workers.dev/media/:path*"
+    }
+  ]
+}
+

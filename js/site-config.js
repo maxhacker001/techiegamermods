@@ -5,7 +5,10 @@
  * After the Cloudflare Worker is deployed, put its public URL here,
  * for example: https://techie-gamer-mods-api.<your-subdomain>.workers.dev
  */
-window.TGM_API_BASE = "https://techie-gamer-mods-api.talktomartinz.workers.dev";
+const TGM_WORKER_API = "https://techie-gamer-mods-api.talktomartinz.workers.dev";
+window.TGM_API_BASE = window.location.hostname.endsWith(".vercel.app")
+  ? window.location.origin
+  : TGM_WORKER_API;
 // Public contact destinations. Keep these here so the same links can be
 // reused across the public app/download pages without changing catalog logic.
 window.TGM_CONTACT_LINKS = {
@@ -16,3 +19,4 @@ window.TGM_CONTACT_LINKS = {
   // Set this to your YouTube channel URL to enable the tutorial subscription button.
   youtubeChannel: ""
 };
+
