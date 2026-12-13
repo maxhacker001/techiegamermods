@@ -5,57 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow">
   <title>Techie Gamer Mods — Admin</title>
-  <style>
-    :root{--bg:#f3f5f6;--panel:#fff;--panel2:#f7f9f8;--border:#e1e7e9;--accent:#557968;--muted:#697780;--text:#1d2932;--danger:#a24747;--warn:#876a2e}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-    main{max-width:1180px;margin:auto;padding:20px}
-    h1,h2,h3{color:var(--accent)}
-    .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:20px}
-    .muted{color:var(--muted)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-    .panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px}
-    .wide{grid-column:1/-1}
-    label{display:block;margin:12px 0 6px;color:var(--muted);font-size:13px}
-    input,textarea,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--text);outline:none;font:inherit}
-    textarea{font-family:inherit;font-size:14px;line-height:1.55;resize:vertical;min-height:120px}
-    input:focus,textarea:focus,select:focus{border-color:var(--accent)}
-    button{border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
-    button.secondary{background:#173127;color:var(--text)}
-    button.danger{background:#7f1d1d;color:#fff}
-    button.warn{background:#735b12;color:#fff}
-    button:disabled{opacity:.45;cursor:not-allowed}
-    .toolbar{display:flex;gap:8px;flex-wrap:wrap}
-    .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-    .stat{background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:14px}
-    .stat strong{display:block;font-size:26px;color:var(--accent)}
-    table{width:100%;border-collapse:collapse}
-    th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left;font-size:13px;vertical-align:top}
-    th{color:var(--muted)}
-    .badge{display:inline-block;border-radius:999px;padding:4px 8px;font-size:11px;border:1px solid var(--border)}
-    .ok{color:var(--accent);border-color:var(--border)}
-    .bad{color:var(--danger);border-color:rgba(255,107,107,.4)}
-    pre{white-space:pre-wrap;word-break:break-word;background:var(--panel2);padding:12px;border-radius:10px;color:var(--muted);min-height:52px}
-    .notice{padding:12px;border-radius:12px;background:#fbf7e9;border:1px solid #eee1b6;color:#755f2e}
-    .hidden{display:none}
-    button.loading{position:relative}
-    button.loading::after{content:"";display:inline-block;width:11px;height:11px;margin-left:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-1px}
-    @keyframes spin{to{transform:rotate(360deg)}}
-  </style>
+  <link rel="stylesheet" href="../css/techie-gamer-ui.css?v=20261213-1">
+  <link rel="stylesheet" href="../css/admin-ui.css?v=20261213-1">
 </head>
 <body>
-<main>
-  <div class="top">
-    <div>
-      <h1>Techie Gamer Mods Admin</h1>
-      <div class="muted">V2 release manager foundation</div>
-    </div>
-    <div class="toolbar">
+<header class="admin-header">
+  <div class="admin-header-inner">
+    <a class="admin-brand" href="../" aria-label="Techie Gamer Mods home">
+      <img src="../images/techie-gamer-icon.webp" alt="">
+      <span>TECHIE GAMER MODS<small>CONTROL PANEL</small></span>
+    </a>
+    <div class="admin-header-actions">
+      <a class="admin-site-link" href="../">View site <span aria-hidden="true">↗</span></a>
       <button id="refreshAll" class="secondary">Refresh</button>
     </div>
   </div>
+</header>
+<div class="admin-layout">
+  <aside class="admin-nav" aria-label="Control panel sections">
+    <p>WORKSPACE</p>
+    <a href="#adminStatusHelp">Dashboard</a>
+    <a href="#appEditorPanel">App &amp; game editor</a>
+    <a href="#versionEditorPanel">Versions</a>
+    <a href="#fileUploadPanel">Release files</a>
+    <a href="#assetUploadPanel">Extra downloads</a>
+    <a href="#screenshotPanel">Screenshots</a>
+    <a href="#tutorialStudio">Tutorials</a>
+    <a href="#catalogPanel">Catalog</a>
+    <a href="#auditPanel">Audit history</a>
+  </aside>
+<main class="admin-main">
+  <div class="admin-page-heading">
+    <div>
+      <span class="admin-eyebrow">PUBLISHING WORKSPACE</span>
+      <h1>Control panel</h1>
+      <p>Manage listings, releases, downloads and site media.</p>
+    </div>
+  </div>
 
-  <section class="panel wide">
+  <section class="panel wide" id="connectionPanel">
     <h2>Connection</h2>
     <div class="grid">
       <div>
@@ -86,7 +74,7 @@
     <pre id="stats">No data loaded.</pre>
   </section>
 
-  <div class="grid" style="margin-top:16px">
+  <div class="grid admin-editor-grid" style="margin-top:16px">
     <section class="panel" id="appEditorPanel">
       <h2>📱 App / Game Editor</h2>
       <label>Name</label><input id="name" placeholder="Example App">
@@ -269,11 +257,7 @@
       <pre id="studioResult">Ready to create a tutorial.</pre>
     </section>
 
-    <section class="panel">
-      <h2>Publishing</h2>
-      </section>
-
-    <section class="panel wide">
+    <section class="panel wide" id="catalogPanel">
       <h2>Catalog</h2>
       <div class="toolbar">
         <input id="search" placeholder="Search apps..." style="max-width:360px">
@@ -313,7 +297,9 @@
         </table>
       </div>
       <pre id="filesResult">No files loaded.</pre>
-    <section class="panel wide" style="margin-top:16px">
+    </section>
+  </div>
+    <section class="panel wide" id="auditPanel" style="margin-top:16px">
       <h2>Audit history</h2>
       <div class="toolbar" style="margin-bottom:12px">
         <button id="loadAudit" class="secondary">Load recent changes</button>
@@ -326,8 +312,8 @@
       </div>
       <pre id="auditResult">No audit history loaded.</pre>
     </section>
-  </div>
 </main>
+</div>
 
 <script src="../js/data.js"></script>
 <script src="../js/site-config.js"></script>
@@ -1037,7 +1023,7 @@ async function loadCurrentIcon() {
   const preview = $('iconPreview');
   if (!appId) { preview.innerHTML=''; $('iconResult').textContent='Select an app first.'; return; }
   const app = appCache.get(appId);
-  if (!app?.icon_url) {
+  if (!app) {
     preview.innerHTML='<span class="muted">No icon is currently linked.</span>';
     $('icon').value='';
     $('iconResult').textContent='No icon is currently linked.';
@@ -1046,11 +1032,11 @@ async function loadCurrentIcon() {
   $('icon').value = app.icon_url || '';
   preview.innerHTML='';
   const img=document.createElement('img');
-  img.src = /^https?:\/\//i.test(app.icon_url) ? app.icon_url : apiBase() + (app.icon_url.startsWith('/') ? app.icon_url : '/' + app.icon_url);
+  img.src = window.TGMApi?.imageForApp ? window.TGMApi.imageForApp(app) : app.icon_url;
   img.alt = app.name || 'App icon';
   img.style.cssText='width:96px;height:96px;object-fit:cover;border-radius:18px;border:1px solid var(--border);';
   preview.appendChild(img);
-  $('iconResult').textContent='Current icon loaded.';
+  $('iconResult').textContent = app.icon_url ? 'Current icon loaded.' : 'Showing the catalog icon fallback. Upload an icon to set a custom listing image.';
 }
 
 async function deleteCurrentIcon() {

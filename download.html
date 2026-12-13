@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex,follow">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#18242c">
-  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261211-1">
+  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261213-1">
 </head>
 
 <body>
@@ -129,7 +129,7 @@
 <script src="js/pwa.js?v=20261211-2"></script>
 <script src="js/site-ui.js?v=20261211-1"></script>
 <script src="js/site-config.js"></script>
-<script src="js/api.js?v=20261006-2"></script>
+<script src="js/api.js?v=20261213-1"></script>
 <script src="js/data.js"></script>
 
 <script>
@@ -289,7 +289,7 @@
           const tutorials = live.tutorials || [];
 
           document.title = (app.name || "Download") + " | Techie Gamer Mods";
-          document.getElementById("appIconDownload").src = window.TGMApi.imageUrl(app.icon_url);
+          document.getElementById("appIconDownload").src = window.TGMApi.imageForApp(app);
           document.getElementById("downloadTitle").textContent =
             "Download: " + app.name + (versions[0] ? " v" + versions[0].version_name : "");
           document.getElementById("downloadDate").textContent =

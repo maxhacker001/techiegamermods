@@ -8,7 +8,7 @@
   <meta name="robots" content="index,follow">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#18242c">
-  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261211-1">
+  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261213-1">
   <link rel="icon" type="image/webp" href="images/techie-gamer-icon.webp?v=20261005-logo2">
 </head>
 
@@ -215,7 +215,7 @@
 
 <script src="js/pwa.js?v=20261211-2"></script>
 <script src="js/site-config.js"></script>
-<script src="js/api.js?v=20261006-3"></script>
+<script src="js/api.js?v=20261213-1"></script>
 <script src="js/data.js"></script>
 
 <script>
@@ -338,9 +338,7 @@
                 size: liveApp.latest_size_bytes
                   ? window.TGMApi.formatBytes(liveApp.latest_size_bytes)
                   : (legacy.size || "—"),
-                image: liveApp.icon_url
-                  ? window.TGMApi.imageUrl(liveApp.icon_url)
-                  : (legacy.image || "images/logo.png"),
+                image: window.TGMApi.imageForApp(liveApp),
                 modTitle: liveApp.latest_mod_info || legacy.modTitle || "Release information",
                 androidMin: legacy.androidMin || "",
                 architecture: legacy.architecture || "",
@@ -553,9 +551,7 @@
             size: latestFile
               ? window.TGMApi.formatBytes(latestFile.bytes)
               : (latest?.size_bytes ? window.TGMApi.formatBytes(latest.size_bytes) : (legacy.size || "—")),
-            image: liveApp.icon_url
-              ? window.TGMApi.imageUrl(liveApp.icon_url)
-              : legacy.image,
+            image: window.TGMApi.imageForApp(liveApp),
             modTitle: liveSummary || legacySummary || "Release information",
             androidMin: latest?.android_min || legacy.androidMin || "",
             architecture: latest?.architecture || legacy.architecture || "",

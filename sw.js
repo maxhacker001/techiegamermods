@@ -1,4 +1,4 @@
-const CACHE_NAME = "tgm-shell-v5";
+const CACHE_NAME = "tgm-shell-v6";
 const SHELL = [
   "./",
   "./index.html",

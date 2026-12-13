@@ -432,7 +432,7 @@
     const filters = $("filtersSection");
     const list = state.apps.filter(app => app.category === category);
 
-    // App/Game category pages keep the same homepage header + supplied hero.
+    // App/Game category pages keep the shared header and search row.
     // Only the catalog content underneath changes to the selected category.
     showPage("homePage");
     if (dashboard) {
@@ -465,7 +465,8 @@
   };
 
   const setupNavigation = () => {
-    const input = $("searchInput");
+    const topInput = $("topSearchInput");
+    const input = $("searchInput") || topInput;
 
     if (input && !input.dataset.liveCatalogBound) {
       input.dataset.liveCatalogBound = "1";
@@ -487,10 +488,9 @@
       });
     }
 
-    const topInput = $("topSearchInput");
     const topBtn = $("topSearchBtn");
 
-    if (topInput && !topInput.dataset.liveCatalogBound) {
+    if (topInput && input !== topInput && !topInput.dataset.liveCatalogBound) {
       topInput.dataset.liveCatalogBound = "1";
       topInput.addEventListener("input", () => {
         if (input) {

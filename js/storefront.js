@@ -103,7 +103,7 @@
       category: row.category_slug || "apps",
       packageName: row.package_name || "",
       officialUrl: row.play_store_url || "",
-      icon: safeImage(row.icon_url) || (window.TGMApi && window.TGMApi.imageForApp ? window.TGMApi.imageForApp(row) : ""),
+      icon: safeImage(window.TGMApi && window.TGMApi.imageForApp ? window.TGMApi.imageForApp(row) : row.icon_url),
       version: row.latest_version || "",
       sizeText: row.latest_size_bytes ? bytesLabel(row.latest_size_bytes) : "",
       size_bytes: Number(row.latest_size_bytes || 0),
