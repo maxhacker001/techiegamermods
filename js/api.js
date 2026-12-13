@@ -128,6 +128,40 @@
       } finally {
         clearTimeout(timer);
       }
+    },
+    async getReviews(slug, options = {}) {
+      const timeoutMs = Number(options.timeoutMs || 10000);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(base + "/api/apps/" + encodeURIComponent(slug) + "/reviews", {
+          headers: { accept: "application/json" },
+          signal: options.signal || controller.signal
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || ("API returned HTTP " + response.status));
+        return data;
+      } finally {
+        clearTimeout(timer);
+      }
+    },
+    async submitReview(slug, review, options = {}) {
+      const timeoutMs = Number(options.timeoutMs || 10000);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(base + "/api/apps/" + encodeURIComponent(slug) + "/reviews", {
+          method: "POST",
+          headers: { accept: "application/json", "content-type": "application/json" },
+          body: JSON.stringify(review),
+          signal: options.signal || controller.signal
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || ("API returned HTTP " + response.status));
+        return data;
+      } finally {
+        clearTimeout(timer);
+      }
     }
   };
 })();

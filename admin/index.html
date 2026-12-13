@@ -32,6 +32,7 @@
     <a href="#screenshotPanel">Screenshots</a>
     <a href="#tutorialStudio">Tutorials</a>
     <a href="#catalogPanel">Catalog</a>
+    <a href="#reviewsPanel">Community reviews</a>
     <a href="#auditPanel">Audit history</a>
   </aside>
 <main class="admin-main">
@@ -299,6 +300,27 @@
       <pre id="filesResult">No files loaded.</pre>
     </section>
   </div>
+    <section class="panel wide" id="reviewsPanel" style="margin-top:16px">
+      <h2>Community reviews</h2>
+      <p class="muted">Approve a review before its comment and rating appear on the public app page.</p>
+      <div class="toolbar" style="margin-bottom:12px">
+        <label for="reviewQueueStatus">Queue</label>
+        <select id="reviewQueueStatus" style="max-width:180px">
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+          <option value="all">All reviews</option>
+        </select>
+        <button id="loadReviews" class="secondary">Load reviews</button>
+      </div>
+      <div style="overflow:auto">
+        <table>
+          <thead><tr><th>App</th><th>Review</th><th>Rating</th><th>Submitted</th><th>Status</th><th>Moderation</th></tr></thead>
+          <tbody id="reviewRows"></tbody>
+        </table>
+      </div>
+      <pre id="reviewsResult">Review queue not loaded.</pre>
+    </section>
     <section class="panel wide" id="auditPanel" style="margin-top:16px">
       <h2>Audit history</h2>
       <div class="toolbar" style="margin-bottom:12px">
@@ -328,7 +350,7 @@ let assetRequestSeq = 0;
 
 const DEFAULT_API_BASE = window.location.hostname.endsWith(".vercel.app")
   ? window.location.origin
-  : "https://techie-gamer-mods-api.talktomartinz.workers.dev";
+  : "https://techie-gamer-mods-api.techiegamermods.workers.dev";
 
 function apiBase() {
   return $('api').value.trim().replace(/\/$/, '');
@@ -1837,6 +1859,71 @@ function escapeHtml(value) {
 function escapeAttr(value) {
   return String(value ?? '').replace(/[^a-zA-Z0-9_-]/g,'');
 }
+
+async function loadReviews() {
+  const rows = $('reviewRows');
+  const result = $('reviewsResult');
+  rows.replaceChildren();
+  result.textContent = 'Loading review queue…';
+  try {
+    const status = $('reviewQueueStatus').value;
+    const data = await request('/api/admin/reviews?status=' + encodeURIComponent(status));
+    const reviews = Array.isArray(data.reviews) ? data.reviews : [];
+    if (!reviews.length) {
+      result.textContent = 'No ' + status + ' reviews.';
+      return;
+    }
+
+    reviews.forEach(review => {
+      const row = document.createElement('tr');
+      const appCell = document.createElement('td');
+      appCell.textContent = review.app_name + ' (' + review.app_slug + ')';
+      const commentCell = document.createElement('td');
+      commentCell.style.cssText = 'max-width:420px;white-space:pre-wrap;overflow-wrap:anywhere;';
+      commentCell.textContent = (review.display_name || 'User') + ': ' + (review.comment || '');
+      const ratingCell = document.createElement('td');
+      ratingCell.textContent = '★'.repeat(Number(review.rating) || 0) + '☆'.repeat(5 - (Number(review.rating) || 0));
+      const dateCell = document.createElement('td');
+      const date = new Date(review.created_at);
+      dateCell.textContent = Number.isNaN(date.getTime()) ? '' : date.toLocaleString();
+      const statusCell = document.createElement('td');
+      statusCell.textContent = review.status;
+      const actionCell = document.createElement('td');
+      if (review.status === 'pending') {
+        ['approved','rejected'].forEach(nextStatus => {
+          const button = document.createElement('button');
+          button.className = nextStatus === 'approved' ? 'secondary' : 'danger';
+          button.textContent = nextStatus === 'approved' ? 'Approve' : 'Reject';
+          button.style.marginRight = '6px';
+          button.onclick = async () => {
+            button.disabled = true;
+            try {
+              await request('/api/admin/reviews/' + encodeURIComponent(review.id), {
+                method: 'PATCH',
+                body: JSON.stringify({ status: nextStatus })
+              });
+              await loadReviews();
+            } catch (error) {
+              result.textContent = 'Error: ' + error.message;
+              button.disabled = false;
+            }
+          };
+          actionCell.appendChild(button);
+        });
+      } else {
+        actionCell.textContent = '—';
+      }
+      row.append(appCell, commentCell, ratingCell, dateCell, statusCell, actionCell);
+      rows.appendChild(row);
+    });
+    result.textContent = reviews.length + ' review(s) loaded.';
+  } catch (error) {
+    result.textContent = 'Error: ' + error.message;
+  }
+}
+
+$('loadReviews').addEventListener('click', loadReviews);
+$('reviewQueueStatus').addEventListener('change', loadReviews);
 
 restoreSession();
 clearAdminEditors();

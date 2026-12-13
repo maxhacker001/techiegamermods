@@ -8,7 +8,8 @@
   <meta name="robots" content="index,follow">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#18242c">
-  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261213-1">
+  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261213-2">
+  <link rel="stylesheet" href="css/tgm-features.css?v=20261213-2">
   <link rel="icon" type="image/webp" href="images/techie-gamer-icon.webp?v=20261005-logo2">
 </head>
 
@@ -126,6 +127,12 @@
     </div>
   </div>
 
+  <div class="app-quick-download-wrap" id="quickDownloadWrap">
+    <a class="app-quick-download" id="quickDownloadLink" href="#release-options">
+      <span aria-hidden="true">↓</span> Quick download <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
   <!-- MOD INFO BULLET LIST -->
   <div class="mod-info-table">
     <div class="mod-info-header"><span class="info-label" id="featureSectionLabel">Release notes</span></div>
@@ -148,6 +155,40 @@
       <!-- Filled by JS -->
     </div>
   </div>
+
+  <section class="app-review-section" id="appReviews" aria-labelledby="appReviewsTitle">
+    <div class="app-review-heading">
+      <div>
+        <h2 id="appReviewsTitle">Ratings &amp; comments</h2>
+        <p>Reviews are checked before they appear publicly.</p>
+        <span class="app-download-count"><span aria-hidden="true">↓</span> <strong id="reviewDownloadCount">—</strong> recorded downloads</span>
+      </div>
+      <div class="app-rating-summary" aria-label="Community rating">
+        <span class="app-rating-score" id="reviewAverage">—</span>
+        <span>
+          <span class="app-rating-stars" id="reviewAverageStars" aria-hidden="true">☆☆☆☆☆</span><br>
+          <span class="app-rating-count" id="reviewCount">No reviews yet</span>
+        </span>
+      </div>
+    </div>
+    <form class="app-review-form" id="appReviewForm">
+      <input id="reviewName" name="display_name" type="text" maxlength="60" autocomplete="name" placeholder="Your name" aria-label="Your name" required>
+      <fieldset class="app-review-stars-picker" aria-label="Choose a rating" style="border:0;margin:0;padding:0;">
+        <legend class="sr-only">Your rating</legend>
+        <label aria-label="1 star"><input type="radio" name="rating" value="1" required><span>★</span></label>
+        <label aria-label="2 stars"><input type="radio" name="rating" value="2"><span>★</span></label>
+        <label aria-label="3 stars"><input type="radio" name="rating" value="3"><span>★</span></label>
+        <label aria-label="4 stars"><input type="radio" name="rating" value="4"><span>★</span></label>
+        <label aria-label="5 stars"><input type="radio" name="rating" value="5"><span>★</span></label>
+      </fieldset>
+      <textarea id="reviewComment" name="comment" maxlength="1200" placeholder="Write a comment…" aria-label="Write a comment" required></textarea>
+      <input class="app-review-honey" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="app-review-status" id="reviewStatus" aria-live="polite">Share a useful, respectful review. Your rating appears after approval.</p>
+      <button class="app-review-submit" id="reviewSubmit" type="submit">Send review</button>
+    </form>
+    <p class="app-review-empty" id="reviewUnavailable" hidden>Community reviews are available for releases published in the live catalog.</p>
+    <div class="app-review-list" id="reviewList" aria-live="polite"></div>
+  </section>
 
   <!-- TRUST BADGES -->
   <div class="trust-box" id="trustBox">
@@ -213,9 +254,9 @@
 <!-- FOOTER -->
 <footer class="site-footer"><div class="site-footer-inner"><div class="site-footer-brand"><strong>TECHIE GAMER MODS</strong><p>Android apps, games and practical guides.</p></div><nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#apps">Apps</a><a href="index.html#games">Games</a><a href="index.html#tutorials">Tutorials</a><a href="index.html#faq">FAQ</a></nav><small>© 2026 Techie Gamer Mods. All rights reserved.</small></div></footer>
 
-<script src="js/pwa.js?v=20261211-2"></script>
+<script src="js/pwa.js?v=20261213-2"></script>
 <script src="js/site-config.js"></script>
-<script src="js/api.js?v=20261213-1"></script>
+<script src="js/api.js?v=20261213-2"></script>
 <script src="js/data.js"></script>
 
 <script>
@@ -581,6 +622,115 @@
     }
 
     const isTutorial = app.category === "tutorials";
+    const quickDownloadLink = document.getElementById("quickDownloadLink");
+    if (quickDownloadLink) {
+      quickDownloadLink.href = "download.html?id=" + encodeURIComponent(app.id) + "&quick=1#release-options";
+      quickDownloadLink.style.display = isTutorial ? "none" : "inline-flex";
+    }
+
+    const reviewSection = document.getElementById("appReviews");
+    const reviewForm = document.getElementById("appReviewForm");
+    const reviewStatus = document.getElementById("reviewStatus");
+    const reviewList = document.getElementById("reviewList");
+    const averageStars = document.getElementById("reviewAverageStars");
+    const starsFor = value => {
+      const rating = Math.max(0, Math.min(5, Number(value) || 0));
+      const full = Math.floor(rating);
+      const half = rating - full >= 0.25 && full < 5;
+      return "★".repeat(full) + (half ? "½" : "") + "☆".repeat(5 - full - (half ? 1 : 0));
+    };
+    const renderReviews = payload => {
+      const average = payload.rating_average;
+      document.getElementById("reviewAverage").textContent = average == null ? "—" : Number(average).toFixed(1);
+      averageStars.textContent = starsFor(average);
+      document.getElementById("reviewCount").textContent =
+        Number(payload.review_count || 0) === 1 ? "1 review" : `${Number(payload.review_count || 0).toLocaleString()} reviews`;
+      document.getElementById("reviewDownloadCount").textContent = Number(payload.download_count || 0).toLocaleString();
+      reviewList.replaceChildren();
+      const reviews = Array.isArray(payload.reviews) ? payload.reviews : [];
+      if (!reviews.length) {
+        const empty = document.createElement("p");
+        empty.className = "app-review-empty";
+        empty.textContent = "No approved reviews yet. Be the first to share your experience.";
+        reviewList.appendChild(empty);
+        return;
+      }
+      reviews.forEach(review => {
+        const item = document.createElement("article");
+        item.className = "app-review-item";
+        const head = document.createElement("div");
+        head.className = "app-review-item-head";
+        const name = document.createElement("strong");
+        name.textContent = review.display_name || "User";
+        const date = document.createElement("time");
+        const parsedDate = new Date(review.created_at);
+        date.dateTime = Number.isNaN(parsedDate.getTime()) ? "" : parsedDate.toISOString();
+        date.textContent = Number.isNaN(parsedDate.getTime()) ? "" : parsedDate.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        head.append(name, date);
+        const stars = document.createElement("div");
+        stars.className = "app-review-stars";
+        stars.textContent = starsFor(review.rating);
+        stars.setAttribute("aria-label", `${review.rating} out of 5 stars`);
+        const comment = document.createElement("p");
+        comment.textContent = review.comment || "";
+        item.append(head, stars, comment);
+        reviewList.appendChild(item);
+      });
+    };
+
+    if (isTutorial) {
+      reviewSection.style.display = "none";
+    } else if (!foundLiveApp) {
+      reviewForm.hidden = true;
+      document.getElementById("reviewUnavailable").hidden = false;
+      document.getElementById("reviewAverage").textContent = "—";
+      document.getElementById("reviewCount").textContent = "Not available";
+      document.getElementById("reviewDownloadCount").textContent = "—";
+    } else {
+      window.TGMApi?.getReviews(app.id).then(renderReviews).catch(() => {
+        document.getElementById("reviewAverage").textContent = "—";
+        document.getElementById("reviewCount").textContent = "Reviews unavailable";
+        document.getElementById("reviewDownloadCount").textContent = "—";
+        reviewList.innerHTML = "";
+        const empty = document.createElement("p");
+        empty.className = "app-review-empty";
+        empty.textContent = "Reviews could not be loaded right now.";
+        reviewList.appendChild(empty);
+      });
+
+      reviewForm.addEventListener("change", event => {
+        if (event.target.name !== "rating") return;
+        const selected = Number(event.target.value);
+        reviewForm.querySelectorAll(".app-review-stars-picker label").forEach(label => {
+          label.classList.toggle("is-active", Number(label.querySelector("input")?.value) <= selected);
+        });
+      });
+      reviewForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        reviewStatus.classList.remove("is-error");
+        const submit = document.getElementById("reviewSubmit");
+        const rating = reviewForm.querySelector('input[name="rating"]:checked')?.value;
+        const body = {
+          display_name: document.getElementById("reviewName").value.trim(),
+          rating: Number(rating),
+          comment: document.getElementById("reviewComment").value.trim(),
+          website: reviewForm.elements.website.value
+        };
+        submit.disabled = true;
+        reviewStatus.textContent = "Sending your review…";
+        try {
+          const result = await window.TGMApi.submitReview(app.id, body);
+          reviewForm.reset();
+          reviewForm.querySelectorAll(".app-review-stars-picker label").forEach(label => label.classList.remove("is-active"));
+          reviewStatus.textContent = result.message || "Thanks. Your review is waiting for approval.";
+        } catch (error) {
+          reviewStatus.textContent = error.message || "Your review could not be sent. Please try again.";
+          reviewStatus.classList.add("is-error");
+        } finally {
+          submit.disabled = false;
+        }
+      });
+    }
 
     const htmlToPlainLines = (value) => {
       const holder = document.createElement("div");
@@ -817,7 +967,9 @@
       card.className = 'card';
 
       const image = document.createElement('img');
-      image.src = rec.image || 'images/logo.png';
+      image.src = window.TGMApi?.imageForApp
+        ? window.TGMApi.imageForApp({ ...rec, icon_url: rec.icon_url || rec.image || "" })
+        : (rec.image || 'images/logo.png');
       image.style.width = '70px';
       image.style.height = '70px';
       image.style.borderRadius = '14px';

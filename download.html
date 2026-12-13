@@ -62,7 +62,7 @@
   </div>
 
   <!-- MOD VERSIONS -->
-  <div class="download-section" style="margin:0 20px 20px;">
+  <div class="download-section" id="release-options" style="margin:0 20px 20px;">
     <div id="modVersions">
       <!-- Filled by JS -->
     </div>
@@ -126,7 +126,7 @@
 <!-- FOOTER -->
 <footer class="site-footer"><div class="site-footer-inner"><div class="site-footer-brand"><strong>TECHIE GAMER MODS</strong><p>Android apps, games and practical guides.</p></div><nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#apps">Apps</a><a href="index.html#games">Games</a><a href="index.html#tutorials">Tutorials</a><a href="index.html#faq">FAQ</a></nav><small>© 2026 Techie Gamer Mods. All rights reserved.</small></div></footer>
 
-<script src="js/pwa.js?v=20261211-2"></script>
+<script src="js/pwa.js?v=20261213-2"></script>
 <script src="js/site-ui.js?v=20261211-1"></script>
 <script src="js/site-config.js"></script>
 <script src="js/api.js?v=20261213-1"></script>
@@ -140,6 +140,16 @@
 
     const params = new URLSearchParams(window.location.search);
     const appId = params.get("id");
+    const quickDownload = params.get("quick") === "1";
+    const focusReleaseOptions = () => {
+      if (!quickDownload) return;
+      requestAnimationFrame(() => {
+        const section = document.getElementById("release-options") || document.getElementById("modVersions");
+        if (!section) return;
+        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+        section.scrollIntoView({ behavior, block: "center" });
+      });
+    };
 
     if (!appId) {
       document.getElementById("downloadTitle").textContent = "Download page";
@@ -246,9 +256,9 @@
         card.className = "card";
 
         const img = document.createElement("img");
-        img.src = rec.image || (rec.icon_url
-          ? (String(rec.icon_url).startsWith("http") ? rec.icon_url : window.TGMApi.base + "/" + String(rec.icon_url).replace(/^\//, ""))
-          : "images/logo.png");
+        img.src = window.TGMApi?.imageForApp
+          ? window.TGMApi.imageForApp({ ...rec, icon_url: rec.icon_url || rec.image || "" })
+          : (rec.image || "images/logo.png");
         img.onerror = () => { img.src = "images/logo.png"; };
         card.appendChild(img);
 
@@ -438,6 +448,7 @@
             description_html: app.description_html || ""
           });
           renderRelated(live.related_apps || [], app.slug || app.id, app);
+          focusReleaseOptions();
           
           if (tutorialLink) {
             const social = document.querySelector(".social-section");
@@ -591,6 +602,7 @@
       .filter(Boolean)
       .slice(0, 4);
     renderRelated(relatedLegacy, appId, app);
+    focusReleaseOptions();
   });
 </script>
 

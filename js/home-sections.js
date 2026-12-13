@@ -98,27 +98,157 @@
     appLinks.innerHTML = makeLinks(build("apps"), "apps");
     gameLinks.innerHTML = makeLinks(build("games"), "games");
 
-    document.querySelectorAll("[data-hub-genre]").forEach(anchor => {
-      if (anchor.dataset.hubBound) return;
-      anchor.dataset.hubBound = "1";
-      anchor.addEventListener("click", event => {
+    if (!document.body.dataset.hubGenreBound) {
+      document.body.dataset.hubGenreBound = "1";
+      document.addEventListener("click", event => {
+        const anchor = event.target.closest("[data-hub-genre]");
+        if (!anchor) return;
         event.preventDefault();
-        const category = anchor.dataset.hubCategory || "apps";
-        const genre = norm(anchor.dataset.hubGenre);
-        const matches = apps.filter(a =>
-          a.category === category && norm(a.genre) === genre
+        window.TGMLiveCatalog?.showGenre(
+          anchor.dataset.hubCategory || "apps",
+          anchor.dataset.hubGenre || ""
         );
-        const dashboard = document.getElementById("catalogDashboard");
-        if (dashboard) dashboard.style.display = "none";
-        const legacy = document.getElementById("legacySearchArea");
-        if (legacy) legacy.style.display = "block";
-        const filters = document.getElementById("filtersSection");
-        if (filters) filters.style.display = "none";
-        const grid = document.getElementById("appsContainer");
-        if (grid) grid.innerHTML = matches.map(card).join("");
-        window.scrollTo({top:0,left:0,behavior:"smooth"});
       });
+    }
+  };
+
+  let featuredKey = "";
+  let featuredTimer = 0;
+  let featuredIndex = 0;
+  let featuredSlides = [];
+
+  const showFeaturedSlide = (index) => {
+    if (!featuredSlides.length) return;
+    featuredIndex = (index + featuredSlides.length) % featuredSlides.length;
+    featuredSlides.forEach((slide, slideIndex) => {
+      const active = slideIndex === featuredIndex;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", active ? "false" : "true");
+      document.getElementById("featuredDots")?.children[slideIndex]
+        ?.setAttribute("aria-current", active ? "true" : "false");
     });
+  };
+
+  const startFeaturedTimer = () => {
+    clearInterval(featuredTimer);
+    if (featuredSlides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    featuredTimer = window.setInterval(() => showFeaturedSlide(featuredIndex + 1), 7000);
+  };
+
+  const renderFeatured = async (apps) => {
+    const root = document.getElementById("featuredCarousel");
+    const track = document.getElementById("featuredTrack");
+    const dots = document.getElementById("featuredDots");
+    if (!root || !track || !dots || !window.TGMApi) return;
+
+    const preferred = ["capcut-mod", "freefire-mod", "pubg-mod", "spotify-mod"];
+    const published = apps.filter(app => app && app.id && app.category !== "tutorials");
+    const byId = new Map(published.map(app => [String(app.slug || app.id).toLowerCase(), app]));
+    const chosen = [
+      ...preferred.map(id => byId.get(id)).filter(Boolean),
+      ...published.slice().sort((a,b) => String(b.updated || "").localeCompare(String(a.updated || "")))
+    ].filter((app, index, list) => list.findIndex(item => item.id === app.id) === index).slice(0, 4);
+    const nextKey = chosen.map(app => app.slug || app.id).join("|");
+    root.hidden = !chosen.length;
+    if (!chosen.length || nextKey === featuredKey) return;
+    featuredKey = nextKey;
+    clearInterval(featuredTimer);
+    featuredIndex = 0;
+    featuredSlides = [];
+    track.replaceChildren();
+    dots.replaceChildren();
+
+    const detailRows = await Promise.all(chosen.map(async app => {
+      try {
+        const detail = await window.TGMApi.getApp(app.slug || app.id, { timeoutMs: 6000 });
+        const screenshot = (detail.screenshots || [])[0];
+        return { app, art: screenshot ? window.TGMApi.imageUrl(screenshot.media_url) : window.TGMApi.imageForApp(app) };
+      } catch (_) {
+        return { app, art: window.TGMApi.imageForApp(app) };
+      }
+    }));
+    if (featuredKey !== nextKey) return;
+
+    detailRows.forEach(({ app, art }, index) => {
+      const link = document.createElement("a");
+      link.className = "tgm-featured-slide";
+      link.href = "app.html?id=" + encodeURIComponent(app.slug || app.id);
+      link.setAttribute("aria-label", "View " + (app.name || "featured release"));
+      link.setAttribute("aria-hidden", index === 0 ? "false" : "true");
+      link.style.setProperty("--feature-art", 'url("' + String(art).replace(/["\\]/g, "\\$&") + '")');
+
+      const artWrap = document.createElement("div");
+      artWrap.className = "tgm-featured-art-wrap";
+      const image = document.createElement("img");
+      image.className = "tgm-featured-art";
+      image.src = art;
+      image.alt = (app.name || "App") + " preview";
+      image.loading = index === 0 ? "eager" : "lazy";
+      image.onerror = () => { image.src = window.TGMApi.imageForApp(app); };
+      artWrap.appendChild(image);
+
+      const copy = document.createElement("div");
+      copy.className = "tgm-featured-copy";
+      const eyebrow = document.createElement("span");
+      eyebrow.className = "tgm-featured-eyebrow";
+      eyebrow.textContent = app.category === "games" ? "Featured game" : "Featured app";
+      const heading = document.createElement("h2");
+      heading.textContent = app.name || "Featured release";
+      const description = document.createElement("p");
+      description.textContent = String(app.modTitle || app.genre || "Explore the latest release on Techie Gamer Mods.")
+        .replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 150);
+      const meta = document.createElement("div");
+      meta.className = "tgm-featured-meta";
+      const icon = document.createElement("img");
+      icon.src = window.TGMApi.imageForApp(app);
+      icon.alt = "";
+      const name = document.createElement("strong");
+      name.textContent = app.name || "Release";
+      const kind = document.createElement("span");
+      kind.textContent = app.category === "games" ? "Game" : "App";
+      meta.append(icon, name, kind);
+      const cta = document.createElement("span");
+      cta.className = "tgm-featured-cta";
+      cta.innerHTML = "Explore release <span aria-hidden=\"true\">→</span>";
+      copy.append(eyebrow, heading, description, meta, cta);
+      link.append(artWrap, copy);
+      track.appendChild(link);
+      featuredSlides.push(link);
+
+      const dot = document.createElement("button");
+      dot.className = "tgm-featured-dot";
+      dot.type = "button";
+      dot.setAttribute("aria-label", "Show featured release " + (index + 1));
+      dot.setAttribute("aria-current", index === 0 ? "true" : "false");
+      dot.addEventListener("click", () => { showFeaturedSlide(index); startFeaturedTimer(); });
+      dots.appendChild(dot);
+    });
+
+    if (!root.dataset.carouselBound) {
+      root.dataset.carouselBound = "1";
+      document.getElementById("featuredPrev")?.addEventListener("click", () => { showFeaturedSlide(featuredIndex - 1); startFeaturedTimer(); });
+      document.getElementById("featuredNext")?.addEventListener("click", () => { showFeaturedSlide(featuredIndex + 1); startFeaturedTimer(); });
+      root.addEventListener("pointerenter", () => clearInterval(featuredTimer));
+      root.addEventListener("pointerleave", startFeaturedTimer);
+      root.addEventListener("focusin", () => clearInterval(featuredTimer));
+      root.addEventListener("focusout", startFeaturedTimer);
+      root.addEventListener("keydown", event => {
+        if (event.key === "ArrowLeft") { showFeaturedSlide(featuredIndex - 1); startFeaturedTimer(); }
+        if (event.key === "ArrowRight") { showFeaturedSlide(featuredIndex + 1); startFeaturedTimer(); }
+      });
+      let pointerStart = null;
+      root.addEventListener("touchstart", event => { pointerStart = event.changedTouches[0]?.clientX ?? null; }, { passive: true });
+      root.addEventListener("touchend", event => {
+        const end = event.changedTouches[0]?.clientX;
+        const start = pointerStart;
+        pointerStart = null;
+        if (start == null || end == null || Math.abs(end - start) < 42) return;
+        showFeaturedSlide(featuredIndex + (end < start ? 1 : -1));
+        startFeaturedTimer();
+      }, { passive: true });
+    }
+    showFeaturedSlide(0);
+    startFeaturedTimer();
   };
 
   const sectionApps = (sectionId, apps) => {
@@ -209,6 +339,8 @@
 
     const appRows = published.filter(a => a.category === "apps");
     const gameRows = published.filter(a => a.category === "games");
+
+    renderFeatured(published);
 
     const essential = appRows
       .slice()

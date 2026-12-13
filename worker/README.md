@@ -13,6 +13,8 @@ This is the V2 API runtime.
   - `?category=games`
   - `?search=spotify`
 - `GET /api/apps/:slug`
+- `GET /api/apps/:slug/reviews` (approved ratings/comments and recorded downloads)
+- `POST /api/apps/:slug/reviews` (new ratings/comments enter the moderation queue)
 - `GET /download/:file_id`
 
 The download endpoint only serves files marked:
@@ -29,6 +31,8 @@ All admin endpoints require:
 `Authorization: Bearer <ADMIN_TOKEN>`
 
 - `GET /api/admin/stats`
+- `GET /api/admin/reviews?status=pending`
+- `PATCH /api/admin/reviews/:review_id` (`{"status":"approved"}` or `{"status":"rejected"}`)
 - `GET /api/admin/apps` (search/filter the catalog)
 - `POST /api/admin/apps`
 - `PATCH /api/admin/apps/:app_id/edit`

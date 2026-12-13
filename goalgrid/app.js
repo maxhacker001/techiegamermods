@@ -1,6 +1,6 @@
 const API_BASE = window.location.hostname.endsWith(".vercel.app")
   ? window.location.origin
-  : "https://techie-gamer-mods-api.talktomartinz.workers.dev";
+  : "https://techie-gamer-mods-api.techiegamermods.workers.dev";
 const TIMEZONE = "Africa/Lagos";
 const MAX_SELECTED = 3;
 

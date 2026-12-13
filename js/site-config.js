@@ -5,7 +5,7 @@
  * After the Cloudflare Worker is deployed, put its public URL here,
  * for example: https://techie-gamer-mods-api.<your-subdomain>.workers.dev
  */
-const TGM_WORKER_API = "https://techie-gamer-mods-api.talktomartinz.workers.dev";
+const TGM_WORKER_API = "https://techie-gamer-mods-api.techiegamermods.workers.dev";
 window.TGM_API_BASE = window.location.hostname.endsWith(".vercel.app")
   ? window.location.origin
   : TGM_WORKER_API;

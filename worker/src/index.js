@@ -346,6 +346,158 @@ async function saveRelatedApps(appId, relatedInput, env) {
   }
 }
 
+async function hashReviewer(appId, request, env) {
+  // Vercel proxies the public site API. Prefer the original forwarded client
+  // address so all visitors are not rate-limited as the same Vercel edge IP.
+  const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
+    request.headers.get("cf-connecting-ip") ||
+    "unknown";
+  const secret = env.REVIEW_HASH_SECRET || env.ADMIN_TOKEN;
+  if (!secret) throw new Error("Review rate-limit secret is not configured");
+
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const digest = await crypto.subtle.sign(
+    "HMAC",
+    key,
+    new TextEncoder().encode(appId + ":" + ip)
+  );
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function listAppReviews(slug, env) {
+  const app = await env.DB.prepare(
+    "SELECT id FROM apps WHERE slug=? AND status='published' LIMIT 1"
+  ).bind(slug).first();
+  if (!app) return json({ error: "App not found" }, 404, env);
+
+  const [summary, downloadSummary, reviews] = await Promise.all([
+    env.DB.prepare(`
+      SELECT ROUND(AVG(rating), 1) AS rating_average, COUNT(*) AS review_count
+      FROM app_reviews WHERE app_id=? AND status='approved'
+    `).bind(app.id).first(),
+    env.DB.prepare(`
+      SELECT COUNT(*) AS download_count
+      FROM downloads d
+      JOIN files f ON f.id=d.file_id
+      JOIN versions v ON v.id=f.version_id
+      WHERE v.app_id=?
+    `).bind(app.id).first(),
+    env.DB.prepare(`
+      SELECT id, display_name, rating, comment, created_at
+      FROM app_reviews
+      WHERE app_id=? AND status='approved'
+      ORDER BY datetime(created_at) DESC
+      LIMIT 50
+    `).bind(app.id).all()
+  ]);
+
+  return json({
+    rating_average: summary?.rating_average == null ? null : Number(summary.rating_average),
+    review_count: Number(summary?.review_count || 0),
+    download_count: Number(downloadSummary?.download_count || 0),
+    reviews: reviews.results || []
+  }, 200, env);
+}
+
+async function submitAppReview(slug, request, env) {
+  if (!env.DB) return json({ error: "Database binding is not configured" }, 500, env);
+  const app = await env.DB.prepare(
+    "SELECT id FROM apps WHERE slug=? AND status='published' LIMIT 1"
+  ).bind(slug).first();
+  if (!app) return json({ error: "App not found" }, 404, env);
+
+  const body = await parseJson(request);
+  if (!body) return json({ error: "Enter a name, rating and comment." }, 400, env);
+  if (String(body.website || "").trim()) return json({ error: "Review could not be submitted." }, 400, env);
+
+  const displayName = String(body.display_name || "")
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 60);
+  const comment = String(body.comment || "")
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "")
+    .trim()
+    .slice(0, 1200);
+  const rating = Number(body.rating);
+  if (!displayName || displayName.length < 2) return json({ error: "Enter a name with at least 2 characters." }, 400, env);
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return json({ error: "Choose a rating from 1 to 5 stars." }, 400, env);
+  if (comment.length < 8) return json({ error: "Write a comment with at least 8 characters." }, 400, env);
+  if (/https?:\/\//i.test(comment)) return json({ error: "Please remove links from your comment." }, 400, env);
+
+  let reviewerHash;
+  try {
+    reviewerHash = await hashReviewer(app.id, request, env);
+  } catch (_) {
+    return json({ error: "Reviews are temporarily unavailable." }, 503, env);
+  }
+
+  const recent = await env.DB.prepare(`
+    SELECT id FROM app_reviews
+    WHERE app_id=? AND reviewer_hash=?
+      AND datetime(created_at) > datetime('now','-20 minutes')
+    LIMIT 1
+  `).bind(app.id, reviewerHash).first();
+  if (recent) return json({ error: "Please wait 20 minutes before sending another review for this app." }, 429, env);
+
+  const id = crypto.randomUUID();
+  await env.DB.prepare(`
+    INSERT INTO app_reviews(id,app_id,display_name,rating,comment,status,reviewer_hash)
+    VALUES(?,?,?,?,?,'pending',?)
+  `).bind(id, app.id, displayName, rating, comment, reviewerHash).run();
+
+  return json({ id, status: "pending", message: "Thanks. Your review is waiting for approval." }, 201, env);
+}
+
+async function adminListReviews(request, env) {
+  if (!requireAdmin(request, env)) return json({ error: "Unauthorized" }, 401, env);
+  const url = new URL(request.url);
+  const status = url.searchParams.get("status") || "pending";
+  const limit = Math.min(Math.max(Number(url.searchParams.get("limit") || 100), 1), 200);
+  const allowed = new Set(["pending", "approved", "rejected", "all"]);
+  if (!allowed.has(status)) return json({ error: "Invalid review status" }, 400, env);
+
+  const query = `
+    SELECT r.id, r.display_name, r.rating, r.comment, r.status, r.created_at,
+           a.id AS app_id, a.slug AS app_slug, a.name AS app_name
+    FROM app_reviews r
+    JOIN apps a ON a.id=r.app_id
+    ${status === "all" ? "" : "WHERE r.status=?"}
+    ORDER BY CASE WHEN r.status='pending' THEN 0 ELSE 1 END,
+             datetime(r.created_at) DESC
+    LIMIT ?
+  `;
+  const result = status === "all"
+    ? await env.DB.prepare(query).bind(limit).all()
+    : await env.DB.prepare(query).bind(status, limit).all();
+  return json({ reviews: result.results || [] }, 200, env);
+}
+
+async function adminUpdateReview(request, reviewId, env) {
+  if (!requireAdmin(request, env)) return json({ error: "Unauthorized" }, 401, env);
+  const body = await parseJson(request);
+  const status = String(body?.status || "");
+  if (!new Set(["approved", "rejected"]).has(status)) {
+    return json({ error: "Review status must be approved or rejected" }, 400, env);
+  }
+
+  const result = await env.DB.prepare(
+    "UPDATE app_reviews SET status=? WHERE id=?"
+  ).bind(status, reviewId).run();
+  if (!result.meta?.changes) return json({ error: "Review not found" }, 404, env);
+
+  await env.DB.prepare(
+    "INSERT INTO admin_audit_log(actor,action,entity_type,entity_id,details_json) VALUES('admin',?,'review',?,?)"
+  ).bind("review_" + status, reviewId, JSON.stringify({ status })).run();
+  return json({ id: reviewId, status }, 200, env);
+}
+
 async function getApp(slug, env) {
   if (!env.DB) return json({ error: "Database binding is not configured" }, 500, env);
 
@@ -1509,6 +1661,22 @@ export default {
 
       if (path === "/api/apps" && request.method === "GET") {
         return listApps(request, env);
+      }
+
+      const appReviewsMatch = path.match(/^\/api\/apps\/([^/]+)\/reviews$/);
+      if (appReviewsMatch && request.method === "GET") {
+        return listAppReviews(decodeURIComponent(appReviewsMatch[1]), env);
+      }
+      if (appReviewsMatch && request.method === "POST") {
+        return submitAppReview(decodeURIComponent(appReviewsMatch[1]), request, env);
+      }
+
+      if (path === "/api/admin/reviews" && request.method === "GET") {
+        return adminListReviews(request, env);
+      }
+      if (path.startsWith("/api/admin/reviews/") && request.method === "PATCH") {
+        const reviewId = decodeURIComponent(path.slice("/api/admin/reviews/".length));
+        return adminUpdateReview(request, reviewId, env);
       }
 
       if (path.startsWith("/api/apps/") && request.method === "GET") {

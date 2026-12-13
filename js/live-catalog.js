@@ -2,7 +2,7 @@
   if (!window.TGMApi) return;
 
   const $ = (id) => document.getElementById(id);
-  const state = { apps: [], category: "apps", query: "" };
+  const state = { apps: [], category: "apps", genre: "", query: "" };
 
   const card = (app, tutorial = false) => {
     const el = document.createElement("div");
@@ -47,6 +47,10 @@
 
   const titleFor = (slug) =>
     ({ apps: "App Mods", games: "Game Mods", tutorials: "Modding Tutorials" })[slug] || "Catalog";
+
+  const clearCatalogHash = () => {
+    window.history.pushState({ tgmCatalog: true }, "", window.location.pathname + window.location.search);
+  };
 
   const showPage = (name) => {
     ["homePage", "categoryPage", "blogPage", "faqPage"].forEach(id => {
@@ -183,9 +187,12 @@
     const legacySearch = $("legacySearchArea");
     if (!grid || !dashboard) return;
 
-    const dashboardSections = dashboard.querySelectorAll(".tgm-catalog-section, .tgm-category-section");
+    const dashboardSections = dashboard.querySelectorAll(".tgm-featured-section, .tgm-catalog-section, .tgm-category-section");
+    const resultsHeader = $("catalogResultsHeader");
+    if (resultsHeader) resultsHeader.hidden = true;
 
     if (state.query) {
+      state.genre = "";
       const query = normalizeSearch(state.query);
       const list = searchMatches(query, state.apps);
       state.query = query;
@@ -209,6 +216,7 @@
       section.style.display = "";
     });
     if (legacySearch) legacySearch.style.display = "none";
+    state.genre = "";
 
     grid.classList.remove("tgm-search-results-grid", "tgm-category-results-grid");
     resetViewMoreStates();
@@ -275,7 +283,7 @@
       "early-access": "early-access"
     }[sectionId] || sectionId;
 
-    dashboard.querySelectorAll(".tgm-catalog-section, .tgm-category-section")
+    dashboard.querySelectorAll(".tgm-featured-section, .tgm-catalog-section, .tgm-category-section")
       .forEach(section => {
         const selected = section.id === sectionDomId;
         const categories = section.id === "catalog-categories";
@@ -312,6 +320,7 @@
     state.query = "";
     state.searchResults = null;
     state.category = "apps";
+    state.genre = "";
 
     const input = $("searchInput");
     const topInput = $("topSearchInput");
@@ -322,11 +331,14 @@
     setActiveNav("updates");
 
     dashboard.style.display = "block";
-    dashboard.querySelectorAll(".tgm-catalog-section, .tgm-category-section")
+    dashboard.querySelectorAll(".tgm-featured-section, .tgm-catalog-section, .tgm-category-section")
       .forEach(section => {
         section.hidden = false;
         section.style.display = "none";
       });
+
+    const resultsHeader = $("catalogResultsHeader");
+    if (resultsHeader) resultsHeader.hidden = true;
 
     if (filters) filters.style.display = "none";
     legacySearch.style.display = "block";
@@ -383,10 +395,14 @@
     const filters = $("filtersSection");
     if (!source || !dashboard || !legacySearch || !grid) return;
 
+    state.genre = "";
+    const resultsHeader = $("catalogResultsHeader");
+    if (resultsHeader) resultsHeader.hidden = true;
+
     showPage("homePage");
     setActiveNav(pageId === "blogPage" ? "blog" : "faq");
     dashboard.style.display = "block";
-    dashboard.querySelectorAll(".tgm-catalog-section, .tgm-category-section")
+    dashboard.querySelectorAll(".tgm-featured-section, .tgm-catalog-section, .tgm-category-section")
       .forEach(section => {
         section.hidden = false;
         section.style.display = "none";
@@ -416,8 +432,9 @@
     });
   };
 
-  const categoryRender = (category) => {
+  const categoryRender = (category, genre = "", updateUrl = true) => {
     state.category = category;
+    state.genre = String(genre || "").trim();
     state.query = "";
     state.searchResults = null;
 
@@ -430,18 +447,33 @@
     const grid = $("appsContainer");
     const legacySearch = $("legacySearchArea");
     const filters = $("filtersSection");
-    const list = state.apps.filter(app => app.category === category);
+    const norm = value => String(value || "").trim().toLowerCase();
+    const list = state.apps.filter(app =>
+      app.category === category && (!state.genre || norm(app.genre) === norm(state.genre))
+    );
 
     // App/Game category pages keep the shared header and search row.
     // Only the catalog content underneath changes to the selected category.
     showPage("homePage");
     if (dashboard) {
       dashboard.style.display = "block";
-      dashboard.querySelectorAll(".tgm-catalog-section, .tgm-category-section")
+      dashboard.querySelectorAll(".tgm-featured-section, .tgm-catalog-section, .tgm-category-section")
         .forEach(section => { section.style.display = "none"; });
     }
     if (legacySearch) legacySearch.style.display = "block";
     if (filters) filters.style.display = "none";
+
+    const resultsHeader = $("catalogResultsHeader");
+    const title = $("catalogResultsTitle");
+    const meta = $("catalogResultsMeta");
+    const clear = $("clearGenreFilter");
+    if (resultsHeader) resultsHeader.hidden = false;
+    if (title) title.textContent = state.genre || titleFor(category);
+    if (meta) meta.textContent = `${list.length} ${list.length === 1 ? "release" : "releases"} in ${titleFor(category)}`;
+    if (clear) {
+      clear.textContent = category === "games" ? "All games →" : category === "tutorials" ? "All tutorials →" : "All apps →";
+      clear.dataset.category = category;
+    }
 
     if (grid) {
       grid.classList.remove("tgm-search-results-grid");
@@ -458,6 +490,13 @@
 
     render(grid, list, category === "tutorials");
     setActiveNav(category);
+
+    if (updateUrl) {
+      const hash = state.genre
+        ? `#browse/${encodeURIComponent(category)}/${encodeURIComponent(state.genre)}`
+        : `#${encodeURIComponent(category)}`;
+      window.history.pushState({ tgmCatalog: true }, "", hash);
+    }
 
     requestAnimationFrame(() => {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
@@ -522,12 +561,14 @@
         event.preventDefault();
         if (item.classList.contains("home")) {
           state.category = "apps";
+        state.genre = "";
           state.query = "";
           state.searchResults = null;
           if (input) input.value = "";
           if (topInput) topInput.value = "";
           showPage("homePage");
           setActiveNav("home");
+        clearCatalogHash();
           homeRender();
           requestAnimationFrame(() => {
             const trending = $("trendingSection");
@@ -546,6 +587,14 @@
         }
       });
     });
+
+    const clearGenreFilter = $("clearGenreFilter");
+    if (clearGenreFilter && !clearGenreFilter.dataset.liveCatalogBound) {
+      clearGenreFilter.dataset.liveCatalogBound = "1";
+      clearGenreFilter.addEventListener("click", () =>
+        categoryRender(clearGenreFilter.dataset.category || state.category)
+      );
+    }
 
     const searchBtn = $("searchBtn");
     if (searchBtn && !searchBtn.dataset.liveCatalogBound) {
@@ -583,6 +632,8 @@
         state.query = "";
         if (input) input.value = "";
         state.category = btn.dataset.category || "apps";
+        state.genre = "";
+        window.history.pushState({ tgmCatalog: true }, "", `#${encodeURIComponent(state.category)}`);
         document.querySelectorAll(".filter-btn")
           .forEach(item => item.classList.toggle("active", item === btn));
         showPage("homePage");
@@ -608,6 +659,7 @@
           }
         } else if (item.classList.contains("home")) {
           state.category = "apps";
+          state.genre = "";
           state.query = "";
           state.searchResults = null;
           if (input) input.value = "";
@@ -619,6 +671,7 @@
           // current view was created by live search.
           showPage("homePage");
           setActiveNav("home");
+          clearCatalogHash();
           homeRender();
 
           requestAnimationFrame(() => {
@@ -645,6 +698,36 @@
       });
     });
 
+  };
+
+  const renderHashRoute = () => {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (hash.startsWith("browse/")) {
+      const parts = hash.split("/");
+      const category = decodeURIComponent(parts[1] || "apps");
+      const genre = decodeURIComponent(parts.slice(2).join("/") || "");
+      categoryRender(category, genre, false);
+    } else if (["apps", "games", "tutorials"].includes(hash)) {
+      categoryRender(hash, "", false);
+    } else if (hash === "updates") {
+      renderUpdatesPage("blog");
+    } else if (hash === "blog") {
+      renderStaticPage("blogPage");
+    } else if (hash === "faq") {
+      renderStaticPage("faqPage");
+    } else {
+      state.category = "apps";
+      state.genre = "";
+      state.query = "";
+      showPage("homePage");
+      setActiveNav("home");
+      homeRender();
+    }
+  };
+
+  window.TGMLiveCatalog = {
+    showGenre: (category, genre) => categoryRender(category, genre),
+    showCategory: category => categoryRender(category)
   };
 
   const setup = async () => {
@@ -685,19 +768,8 @@
       state.apps = source.slice();
 
       if (state.apps.length) {
-        const hash = window.location.hash.replace(/^#/, "");
-        if (["apps","games","tutorials"].includes(hash)) {
-          categoryRender(hash);
-        } else if (hash === "updates") {
-          renderUpdatesPage("blog");
-        } else if (hash === "blog") {
-          renderStaticPage("blogPage");
-        } else if (hash === "faq") {
-          renderStaticPage("faqPage");
-        } else {
-          showPage("homePage");
-          homeRender();
-        }
+        renderHashRoute();
+        window.addEventListener("popstate", renderHashRoute);
       } else {
         render(grid, []);
       }

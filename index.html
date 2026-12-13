@@ -11,7 +11,8 @@
   <meta property="og:description" content="Android apps, games, and modding tutorials.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://techiegamermods.vercel.app/">
-  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261213-1">
+  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261213-2">
+  <link rel="stylesheet" href="css/tgm-features.css?v=20261213-2">
 
   <!-- PWA MANIFEST & ICONS -->
   <link rel="manifest" href="manifest.json">
@@ -76,6 +77,13 @@
     </header>
 
     <div id="catalogDashboard" class="tgm-dashboard">
+      <section class="tgm-featured-section" id="featuredCarousel" aria-label="Featured apps and games">
+        <div class="tgm-featured-track" id="featuredTrack" aria-live="off"></div>
+        <button class="tgm-featured-arrow is-prev" type="button" id="featuredPrev" aria-label="Previous featured release">‹</button>
+        <button class="tgm-featured-arrow is-next" type="button" id="featuredNext" aria-label="Next featured release">›</button>
+        <div class="tgm-featured-dots" id="featuredDots" aria-label="Choose a featured release"></div>
+      </section>
+
       <section class="tgm-catalog-section" id="trendingSection">
         <div class="tgm-section-head">
           <div class="tgm-section-title"><span>A</span><h2>Essential Apps</h2><p>Popular apps and tools</p></div>
@@ -127,6 +135,10 @@
       </section>
 
       <div id="legacySearchArea" class="legacy-search-area">
+        <div class="catalog-results-header" id="catalogResultsHeader" hidden>
+          <div><span>Browse</span><h2 id="catalogResultsTitle">Apps</h2><p id="catalogResultsMeta"></p></div>
+          <button class="catalog-clear-filter" id="clearGenreFilter" type="button">All apps <span aria-hidden="true">→</span></button>
+        </div>
         <div class="filters" id="filtersSection">
           <button class="filter-btn active" data-category="apps">App Mods</button>
           <button class="filter-btn" data-category="games">Game Mods</button>
@@ -249,13 +261,13 @@
 </script>
 
 <script src="js/site-config.js"></script>
-<script src="js/api.js?v=20261213-1"></script>
+<script src="js/api.js?v=20261213-2"></script>
 <script src="js/data.js"></script>
 <script src="js/security.js"></script>
-<script src="js/pwa.js?v=20261211-2"></script>
+<script src="js/pwa.js?v=20261213-2"></script>
 <script src="js/site-ui.js?v=20261211-1"></script>
-<script src="js/live-catalog.js?v=20261213-1"></script>
-<script src="js/home-sections.js?v=20261211-1"></script>
+<script src="js/live-catalog.js?v=20261213-2"></script>
+<script src="js/home-sections.js?v=20261213-2"></script>
 
 <!-- Live catalog renderer: js/live-catalog.js -->
 

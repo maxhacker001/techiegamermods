@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "techie-gamer-mods-api",
+  "account_id": "2d0f0e665973473a4f383f4d5d823219",
   "main": "src/index.js",
   "compatibility_date": "2026-09-22",
   "workers_dev": true,
@@ -9,7 +10,7 @@
     {
       "binding": "DB",
       "database_name": "techie-gamer-mods",
-      "database_id": "895f4818-f80b-42cb-8509-1a8513ce7afd"
+      "database_id": "0f26a98f-db64-464b-bd3a-29be70ad6c0b"
     }
   ],
 
@@ -21,7 +22,7 @@
   ],
 
   "vars": {
-    "WEB_ORIGIN": "https://maxhacker001.github.io"
+    "WEB_ORIGIN": "https://techiegamermods.vercel.app"
   },
 
   "secrets": {

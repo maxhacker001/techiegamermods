@@ -1,4 +1,4 @@
-const CACHE_NAME = "tgm-shell-v6";
+const CACHE_NAME = "tgm-shell-v7";
 const SHELL = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const SHELL = [
   "./offline.html",
   "./manifest.json",
   "./css/techie-gamer-ui.css",
+  "./css/tgm-features.css",
   "./js/site-config.js",
   "./js/api.js",
   "./js/data.js",

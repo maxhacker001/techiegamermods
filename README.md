@@ -56,7 +56,7 @@ Use the Admin CMS at `/admin/`. Create or edit the app, create a version, upload
 
 ## Backend
 
-- Public API: `https://techie-gamer-mods-api.talktomartinz.workers.dev`
+- Public API: `https://techie-gamer-mods-api.techiegamermods.workers.dev`
 - Health endpoint: `/api/health`
 - App list: `/api/apps`
 - App detail: `/api/apps/<slug>`
