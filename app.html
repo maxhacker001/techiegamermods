@@ -8,8 +8,8 @@
   <meta name="robots" content="index,follow">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#18242c">
-  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261213-2">
-  <link rel="stylesheet" href="css/tgm-features.css?v=20261213-2">
+  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261218-1">
+  <link rel="stylesheet" href="css/tgm-features.css?v=20261218-1">
   <link rel="icon" type="image/webp" href="images/techie-gamer-icon.webp?v=20261005-logo2">
 </head>
 
@@ -46,121 +46,85 @@
   </div>
 </header>
 
-<div class="app-page">
+<main class="app-page">
+  <nav class="app-breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a><span aria-hidden="true">›</span><a href="index.html#apps" id="appBreadcrumbCategory">Apps</a><span aria-hidden="true">›</span><span id="appBreadcrumbName">Loading...</span>
+  </nav>
 
-  <!-- APP HEADER WITH ICON LEFT -->
-  <div class="app-header">
-    <img id="appImage" src="images/logo.png" alt="Icon">
-    <div>
-      <h1 id="modTitle">Loading...</h1>
-      <p id="updatedText" style="color:var(--muted); margin:5px 0;">Loading...</p>
-      <div class="meta" id="contentTypeMeta">Premium Mod</div>
+  <section class="app-detail-hero" id="appHero" aria-labelledby="modTitle">
+    <div class="app-hero-art" aria-hidden="true"><img id="appHeroArtwork" src="images/logo.png" alt=""></div>
+    <div class="app-detail-copy">
+      <div class="app-detail-heading">
+        <img id="appImage" src="images/logo.png" alt="App icon">
+        <div class="app-detail-title-wrap">
+          <span class="app-type-badge" id="contentTypeMeta">MOD</span>
+          <h1 id="modTitle">Loading...</h1>
+          <p class="app-publisher-line"><span id="labelPublisher" class="sr-only">Publisher</span><span id="appPublisher">Loading...</span><span aria-hidden="true">·</span><span id="updatedText">Loading...</span></p>
+        </div>
+      </div>
+      <p class="app-mod-summary"><span id="labelPrimaryInfo">MOD info</span><span id="modInfo">Loading...</span></p>
+      <div class="app-hero-rating" aria-label="Community rating">
+        <span class="app-rating-stars" id="detailRatingStars" aria-hidden="true">☆☆☆☆☆</span>
+        <strong id="detailRatingScore">New</strong>
+        <a href="#appReviews" id="detailRatingCount">Be the first to review</a>
+      </div>
     </div>
+  </section>
+
+  <div class="app-primary-actions" id="appPrimaryActions">
+    <button class="download-btn app-download-primary" id="downloadBtn" type="button"><span aria-hidden="true">↓</span> Download APK</button>
+    <a class="app-quick-download" id="quickDownloadLink" href="#release-options">Quick download <span aria-hidden="true">›</span></a>
+    <div class="app-action-links" aria-label="App actions">
+      <button type="button" id="shareAppButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5"/></svg>Share</button>
+      <button type="button" id="notifyMeButton" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>Notify me</button>
+      <a id="requestUpdateLink" href="https://wa.me/2349034211288" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8m0-4v4h4m-4 5a8 8 0 0 0 14 5l2-2m0 4v-4h-4"/></svg>Request update</a>
+    </div>
+    <p class="app-action-status" id="appActionStatus" role="status" aria-live="polite"></p>
   </div>
 
-  <!-- WARNING BOX -->
-  <div class="warning-box" id="warningBox">
-      <strong>Download information</strong><br><br>
-    Use the <b>DOWNLOAD APK</b> button below to open the release download page.<br>
-    <span style="color:var(--muted)">
-      Published files are served directly from Techie Gamer Mods storage.
-    </span>
-  </div>
+  <div class="warning-box" id="warningBox" hidden></div>
+  <div class="warning-box" id="guideBox"><strong>Video guide</strong><br>Follow the video below for the complete walkthrough.</div>
 
-  <!-- GUIDE BOX FOR TUTORIALS -->
-  <div class="warning-box" id="guideBox">
-    <strong>Guide</strong><br><br>
-    Check the video for full step-by-step guide.
-  </div>
+  <section class="recommended-section app-recommendations" aria-labelledby="recommendedTitle">
+    <div class="app-section-heading"><div><span class="app-section-kicker">Picked for you</span><h2 id="recommendedTitle">Related apps</h2></div><a href="index.html#apps" id="browseRelatedLink">Browse apps <span aria-hidden="true">›</span></a></div>
+    <div class="grid" id="recommendedGrid"></div>
+  </section>
 
-  <!-- INFO TABLE -->
-  <div class="info-table">
-    <div class="info-row">
-      <span class="info-label" id="labelName">App name</span>
-      <span class="info-value" id="appNameTable">Loading...</span>
-    </div>
-    <div class="info-row">
-      <span class="info-label" id="labelPublisher">Publisher</span>
-      <span class="info-value" id="appPublisher">Loading...</span>
-    </div>
-    <div class="info-row">
-      <span class="info-label" id="labelGenre">Category</span>
-      <span class="info-value" id="appGenre">Loading...</span>
-    </div>
-    <div class="info-row">
-      <span class="info-label" id="labelSize">File size</span>
-      <span class="info-value" id="appSizeTable">Loading...</span>
-    </div>
-    <div class="info-row">
-      <span class="info-label" id="labelVersion">Latest version</span>
-      <span class="info-value" id="appVersionTable">Loading...</span>
-    </div>
-    <div class="info-row">
-      <span class="info-label" id="labelPrimaryInfo">Release notes</span>
-      <span class="info-value" id="modInfo">Loading...</span>
-    </div>
-    <div class="info-row" id="androidMinRow">
-      <span class="info-label">Android</span>
-      <span class="info-value" id="appAndroidMin">Loading...</span>
-    </div>
-    <div class="info-row" id="architectureRow">
-      <span class="info-label">Architecture</span>
-      <span class="info-value" id="appArchitecture">Loading...</span>
-    </div>
-    <div class="info-row" id="minSdkRow">
-      <span class="info-label">Minimum SDK</span>
-      <span class="info-value" id="appMinSdk">Loading...</span>
-    </div>
-    <div class="info-row" id="targetSdkRow">
-      <span class="info-label">Target SDK</span>
-      <span class="info-value" id="appTargetSdk">Loading...</span>
-    </div>
-    <div class="info-row" id="changelogRow">
-      <span class="info-label">Changelog</span>
-      <span class="info-value" id="appChangelog">Loading...</span>
-    </div>
-    <div class="info-row play-store" id="playStoreRow">
-      <span class="info-label">Available on</span>
-      <a href="#" id="playstoreLink" target="_blank">
-        <span style="display:inline-block;padding:9px 12px;border:1px solid var(--line);border-radius:8px;color:var(--accent-strong);font-weight:700;">Google Play</span>
-      </a>
-    </div>
-  </div>
+  <section class="app-facts-section" aria-label="Release details">
+    <div class="app-detail-fact"><span class="info-label" id="labelVersion">Version</span><strong class="info-value" id="appVersionTable">Loading...</strong><small>Latest release</small></div>
+    <div class="app-detail-fact"><span class="info-label" id="labelSize">Size</span><strong class="info-value" id="appSizeTable">Loading...</strong><small>Download size</small></div>
+    <div class="app-detail-fact"><span class="info-label" id="labelGenre">Genre</span><strong class="info-value" id="appGenre">Loading...</strong><small>Category</small></div>
+    <div class="app-detail-fact"><span class="info-label">Downloads</span><strong class="info-value" id="detailDownloadCount">—</strong><small>Recorded on this site</small></div>
+  </section>
 
-  <div class="app-quick-download-wrap" id="quickDownloadWrap">
-    <a class="app-quick-download" id="quickDownloadLink" href="#release-options">
-      <span aria-hidden="true">↓</span> Quick download <span aria-hidden="true">→</span>
-    </a>
-  </div>
+  <section class="screenshots-section app-content-section" id="screenshotsSection" aria-labelledby="screenshotsTitle">
+    <div class="app-section-heading"><div><span class="app-section-kicker">Take a closer look</span><h2 id="screenshotsTitle">Screenshots</h2></div></div>
+    <div class="grid" id="screenshotsGrid"></div>
+  </section>
 
-  <!-- MOD INFO BULLET LIST -->
-  <div class="mod-info-table">
-    <div class="mod-info-header"><span class="info-label" id="featureSectionLabel">Release notes</span></div>
-    <div class="mod-info-content">
-      <ul id="modFeaturesList">
-        <!-- Filled by JS -->
-      </ul>
+  <section class="app-content-section app-about-section" aria-labelledby="aboutAppTitle">
+    <div class="app-section-heading"><div><span class="app-section-kicker">Release information</span><h2 id="aboutAppTitle">About this app</h2></div></div>
+    <div class="description-section" id="descriptionSection"><p id="appDescription">Loading...</p></div>
+    <div class="mod-info-table">
+      <div class="mod-info-header"><h3 id="featureSectionLabel">MOD info</h3></div>
+      <div class="mod-info-content"><ul id="modFeaturesList"></ul></div>
     </div>
-  </div>
-
-  <!-- LONG DESCRIPTION -->
-  <div class="description-section" id="descriptionSection">
-    <p id="appDescription">Loading...</p>
-  </div>
-
-  <!-- SCREENSHOTS -->
-  <div class="screenshots-section" id="screenshotsSection">
-    <h3 style="color:var(--accent); text-align:center; margin:30px 0 15px;">Screenshots</h3>
-    <div class="grid" id="screenshotsGrid">
-      <!-- Filled by JS -->
+    <div class="info-table app-technical-details" aria-label="Technical details">
+      <div class="info-row"><span class="info-label" id="labelName">App name</span><span class="info-value" id="appNameTable">Loading...</span></div>
+      <div class="info-row" id="androidMinRow"><span class="info-label">Android</span><span class="info-value" id="appAndroidMin">Loading...</span></div>
+      <div class="info-row" id="architectureRow"><span class="info-label">Architecture</span><span class="info-value" id="appArchitecture">Loading...</span></div>
+      <div class="info-row" id="minSdkRow"><span class="info-label">Minimum SDK</span><span class="info-value" id="appMinSdk">Loading...</span></div>
+      <div class="info-row" id="targetSdkRow"><span class="info-label">Target SDK</span><span class="info-value" id="appTargetSdk">Loading...</span></div>
+      <div class="info-row" id="changelogRow"><span class="info-label">Changelog</span><span class="info-value" id="appChangelog">Loading...</span></div>
+      <div class="info-row play-store" id="playStoreRow"><span class="info-label">Available on</span><a href="#" id="playstoreLink" target="_blank" rel="noopener noreferrer">Google Play</a></div>
     </div>
-  </div>
+  </section>
 
   <section class="app-review-section" id="appReviews" aria-labelledby="appReviewsTitle">
     <div class="app-review-heading">
       <div>
         <h2 id="appReviewsTitle">Ratings &amp; comments</h2>
-        <p>Reviews are checked before they appear publicly.</p>
+        <p>Rate this release and share your experience.</p>
         <span class="app-download-count"><span aria-hidden="true">↓</span> <strong id="reviewDownloadCount">—</strong> recorded downloads</span>
       </div>
       <div class="app-rating-summary" aria-label="Community rating">
@@ -190,12 +154,7 @@
     <div class="app-review-list" id="reviewList" aria-live="polite"></div>
   </section>
 
-  <!-- TRUST BADGES -->
-  <div class="trust-box" id="trustBox">
-      <span>File details</span>
-      <span>Version information</span>
-      <span>Release notes</span>
-  </div>
+  <div class="trust-box" id="trustBox"></div>
 
   <!-- VIDEO ACTIONS -->
   <div style="text-align:center; margin:40px 0;" id="videoActions">
@@ -207,15 +166,10 @@
     </button>
   </div>
 
-  <!-- DOWNLOAD BUTTON -->
-  <button class="download-btn" id="downloadBtn">
-    Download APK
-  </button>
-
-  <div id="releaseAssetsSection" style="display:none; margin:24px 0 12px;">
-    <h3 id="releaseAssetsTitle" style="color:var(--accent); text-align:center; margin:0 0 14px;">Additional downloads</h3>
-    <div id="releaseAssetsList" style="display:flex;flex-direction:column;gap:10px;"></div>
-  </div>
+  <section id="releaseAssetsSection" class="app-content-section" style="display:none">
+    <div class="app-section-heading"><div><span class="app-section-kicker">Release files</span><h2 id="releaseAssetsTitle">Additional downloads</h2></div></div>
+    <div id="releaseAssetsList" class="app-release-assets"></div>
+  </section>
 
   <!-- SOCIAL ICONS -->
   <div class="social-section" style="text-align:center; margin:40px 0;">
@@ -225,38 +179,17 @@
     <a href="https://t.me/techiegamer10" target="_blank" rel="noopener noreferrer" style="margin:0 15px;" title="Join Techie Gamer Mods on Telegram">
       <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" width="45" height="45">
     </a>
-    <a href="https://youtube.com/yourchannel" target="_blank" style="margin:0 15px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" width="45" height="45">
-    </a>
-    <a href="https://instagram.com/yourinsta" target="_blank" style="margin:0 15px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" width="45" height="45">
-    </a>
-    <a href="https://facebook.com/yourpage" target="_blank" style="margin:0 15px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" width="45" height="45">
-    </a>
   </div>
 
   <!-- RECOMMENDED -->
-  <div class="recommended-section">
-    <h3 style="color:var(--accent); text-align:center; margin:40px 0 20px;" id="recommendedTitle">Related apps</h3>
-    <div class="grid" id="recommendedGrid">
-      <!-- Filled by JS -->
-    </div>
-  </div>
-
-  <div class="ad-slot">
-    <span>— Advertisement —</span>
-    <div class="ad-box">Your ad here (728x90)</div>
-  </div>
-
-</div>
+</main>
 
 <!-- FOOTER -->
 <footer class="site-footer"><div class="site-footer-inner"><div class="site-footer-brand"><strong>TECHIE GAMER MODS</strong><p>Android apps, games and practical guides.</p></div><nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#apps">Apps</a><a href="index.html#games">Games</a><a href="index.html#tutorials">Tutorials</a><a href="index.html#faq">FAQ</a></nav><small>© 2026 Techie Gamer Mods. All rights reserved.</small></div></footer>
 
-<script src="js/pwa.js?v=20261213-2"></script>
+<script src="js/pwa.js?v=20261218-1"></script>
 <script src="js/site-config.js"></script>
-<script src="js/api.js?v=20261213-2"></script>
+<script src="js/api.js?v=20261218-1"></script>
 <script src="js/data.js"></script>
 
 <script>
@@ -277,6 +210,10 @@
       document.getElementById("descriptionSection").innerHTML = "<p>" + message + "</p>";
       document.getElementById("warningBox").style.display = "none";
       document.getElementById("guideBox").style.display = "none";
+      document.getElementById("appPrimaryActions").style.display = "none";
+      document.getElementById("appReviews").style.display = "none";
+      document.querySelector(".app-recommendations").style.display = "none";
+      document.querySelector(".app-facts-section").style.display = "none";
       document.getElementById("screenshotsGrid").innerHTML = "";
       document.getElementById("youtubeBtn").style.display = "none";
       document.getElementById("downloadBtn").style.display = "none";
@@ -622,10 +559,86 @@
     }
 
     const isTutorial = app.category === "tutorials";
+    const detailPage = document.querySelector(".app-page");
+    detailPage?.classList.toggle("is-tutorial-detail", isTutorial);
+    document.getElementById("appBreadcrumbName").textContent = app.name;
+    const breadcrumbCategory = document.getElementById("appBreadcrumbCategory");
+    const categoryLabel = isTutorial ? "Tutorials" : (app.category === "games" ? "Games" : "Apps");
+    breadcrumbCategory.textContent = categoryLabel;
+    breadcrumbCategory.href = isTutorial ? "index.html#tutorials" : (app.category === "games" ? "index.html#games" : "index.html#apps");
     const quickDownloadLink = document.getElementById("quickDownloadLink");
     if (quickDownloadLink) {
       quickDownloadLink.href = "download.html?id=" + encodeURIComponent(app.id) + "&quick=1#release-options";
       quickDownloadLink.style.display = isTutorial ? "none" : "inline-flex";
+    }
+    const primaryActions = document.getElementById("appPrimaryActions");
+    if (primaryActions) primaryActions.style.display = isTutorial ? "none" : "block";
+
+    const actionStatus = document.getElementById("appActionStatus");
+    const shareButton = document.getElementById("shareAppButton");
+    const notifyButton = document.getElementById("notifyMeButton");
+    const requestUpdateLink = document.getElementById("requestUpdateLink");
+    const pageUrl = window.location.href;
+    const updateMessage = `Hello, please request an update for ${app.name} (current version ${app.version || "unknown"}). ${pageUrl}`;
+    const contactUrl = window.TGM_CONTACT_LINKS?.whatsappPersonal || "https://wa.me/2349034211288";
+    requestUpdateLink.href = `${contactUrl}${contactUrl.includes("?") ? "&" : "?"}text=${encodeURIComponent(updateMessage)}`;
+
+    if (shareButton) shareButton.addEventListener("click", async () => {
+      const shareData = { title: document.title, text: `View ${app.name} on Techie Gamer Mods`, url: pageUrl };
+      try {
+        if (navigator.share) await navigator.share(shareData);
+        else if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(pageUrl);
+          actionStatus.textContent = "Link copied to clipboard.";
+        } else {
+          window.prompt("Copy this link to share:", pageUrl);
+        }
+      } catch (error) {
+        if (error?.name !== "AbortError") actionStatus.textContent = "Sharing is unavailable in this browser.";
+      }
+    });
+
+    if (notifyButton && !isTutorial) {
+      const notificationKey = `tgm-release-notify:${app.id}`;
+      const readSubscription = () => {
+        try { return JSON.parse(localStorage.getItem(notificationKey) || "null"); }
+        catch (_) { return null; }
+      };
+      const savedSubscription = readSubscription();
+      const currentVersion = String(app.version || "");
+      if (savedSubscription?.enabled) {
+        notifyButton.setAttribute("aria-pressed", "true");
+        notifyButton.textContent = "Notifications on";
+        if (savedSubscription.version && currentVersion && savedSubscription.version !== currentVersion) {
+          const notice = `A new version of ${app.name} is available: ${currentVersion}`;
+          if ("Notification" in window && Notification.permission === "granted") new Notification("Techie Gamer Mods update", { body: notice });
+          actionStatus.textContent = notice;
+          localStorage.setItem(notificationKey, JSON.stringify({ enabled: true, version: currentVersion }));
+        }
+      }
+      notifyButton.addEventListener("click", async () => {
+        const existing = readSubscription();
+        if (existing?.enabled) {
+          localStorage.removeItem(notificationKey);
+          notifyButton.setAttribute("aria-pressed", "false");
+          notifyButton.textContent = "Notify me";
+          actionStatus.textContent = "Release notifications turned off on this device.";
+          return;
+        }
+        if (!("Notification" in window)) {
+          actionStatus.textContent = "Browser notifications are not supported here.";
+          return;
+        }
+        const permission = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
+        if (permission !== "granted") {
+          actionStatus.textContent = "Allow browser notifications to receive release alerts on this device.";
+          return;
+        }
+        localStorage.setItem(notificationKey, JSON.stringify({ enabled: true, version: currentVersion }));
+        notifyButton.setAttribute("aria-pressed", "true");
+        notifyButton.textContent = "Notifications on";
+        actionStatus.textContent = "Release alerts are on for this device. We’ll check for changes when you revisit this page.";
+      });
     }
 
     const reviewSection = document.getElementById("appReviews");
@@ -643,9 +656,13 @@
       const average = payload.rating_average;
       document.getElementById("reviewAverage").textContent = average == null ? "—" : Number(average).toFixed(1);
       averageStars.textContent = starsFor(average);
+      document.getElementById("detailRatingScore").textContent = average == null ? "New" : Number(average).toFixed(1);
+      document.getElementById("detailRatingStars").textContent = starsFor(average);
       document.getElementById("reviewCount").textContent =
         Number(payload.review_count || 0) === 1 ? "1 review" : `${Number(payload.review_count || 0).toLocaleString()} reviews`;
+      document.getElementById("detailRatingCount").textContent = Number(payload.review_count || 0) === 1 ? "1 review" : `${Number(payload.review_count || 0).toLocaleString()} reviews`;
       document.getElementById("reviewDownloadCount").textContent = Number(payload.download_count || 0).toLocaleString();
+      document.getElementById("detailDownloadCount").textContent = Number(payload.download_count || 0).toLocaleString();
       reviewList.replaceChildren();
       const reviews = Array.isArray(payload.reviews) ? payload.reviews : [];
       if (!reviews.length) {
@@ -686,11 +703,17 @@
       document.getElementById("reviewAverage").textContent = "—";
       document.getElementById("reviewCount").textContent = "Not available";
       document.getElementById("reviewDownloadCount").textContent = "—";
+      document.getElementById("detailRatingScore").textContent = "—";
+      document.getElementById("detailRatingCount").textContent = "Not available";
+      document.getElementById("detailDownloadCount").textContent = "—";
     } else {
       window.TGMApi?.getReviews(app.id).then(renderReviews).catch(() => {
         document.getElementById("reviewAverage").textContent = "—";
         document.getElementById("reviewCount").textContent = "Reviews unavailable";
         document.getElementById("reviewDownloadCount").textContent = "—";
+        document.getElementById("detailRatingScore").textContent = "—";
+        document.getElementById("detailRatingCount").textContent = "Reviews unavailable";
+        document.getElementById("detailDownloadCount").textContent = "—";
         reviewList.innerHTML = "";
         const empty = document.createElement("p");
         empty.className = "app-review-empty";
@@ -777,6 +800,8 @@
 
     // Header
     document.getElementById("appImage").src = app.image;
+    document.getElementById("appImage").alt = `${app.name} app icon`;
+    document.getElementById("appImage").onerror = event => { event.currentTarget.onerror = null; event.currentTarget.src = "images/logo.png"; };
 
     // Title
     document.getElementById("modTitle").textContent = isTutorial
@@ -811,14 +836,14 @@
       }
     });
 
-    document.getElementById("contentTypeMeta").textContent = isTutorial ? "🎬 Modding Tutorial" : "Premium Mod";
-    document.getElementById("labelName").textContent = isTutorial ? "🎥 Video Title" : "🎬 App Name";
-    document.getElementById("labelPublisher").textContent = isTutorial ? "👤 Creator" : "👤 Publisher";
-    document.getElementById("labelGenre").textContent = isTutorial ? "📂 Topic" : "📂 Genre";
-    document.getElementById("labelSize").textContent = isTutorial ? "⏱ Duration" : "💾 Size";
-    document.getElementById("labelVersion").textContent = isTutorial ? "📅 Published" : "🔥 Latest Version";
-    document.getElementById("labelPrimaryInfo").textContent = isTutorial ? "💡 Video Info" : "🔓 MOD Info";
-    document.getElementById("featureSectionLabel").textContent = isTutorial ? "💡 Video Info" : "🔓 MOD Info";
+    document.getElementById("contentTypeMeta").textContent = isTutorial ? "VIDEO GUIDE" : "MOD APK";
+    document.getElementById("labelName").textContent = isTutorial ? "Video title" : "App name";
+    document.getElementById("labelPublisher").textContent = isTutorial ? "Creator" : "Publisher";
+    document.getElementById("labelGenre").textContent = isTutorial ? "Topic" : "Genre";
+    document.getElementById("labelSize").textContent = isTutorial ? "Duration" : "Size";
+    document.getElementById("labelVersion").textContent = isTutorial ? "Published" : "Version";
+    document.getElementById("labelPrimaryInfo").textContent = isTutorial ? "Guide overview" : "MOD info";
+    document.getElementById("featureSectionLabel").textContent = isTutorial ? "Guide overview" : "MOD info";
     document.getElementById("playStoreRow").style.display = isTutorial ? "none" : "flex";
     document.getElementById("screenshotsSection").style.display = isTutorial ? "none" : "block";
 
@@ -841,7 +866,7 @@
     }
 
     // Warning / Guide
-    document.getElementById("warningBox").style.display = isTutorial ? "none" : "block";
+    document.getElementById("warningBox").hidden = true;
     document.getElementById("guideBox").style.display = isTutorial ? "block" : "none";
 
     // Long description
@@ -894,6 +919,12 @@
     // Screenshots
     const screenshotsGrid = document.getElementById("screenshotsGrid");
     const currentScreenshots = app.screenshots || [];
+    const heroArtwork = document.getElementById("appHeroArtwork");
+    heroArtwork.src = currentScreenshots[0] || app.image || "images/logo.png";
+    heroArtwork.onerror = () => {
+      heroArtwork.onerror = null;
+      heroArtwork.src = app.image || "images/techie-gamer-icon.webp?v=20261005-logo2";
+    };
 
     if (currentScreenshots.length > 0) {
       currentScreenshots.forEach((src, index) => {
@@ -914,15 +945,18 @@
     // Verification state: never claim a package is clean or signed unless the V2 verifier has actually checked it.
     const trustBox = document.getElementById("trustBox");
     trustBox.innerHTML = isTutorial
-      ? "<span>✓ Tutorial metadata</span><span>✓ Updated when source is verified</span>"
-      : "<span>ℹ Verification status shown when available</span><span>ℹ Modified package</span><span>ℹ Inspect before installing</span>";
+      ? "<span>Video guide</span><span>Creator details</span>"
+      : "<span>Release details</span><span>Modified package</span><span>Review the file before installing</span>";
 
     // Related apps are managed from the Admin CMS. Legacy records fall back
     // to same-category/same-genre recommendations until relations are set.
     const recommendedGrid = document.getElementById("recommendedGrid");
     document.getElementById("recommendedTitle").textContent = isTutorial
-      ? "🎬 Videos Related to This"
-      : "🔥 Apps Related to This";
+      ? "Related videos"
+      : "Related apps";
+    const browseRelatedLink = document.getElementById("browseRelatedLink");
+    browseRelatedLink.href = isTutorial ? "index.html#tutorials" : (app.category === "games" ? "index.html#games" : "index.html#apps");
+    browseRelatedLink.firstChild.textContent = isTutorial ? "Browse tutorials " : (app.category === "games" ? "Browse games " : "Browse apps ");
     if (!relatedApps.length) {
       const currentCategory = String(app.category || "").trim().toLowerCase();
       const sourceFallback = {
@@ -1003,6 +1037,8 @@
     // Keep related releases in a compact clustered grid instead of a long
     // single vertical/horizontal strip on mobile.
     if (recommendedGrid) {
+      const recommendationSection = document.querySelector(".app-recommendations");
+      if (recommendationSection) recommendationSection.hidden = recommendedGrid.children.length === 0;
       recommendedGrid.classList.add("tgm-related-cluster-grid");
       recommendedGrid.style.display = "grid";
       recommendedGrid.style.width = "100%";
@@ -1068,28 +1104,18 @@
 
     // Download button
     const downloadBtn = document.getElementById("downloadBtn");
-    const originalDownloadText = "⬇ DOWNLOAD APK";
     if (isTutorial) {
       downloadBtn.style.display = "none";
     } else {
-      downloadBtn.style.display = "block";
+      downloadBtn.style.display = "inline-flex";
       downloadBtn.addEventListener("click", (e) => {
         e.preventDefault();
-        downloadBtn.textContent = "Preparing download... 3";
-        let count = 2;
-        const interval = setInterval(() => {
-          downloadBtn.textContent = `Preparing download... ${count}`;
-          count--;
-          if (count < 0) {
-            clearInterval(interval);
-            window.location.href = `download.html?id=${app.id}`;
-          }
-        }, 1000);
+        window.location.href = `download.html?id=${encodeURIComponent(app.id)}`;
       });
     }
 
     window.addEventListener("pageshow", () => {
-      downloadBtn.textContent = originalDownloadText;
+      downloadBtn.innerHTML = '<span aria-hidden="true">↓</span> Download APK';
     });
 
     // Tutorial video actions
