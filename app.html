@@ -7,13 +7,13 @@
   <meta name="description" content="Techie Gamer Mods app and game details, version information, screenshots, and tutorials.">
   <meta name="robots" content="index,follow">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#18242c">
-  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261218-3">
-  <link rel="stylesheet" href="css/tgm-features.css?v=20261218-3">
+  <meta name="theme-color" content="#0b1015">
+  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261218-4">
+  <link rel="stylesheet" href="css/tgm-features.css?v=20261218-4">
   <link rel="icon" type="image/webp" href="images/techie-gamer-icon.webp?v=20261005-logo2">
 </head>
 
-<body>
+<body class="app-detail-site dark">
 
 
 
@@ -40,30 +40,36 @@
 <header>
   <div class="nav">
     <div class="logo">
-      <img src="images/techie-gamer-icon.webp?v=20261005-logo2" style="height:32px;width:32px;object-fit:contain;border-radius:6px">
+      <img src="images/techie-gamer-icon.webp?v=20261005-logo2" alt="">
       <span>TECHIE GAMER MODS</span>
     </div>
+    <a class="app-header-search" href="index.html#topSearchInput" aria-label="Search apps and games"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></a>
   </div>
 </header>
 
-<main class="app-page">
-  <nav class="app-breadcrumb" aria-label="Breadcrumb">
-    <a href="index.html">Home</a><span aria-hidden="true">›</span><a href="index.html#apps" id="appBreadcrumbCategory">Apps</a><span aria-hidden="true">›</span><span id="appBreadcrumbName">Loading...</span>
-  </nav>
-
+<main class="app-page app-detail-page">
   <section class="app-detail-hero" id="appHero" aria-labelledby="modTitle">
     <div class="app-hero-art" aria-hidden="true"><img id="appHeroArtwork" src="images/logo.png" alt=""></div>
+    <nav class="app-breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span aria-hidden="true">›</span><a href="index.html#apps" id="appBreadcrumbCategory">Apps</a><span aria-hidden="true">›</span><span id="appBreadcrumbGenre">Loading...</span>
+    </nav>
+    <p class="app-detail-kicker" id="appDetailKicker">Loading...</p>
     <div class="app-detail-copy">
       <div class="app-detail-heading">
         <img id="appImage" src="images/logo.png" alt="App icon">
         <div class="app-detail-title-wrap">
           <span class="app-type-badge" id="contentTypeMeta">MOD</span>
           <h1 id="modTitle">Loading...</h1>
-          <p class="app-publisher-line"><span id="labelPublisher" class="sr-only">Publisher</span><span id="appPublisher">Loading...</span><span aria-hidden="true">·</span><span id="updatedText">Loading...</span></p>
+          <p class="app-publisher-line"><span id="labelPublisher" class="sr-only">Publisher</span><span id="appPublisher">Loading...</span></p>
         </div>
       </div>
       <p class="app-mod-summary"><span id="labelPrimaryInfo">MOD info</span><span id="modInfo">Loading...</span></p>
-      <div class="app-hero-rating" aria-label="Community rating">
+    </div>
+    <div class="app-headline-facts" aria-label="Release overview">
+      <div class="app-headline-stat"><strong id="heroVersion">—</strong><span>Version</span></div>
+      <div class="app-headline-stat"><strong id="heroSize">—</strong><span>Size</span></div>
+      <div class="app-headline-stat app-headline-store"><a id="appGetOnLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.4 2.5 13.7 12 3.4 21.5c-.4-.3-.6-.8-.6-1.4V3.9c0-.6.2-1.1.6-1.4Z"/><path fill="#4285f4" d="m3.4 2.5 12.2 7.1L13.7 12 3.4 2.5Z"/><path fill="#fbbc04" d="m15.6 9.6 5.1 3c.8.5.8 1.3 0 1.8l-5.1 3L13.7 12l1.9-2.4Z"/><path fill="#ea4335" d="m3.4 21.5 12.2-7.1-1.9-2.4-10.3 9.5Z"/></svg><span>Get it on</span></a></div>
+      <div class="app-headline-stat app-headline-rating app-hero-rating" aria-label="Community rating">
         <span class="app-rating-stars" id="detailRatingStars" aria-hidden="true">☆☆☆☆☆</span>
         <strong id="detailRatingScore">New</strong>
         <a href="#appReviews" id="detailRatingCount">Be the first to review</a>
@@ -74,31 +80,38 @@
   <div class="app-primary-actions" id="appPrimaryActions">
     <button class="download-btn app-download-primary" id="downloadBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v3h16v-3"/></svg>Download APK</button>
     <div class="app-action-links" aria-label="App actions">
-      <button type="button" id="shareAppButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5"/></svg>Share</button>
+      <button type="button" id="shareAppButton"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="m8.1 10.8 7.8-4.5M8.1 13.2l7.8 4.5"/></svg>Share</button>
       <button type="button" id="notifyMeButton" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>Notify me</button>
       <a id="requestUpdateLink" href="https://wa.me/2349034211288" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8m0-4v4h4m-4 5a8 8 0 0 0 14 5l2-2m0 4v-4h-4"/></svg>Request update</a>
     </div>
     <p class="app-action-status" id="appActionStatus" role="status" aria-live="polite"></p>
   </div>
 
-  <div class="warning-box" id="warningBox" hidden></div>
-  <div class="warning-box" id="guideBox"><strong>Video guide</strong><br>Follow the video below for the complete walkthrough.</div>
-
-  <section class="recommended-section app-recommendations" aria-labelledby="recommendedTitle">
-    <div class="app-section-heading"><div><span class="app-section-kicker">Picked for you</span><h2 id="recommendedTitle">Related apps</h2></div><a href="index.html#apps" id="browseRelatedLink">Browse apps <span aria-hidden="true">›</span></a></div>
-    <div class="grid" id="recommendedGrid"></div>
-  </section>
-
   <section class="app-facts-section" aria-label="Release details">
     <div class="app-detail-fact"><span class="info-label" id="labelVersion">Version</span><strong class="info-value" id="appVersionTable">Loading...</strong><small>Latest release</small></div>
     <div class="app-detail-fact"><span class="info-label" id="labelSize">Size</span><strong class="info-value" id="appSizeTable">Loading...</strong><small>Download size</small></div>
     <div class="app-detail-fact"><span class="info-label" id="labelGenre">Genre</span><strong class="info-value" id="appGenre">Loading...</strong><small>Category</small></div>
     <div class="app-detail-fact"><span class="info-label">Downloads</span><strong class="info-value" id="detailDownloadCount">—</strong><small>Recorded on this site</small></div>
+    <div class="app-detail-fact"><span class="info-label">Updated</span><strong class="info-value" id="detailUpdatedDate">—</strong><small>Last updated</small></div>
+    <div class="app-detail-fact"><span class="info-label">Platform</span><strong class="info-value">Android</strong><small>APK release</small></div>
   </section>
 
-  <section class="screenshots-section app-content-section" id="screenshotsSection" aria-labelledby="screenshotsTitle">
-    <div class="app-section-heading"><div><span class="app-section-kicker">Take a closer look</span><h2 id="screenshotsTitle">Screenshots</h2></div></div>
+  <section class="screenshots-section app-content-section app-gallery-section" id="screenshotsSection" aria-labelledby="screenshotsTitle">
+    <div class="app-section-heading"><div class="app-section-titleline"><span class="app-gallery-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><h2 id="screenshotsTitle">Screenshots</h2></div><button class="app-section-more" id="viewAllScreenshots" type="button">View all <span aria-hidden="true">›</span></button></div>
     <div class="grid" id="screenshotsGrid"></div>
+  </section>
+
+  <div class="warning-box" id="warningBox" hidden></div>
+  <div class="warning-box" id="guideBox"><strong>Video guide</strong><br>Follow the video below for the complete walkthrough.</div>
+
+  <section class="app-recommendations app-picks-section" id="recommendedForYouSection" aria-labelledby="recommendedForYouTitle">
+    <div class="app-section-heading"><div class="app-section-titleline"><span class="app-rec-star" aria-hidden="true">★</span><div><h2 id="recommendedForYouTitle">Recommended for you</h2><p>Hand-picked apps &amp; games from Techie Gamer Mods</p></div></div><a class="app-section-more" href="index.html#apps">View all <span aria-hidden="true">›</span></a></div>
+    <div class="app-picks-grid" id="recommendedForYouGrid"></div>
+  </section>
+
+  <section class="app-recommendations app-related-section" aria-labelledby="recommendedTitle">
+    <div class="app-section-heading"><div class="app-section-titleline"><span class="app-related-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg></span><h2 id="recommendedTitle">Related apps</h2></div><a class="app-section-more" href="index.html#apps" id="browseRelatedLink">Browse apps <span aria-hidden="true">›</span></a></div>
+    <div class="grid" id="recommendedGrid"></div>
   </section>
 
   <section class="app-content-section app-about-section" aria-labelledby="aboutAppTitle">
@@ -199,7 +212,6 @@
     const appId = params.get("id");
     const fail = (title, message) => {
       document.getElementById("modTitle").textContent = title;
-      document.getElementById("updatedText").textContent = "";
       document.getElementById("appNameTable").textContent = "—";
       document.getElementById("appPublisher").textContent = "—";
       document.getElementById("appGenre").textContent = "—";
@@ -211,13 +223,14 @@
       document.getElementById("guideBox").style.display = "none";
       document.getElementById("appPrimaryActions").style.display = "none";
       document.getElementById("appReviews").style.display = "none";
-      document.querySelector(".app-recommendations").style.display = "none";
+      document.querySelectorAll(".app-recommendations").forEach(section => { section.style.display = "none"; });
       document.querySelector(".app-facts-section").style.display = "none";
       document.getElementById("screenshotsGrid").innerHTML = "";
       document.getElementById("youtubeBtn").style.display = "none";
       document.getElementById("downloadBtn").style.display = "none";
       document.getElementById("releaseAssetsSection").style.display = "none";
       document.getElementById("recommendedGrid").innerHTML = "";
+      document.getElementById("recommendedForYouGrid").innerHTML = "";
     };
 
     if (!appId) {
@@ -254,14 +267,10 @@
       const modeText = document.getElementById("modeText");
       const body = document.body;
 
-      if (modeText) {
-        if (localStorage.getItem("theme") === "dark") {
-          body.classList.add("dark");
-          modeText.textContent = "Light mode";
-        } else {
-          modeText.textContent = "Dark mode";
-        }
-      }
+      const savedTheme = localStorage.getItem("theme");
+      const startDark = savedTheme ? savedTheme === "dark" : true;
+      body.classList.toggle("dark", startDark);
+      if (modeText) modeText.textContent = startDark ? "Light mode" : "Dark mode";
 
       if (modeToggle) {
         modeToggle.addEventListener("click", (e) => {
@@ -560,9 +569,11 @@
     const isTutorial = app.category === "tutorials";
     const detailPage = document.querySelector(".app-page");
     detailPage?.classList.toggle("is-tutorial-detail", isTutorial);
-    document.getElementById("appBreadcrumbName").textContent = app.name;
     const breadcrumbCategory = document.getElementById("appBreadcrumbCategory");
     const categoryLabel = isTutorial ? "Tutorials" : (app.category === "games" ? "Games" : "Apps");
+    const appBreadcrumbGenre = document.getElementById("appBreadcrumbGenre");
+    appBreadcrumbGenre.textContent = app.genre || (isTutorial ? "Video guide" : (app.category === "games" ? "Games" : "Apps"));
+    document.getElementById("appDetailKicker").textContent = isTutorial ? "VIDEO GUIDE" : `${app.name} MOD`;
     breadcrumbCategory.textContent = categoryLabel;
     breadcrumbCategory.href = isTutorial ? "index.html#tutorials" : (app.category === "games" ? "index.html#games" : "index.html#apps");
     const primaryActions = document.getElementById("appPrimaryActions");
@@ -801,7 +812,12 @@
     document.getElementById("modTitle").textContent = isTutorial
       ? app.name + " — Modding Tutorial"
       : app.name + " v" + app.version + " MOD APK (" + (app.modTitle || "Premium Unlocked") + ")";
-    document.getElementById("updatedText").textContent = app.updated || "Release date unavailable";
+    document.getElementById("heroVersion").textContent = isTutorial ? "Online" : (app.version || "—");
+    document.getElementById("heroSize").textContent = isTutorial ? "Video" : (app.size || "—");
+    const updatedValue = app.updated ? new Date(app.updated) : null;
+    document.getElementById("detailUpdatedDate").textContent = updatedValue && !Number.isNaN(updatedValue.getTime())
+      ? updatedValue.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
+      : (app.updated || "—");
 
     // Table
     document.getElementById("appNameTable").textContent = app.name;
@@ -852,11 +868,14 @@
     }
 
     const playstoreLink = document.getElementById("playstoreLink");
+    const appGetOnLink = document.getElementById("appGetOnLink");
     if (isUsableUrl(app.playstore)) {
       playstoreLink.href = app.playstore;
       playstoreLink.style.display = "inline-block";
+      appGetOnLink.href = app.playstore;
     } else {
       playstoreLink.style.display = "none";
+      appGetOnLink.href = `https://play.google.com/store/search?q=${encodeURIComponent(app.name)}&c=apps`;
     }
 
     // Warning / Guide
@@ -935,6 +954,50 @@
         screenshotsGrid.appendChild(img);
       });
     }
+    const viewAllScreenshots = document.getElementById("viewAllScreenshots");
+    if (viewAllScreenshots) {
+      viewAllScreenshots.disabled = currentScreenshots.length === 0;
+      viewAllScreenshots.addEventListener("click", () => {
+        if (!currentScreenshots.length) return;
+        document.getElementById("screenshotsGrid").scrollIntoView({ behavior: "smooth", block: "center" });
+        openLightbox(0);
+      });
+    }
+    document.getElementById("screenshotsSection").hidden = isTutorial || currentScreenshots.length === 0;
+
+    // General recommendations use the latest catalog records, while related
+    // releases below remain tied to the current app's category and purpose.
+    const recommendedForYouGrid = document.getElementById("recommendedForYouGrid");
+    let recommendationSource = catalogApps;
+    try {
+      const latestPublished = await window.TGMApi?.listApps({ limit: 60 }, { timeoutMs: 5000 });
+      if (Array.isArray(latestPublished?.apps) && latestPublished.apps.length) {
+        recommendationSource = latestPublished.apps.map(window.TGMApi.normalizeListApp);
+      }
+    } catch (_) {}
+    const latestRecommendations = recommendationSource
+      .filter(candidate => candidate.id !== appId && candidate.category !== "tutorials")
+      .slice()
+      .sort((a, b) => new Date(b.updated || 0).getTime() - new Date(a.updated || 0).getTime())
+      .slice(0, 6);
+    latestRecommendations.forEach(candidate => {
+      const card = document.createElement("a");
+      card.className = "app-pick-card";
+      card.href = `app.html?id=${encodeURIComponent(candidate.id)}`;
+      const image = document.createElement("img");
+      image.src = window.TGMApi?.imageForApp
+        ? window.TGMApi.imageForApp({ ...candidate, icon_url: candidate.icon_url || candidate.image || "" })
+        : (candidate.image || "images/logo.png");
+      image.alt = `${candidate.name} icon`;
+      image.onerror = () => { image.onerror = null; image.src = "images/logo.png"; };
+      const name = document.createElement("strong");
+      name.textContent = candidate.name;
+      const version = document.createElement("small");
+      version.textContent = candidate.version ? `v${candidate.version}` : "Latest release";
+      card.append(image, name, version);
+      recommendedForYouGrid.appendChild(card);
+    });
+    document.getElementById("recommendedForYouSection").hidden = latestRecommendations.length === 0;
 
     // Verification state: never claim a package is clean or signed unless the V2 verifier has actually checked it.
     const trustBox = document.getElementById("trustBox");
@@ -990,7 +1053,7 @@
         : [];
     }
     // Show the full ranked related set returned by the live API.
-    relatedApps.slice(0, 12).forEach(rec => {
+    relatedApps.slice(0, 6).forEach(rec => {
       const card = document.createElement('div');
       card.className = 'card';
 
@@ -1031,16 +1094,13 @@
     // Keep related releases in a compact clustered grid instead of a long
     // single vertical/horizontal strip on mobile.
     if (recommendedGrid) {
-      const recommendationSection = document.querySelector(".app-recommendations");
+      const recommendationSection = document.querySelector(".app-related-section");
       if (recommendationSection) recommendationSection.hidden = recommendedGrid.children.length === 0;
       recommendedGrid.classList.add("tgm-related-cluster-grid");
       recommendedGrid.style.display = "grid";
       recommendedGrid.style.width = "100%";
       recommendedGrid.style.minWidth = "0";
-      recommendedGrid.style.gridTemplateColumns =
-        window.matchMedia("(max-width:680px)").matches
-          ? "repeat(2,minmax(0,1fr))"
-          : "repeat(3,minmax(0,1fr))";
+      recommendedGrid.style.gridTemplateColumns = "";
       recommendedGrid.style.gap = "10px";
     }
 
