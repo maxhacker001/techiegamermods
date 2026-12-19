@@ -141,14 +141,11 @@
     const dots = document.getElementById("featuredDots");
     if (!root || !track || !dots || !window.TGMApi) return;
 
-    const preferred = ["capcut-mod", "freefire-mod", "pubg-mod", "spotify-mod"];
     const published = apps.filter(app => app && app.id && app.category !== "tutorials");
-    const byId = new Map(published.map(app => [String(app.slug || app.id).toLowerCase(), app]));
-    const chosen = [
-      ...preferred.map(id => byId.get(id)).filter(Boolean),
-      ...published.slice().sort((a,b) => String(b.updated || "").localeCompare(String(a.updated || "")))
-    ].filter((app, index, list) => list.findIndex(item => item.id === app.id) === index).slice(0, 4);
-    const nextKey = chosen.map(app => app.slug || app.id).join("|");
+    const chosen = published.slice()
+      .sort((a,b) => String(b.updated || "").localeCompare(String(a.updated || "")))
+      .slice(0, 6);
+    const nextKey = chosen.map(app => `${app.slug || app.id}:${app.updated || ""}`).join("|");
     root.hidden = !chosen.length;
     if (!chosen.length || nextKey === featuredKey) return;
     featuredKey = nextKey;
