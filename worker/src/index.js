@@ -389,7 +389,7 @@ async function listAppReviews(slug, env) {
       WHERE v.app_id=?
     `).bind(app.id).first(),
     env.DB.prepare(`
-      SELECT id, display_name, rating, comment, created_at
+      SELECT id, display_name, rating, comment, created_at, reply_text, reply_at
       FROM app_reviews
       WHERE app_id=? AND status='approved'
       ORDER BY datetime(created_at) DESC
@@ -441,18 +441,18 @@ async function submitAppReview(slug, request, env) {
   const recent = await env.DB.prepare(`
     SELECT id FROM app_reviews
     WHERE app_id=? AND reviewer_hash=?
-      AND datetime(created_at) > datetime('now','-20 minutes')
+      AND datetime(created_at) > datetime('now','-1 minute')
     LIMIT 1
   `).bind(app.id, reviewerHash).first();
-  if (recent) return json({ error: "Please wait 20 minutes before sending another review for this app." }, 429, env);
+  if (recent) return json({ error: "Please wait one minute before sending another review for this app." }, 429, env);
 
   const id = crypto.randomUUID();
   await env.DB.prepare(`
     INSERT INTO app_reviews(id,app_id,display_name,rating,comment,status,reviewer_hash)
-    VALUES(?,?,?,?,?,'pending',?)
+    VALUES(?,?,?,?,?,'approved',?)
   `).bind(id, app.id, displayName, rating, comment, reviewerHash).run();
 
-  return json({ id, status: "pending", message: "Thanks. Your review is waiting for approval." }, 201, env);
+  return json({ id, status: "approved", message: "Your review is now public." }, 201, env);
 }
 
 async function adminListReviews(request, env) {
@@ -465,6 +465,7 @@ async function adminListReviews(request, env) {
 
   const query = `
     SELECT r.id, r.display_name, r.rating, r.comment, r.status, r.created_at,
+           r.reply_text, r.reply_at,
            a.id AS app_id, a.slug AS app_slug, a.name AS app_name
     FROM app_reviews r
     JOIN apps a ON a.id=r.app_id
@@ -482,6 +483,22 @@ async function adminListReviews(request, env) {
 async function adminUpdateReview(request, reviewId, env) {
   if (!requireAdmin(request, env)) return json({ error: "Unauthorized" }, 401, env);
   const body = await parseJson(request);
+  if (body && Object.prototype.hasOwnProperty.call(body, "reply")) {
+    const reply = String(body.reply || "")
+      .replace(/[\u0000-\u0008\u000b\u000c-\u001f\u007f]/g, "")
+      .trim()
+      .slice(0, 1200);
+    if (reply && reply.length < 2) return json({ error: "Write a reply with at least 2 characters." }, 400, env);
+    const replyAt = reply ? new Date().toISOString() : null;
+    const updated = await env.DB.prepare(
+      "UPDATE app_reviews SET reply_text=?, reply_at=? WHERE id=?"
+    ).bind(reply || null, replyAt, reviewId).run();
+    if (!updated.meta?.changes) return json({ error: "Review not found" }, 404, env);
+    await env.DB.prepare(
+      "INSERT INTO admin_audit_log(actor,action,entity_type,entity_id,details_json) VALUES('admin',?,'review',?,?)"
+    ).bind(reply ? "review_replied" : "review_reply_removed", reviewId, JSON.stringify({ has_reply: Boolean(reply) })).run();
+    return json({ id: reviewId, reply_text: reply || null, reply_at: replyAt, message: reply ? "Reply saved." : "Reply removed." }, 200, env);
+  }
   const status = String(body?.status || "");
   if (!new Set(["approved", "rejected"]).has(status)) {
     return json({ error: "Review status must be approved or rejected" }, 400, env);
