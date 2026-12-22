@@ -12,7 +12,7 @@
 <header class="admin-header">
   <div class="admin-header-inner">
     <a class="admin-brand" href="../" aria-label="Techie Gamer Mods home">
-      <img src="../images/techie-gamer-icon.webp" alt="">
+      <img src="../images/techie-gamer-mascot.svg?v=20261222-1" alt="">
       <span>TECHIE GAMER MODS<small>CONTROL PANEL</small></span>
     </a>
     <div class="admin-header-actions">
@@ -302,24 +302,17 @@
   </div>
     <section class="panel wide" id="reviewsPanel" style="margin-top:16px">
       <h2>Community reviews</h2>
-      <p class="muted">Approve a review before its comment and rating appear on the public app page.</p>
+      <p class="muted">New reviews appear publicly as soon as visitors submit them. Write an owner reply here to show it beneath the visitor's comment.</p>
       <div class="toolbar" style="margin-bottom:12px">
-        <label for="reviewQueueStatus">Queue</label>
-        <select id="reviewQueueStatus" style="max-width:180px">
-          <option value="pending">Pending</option>
-          <option value="approved">Approved</option>
-          <option value="rejected">Rejected</option>
-          <option value="all">All reviews</option>
-        </select>
-        <button id="loadReviews" class="secondary">Load reviews</button>
+        <button id="loadReviews" class="secondary">Refresh reviews</button>
       </div>
       <div style="overflow:auto">
         <table>
-          <thead><tr><th>App</th><th>Review</th><th>Rating</th><th>Submitted</th><th>Status</th><th>Moderation</th></tr></thead>
+          <thead><tr><th>App</th><th>Visitor review</th><th>Rating</th><th>Submitted</th><th>Techie Gamer Mods reply</th></tr></thead>
           <tbody id="reviewRows"></tbody>
         </table>
       </div>
-      <pre id="reviewsResult">Review queue not loaded.</pre>
+      <pre id="reviewsResult">Community reviews not loaded.</pre>
     </section>
     <section class="panel wide" id="auditPanel" style="margin-top:16px">
       <h2>Audit history</h2>
@@ -1864,13 +1857,12 @@ async function loadReviews() {
   const rows = $('reviewRows');
   const result = $('reviewsResult');
   rows.replaceChildren();
-  result.textContent = 'Loading review queue…';
+  result.textContent = 'Loading community reviews…';
   try {
-    const status = $('reviewQueueStatus').value;
-    const data = await request('/api/admin/reviews?status=' + encodeURIComponent(status));
+    const data = await request('/api/admin/reviews?status=all');
     const reviews = Array.isArray(data.reviews) ? data.reviews : [];
     if (!reviews.length) {
-      result.textContent = 'No ' + status + ' reviews.';
+      result.textContent = 'No community reviews yet.';
       return;
     }
 
@@ -1878,52 +1870,60 @@ async function loadReviews() {
       const row = document.createElement('tr');
       const appCell = document.createElement('td');
       appCell.textContent = review.app_name + ' (' + review.app_slug + ')';
+
       const commentCell = document.createElement('td');
-      commentCell.style.cssText = 'max-width:420px;white-space:pre-wrap;overflow-wrap:anywhere;';
-      commentCell.textContent = (review.display_name || 'User') + ': ' + (review.comment || '');
+      commentCell.style.cssText = 'max-width:360px;white-space:pre-wrap;overflow-wrap:anywhere;';
+      const reviewer = document.createElement('strong');
+      reviewer.textContent = review.display_name || 'User';
+      const comment = document.createElement('p');
+      comment.textContent = review.comment || '';
+      comment.style.margin = '6px 0 0';
+      commentCell.append(reviewer, comment);
+
       const ratingCell = document.createElement('td');
       ratingCell.textContent = '★'.repeat(Number(review.rating) || 0) + '☆'.repeat(5 - (Number(review.rating) || 0));
+
       const dateCell = document.createElement('td');
       const date = new Date(review.created_at);
       dateCell.textContent = Number.isNaN(date.getTime()) ? '' : date.toLocaleString();
-      const statusCell = document.createElement('td');
-      statusCell.textContent = review.status;
-      const actionCell = document.createElement('td');
-      if (review.status === 'pending') {
-        ['approved','rejected'].forEach(nextStatus => {
-          const button = document.createElement('button');
-          button.className = nextStatus === 'approved' ? 'secondary' : 'danger';
-          button.textContent = nextStatus === 'approved' ? 'Approve' : 'Reject';
-          button.style.marginRight = '6px';
-          button.onclick = async () => {
-            button.disabled = true;
-            try {
-              await request('/api/admin/reviews/' + encodeURIComponent(review.id), {
-                method: 'PATCH',
-                body: JSON.stringify({ status: nextStatus })
-              });
-              await loadReviews();
-            } catch (error) {
-              result.textContent = 'Error: ' + error.message;
-              button.disabled = false;
-            }
-          };
-          actionCell.appendChild(button);
-        });
-      } else {
-        actionCell.textContent = '—';
-      }
-      row.append(appCell, commentCell, ratingCell, dateCell, statusCell, actionCell);
+
+      const replyCell = document.createElement('td');
+      replyCell.style.minWidth = '260px';
+      const replyInput = document.createElement('textarea');
+      replyInput.rows = 2;
+      replyInput.maxLength = 1200;
+      replyInput.placeholder = 'Write a public reply…';
+      replyInput.value = review.reply_text || '';
+      replyInput.style.cssText = 'width:100%;min-width:240px;margin-bottom:7px;';
+      const save = document.createElement('button');
+      save.className = 'secondary';
+      save.textContent = review.reply_text ? 'Update reply' : 'Post reply';
+      save.onclick = async () => {
+        save.disabled = true;
+        save.textContent = 'Saving…';
+        try {
+          await request('/api/admin/reviews/' + encodeURIComponent(review.id), {
+            method: 'PATCH',
+            body: JSON.stringify({ reply: replyInput.value.trim() })
+          });
+          await loadReviews();
+        } catch (error) {
+          result.textContent = 'Error: ' + error.message;
+          save.disabled = false;
+          save.textContent = review.reply_text ? 'Update reply' : 'Post reply';
+        }
+      };
+      replyCell.append(replyInput, save);
+      row.append(appCell, commentCell, ratingCell, dateCell, replyCell);
       rows.appendChild(row);
     });
-    result.textContent = reviews.length + ' review(s) loaded.';
+    result.textContent = reviews.length + ' public review(s) loaded.';
   } catch (error) {
     result.textContent = 'Error: ' + error.message;
   }
 }
 
 $('loadReviews').addEventListener('click', loadReviews);
-$('reviewQueueStatus').addEventListener('change', loadReviews);
 
 restoreSession();
 clearAdminEditors();
