@@ -41,6 +41,16 @@ npx wrangler d1 execute techie-gamer-mods --remote --file=../backend/seed_catego
 
 For future changes, use versioned D1 migrations rather than repeatedly re-running the whole schema. Cloudflare documents `d1 migrations create` and `d1 migrations apply` for this workflow. citeturn289475search6turn289475search9
 
+## 4.1. Apply the public-review and reply migration
+
+For the existing production D1 database, run this once from the repository's `worker/` folder:
+
+```bash
+npx wrangler d1 execute techie-gamer-mods --remote --file=../backend/migrations/0007_public_review_replies.sql
+```
+
+This adds owner-reply fields and makes already-submitted pending reviews public. New reviews publish immediately; the Admin panel is used only to post or update a Techie Gamer Mods reply.
+
 ## 5. Set the admin secret
 
 The production Worker expects an `ADMIN_TOKEN` secret.
