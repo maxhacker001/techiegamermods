@@ -165,10 +165,12 @@ CREATE TABLE IF NOT EXISTS app_reviews (
   display_name TEXT NOT NULL,
   rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
   comment TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'pending'
+  status TEXT NOT NULL DEFAULT 'approved'
     CHECK (status IN ('pending','approved','rejected')),
   reviewer_hash TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  reply_text TEXT,
+  reply_at TEXT,
   FOREIGN KEY (app_id) REFERENCES apps(id) ON DELETE CASCADE
 );
 
