@@ -122,15 +122,7 @@
 
 n>
 
-  <section class="app-recommendations app-related-section" id="moreFromDeveloperSection" aria-labelledby="moreFromDeveloperTitle" hidden>
-    <div class="app-section-heading"><div class="app-section-titleline"><h2 id="moreFromDeveloperTitle">More from this developer</h2></div><a class="app-section-more" href="index.html#apps">More</a></div>
-    <div class="grid" id="moreFromDeveloperGrid"></div>
-  </section>
-
-  <section class="app-recommendations app-related-section app-similar-section" id="similarAppsSection" aria-labelledby="recommendedTitle">
-    <div class="app-section-heading"><div class="app-section-titleline"><h2 id="recommendedTitle">Similar apps</h2></div><a class="app-section-more" href="index.html#apps" id="browseRelatedLink">More</a></div>
-    <div class="grid" id="recommendedGrid"></div>
-  </section>n>
+n>
 
   <section class="app-content-section app-about-section" aria-labelledby="aboutAppTitle">
     <div class="app-section-heading"><div><span class="app-section-kicker">Release information</span><h2 id="aboutAppTitle">About this app</h2></div></div>
@@ -206,6 +198,16 @@ n>
     </form>
     <p class="app-review-empty" id="reviewUnavailable" hidden>Community reviews are available for releases published in the live catalog.</p>
     <div class="app-review-list" id="reviewList" aria-live="polite"></div>
+  </section>
+
+  <section class="app-recommendations app-related-section" id="moreFromDeveloperSection" aria-labelledby="moreFromDeveloperTitle" hidden>
+    <div class="app-section-heading"><div class="app-section-titleline"><h2 id="moreFromDeveloperTitle">More from this developer</h2></div><a class="app-section-more" href="index.html#apps">More</a></div>
+    <div class="grid" id="moreFromDeveloperGrid"></div>
+  </section>
+
+  <section class="app-recommendations app-related-section app-similar-section" id="similarAppsSection" aria-labelledby="recommendedTitle">
+    <div class="app-section-heading"><div class="app-section-titleline"><h2 id="recommendedTitle">Similar apps</h2></div><a class="app-section-more" href="index.html#apps" id="browseRelatedLink">More</a></div>
+    <div class="grid" id="recommendedGrid"></div>
   </section>
 
   <div class="trust-box" id="trustBox" hidden></div>
@@ -1126,7 +1128,7 @@ n>
     };
 
     const latestRecommendations = recommendationSource
-      .filter(candidate => appKey(candidate) && appKey(candidate) !== String(app.id) && category(candidate) !== "tutorials")
+      .filter(candidate => appKey(candidate) && appKey(candidate) !== String(app.id) && String(candidate.category || candidate.category_slug || "").toLowerCase() !== "tutorials")
       .slice()
       .sort((a,b) => String(b.updated || b.updated_at || "").localeCompare(String(a.updated || a.updated_at || "")))
       .slice(0, 8);
