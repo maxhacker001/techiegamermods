@@ -649,3 +649,132 @@ html { scroll-padding-top:90px; }
   .tgm-app-row, .tgm-collection-card, .tgm-feed-card { transition:none !important; }
   .tgm-app-row:hover, .tgm-collection-card:hover, .tgm-feed-card:hover { transform:none !important; }
 }
+
+
+/* App-detail discovery, concise copy and FAQ controls. */
+body.app-detail-site.dark .app-detail-hero h1 {
+  font-size:clamp(24px,3.2vw,35px); line-height:1.16; font-weight:780;
+}
+body.app-detail-site.dark .app-detail-kicker {
+  margin:0 0 10px; font-size:clamp(13px,1.6vw,16px);
+  font-style:normal; font-weight:750; letter-spacing:.015em;
+}
+body.app-detail-site.dark .app-mod-summary {
+  max-width:700px; margin:12px 0 0; color:#d5dce1;
+  font-size:14px; font-style:normal; font-weight:500; line-height:1.55;
+}
+body.app-detail-site.dark .app-publisher-line a,
+body.app-detail-site.dark .app-detail-fact .info-value a {
+  color:var(--detail-green); text-decoration:none;
+}
+body.app-detail-site.dark .app-publisher-line a:hover,
+body.app-detail-site.dark .app-detail-fact .info-value a:hover {
+  color:#9be36a; text-decoration:underline; text-underline-offset:3px;
+}
+body.app-detail-site.dark .app-headline-stat {
+  border-right-color:rgba(220,230,238,.13);
+}
+body.app-detail-site.dark .app-facts-section {
+  margin:16px 0 22px; padding:8px 10px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  background:#11181e; border:1px solid #29343d;
+  border-radius:12px; box-shadow:none;
+}
+body.app-detail-site.dark .app-detail-fact,
+body.app-detail-site.dark .app-detail-fact:nth-child(2),
+body.app-detail-site.dark .app-detail-fact:nth-child(3) {
+  min-height:78px; padding:10px 12px;
+  border-right:1px solid rgba(220,230,238,.12);
+}
+body.app-detail-site.dark .app-detail-fact:nth-child(3n) { border-right:0; }
+body.app-detail-site.dark .app-detail-fact:nth-child(n+4) { border-top:1px solid rgba(220,230,238,.09); }
+body.app-detail-site.dark .app-detail-fact .info-label {
+  font-size:10px; letter-spacing:.06em; font-weight:700;
+}
+body.app-detail-site.dark .app-detail-fact .info-value {
+  font-size:15px; font-weight:750; line-height:1.3;
+}
+body.app-detail-site.dark .app-picks-section .app-picks-grid,
+body.app-detail-site.dark .app-related-section .grid {
+  display:grid; grid-auto-flow:column; grid-auto-columns:minmax(105px,1fr);
+  grid-template-columns:none; gap:10px; overflow-x:auto;
+  padding:2px 0 7px; scroll-snap-type:x mandatory;
+}
+body.app-detail-site.dark .app-pick-card,
+body.app-detail-site.dark .tgm-mini-card {
+  display:flex; min-width:0; flex-direction:column; align-items:center;
+  justify-content:flex-start; gap:7px; padding:8px 6px;
+  color:var(--detail-text); background:transparent;
+  border:1px solid transparent; border-radius:11px;
+  text-align:center; text-decoration:none; scroll-snap-align:start;
+  transition:transform .16s ease,background-color .16s ease,border-color .16s ease;
+}
+body.app-detail-site.dark .app-pick-card img,
+body.app-detail-site.dark .tgm-mini-card img {
+  width:62px; height:62px; margin:0; object-fit:cover;
+  border:1px solid rgba(255,255,255,.07); border-radius:13px;
+}
+body.app-detail-site.dark .app-pick-card strong,
+body.app-detail-site.dark .tgm-mini-card strong {
+  display:-webkit-box; max-width:100%; min-height:32px; overflow:hidden;
+  color:#f1f4f6; font-size:12px; font-weight:750; line-height:1.3;
+  -webkit-box-orient:vertical; -webkit-line-clamp:2;
+}
+body.app-detail-site.dark .app-pick-card small,
+body.app-detail-site.dark .tgm-mini-card small {
+  margin:0; color:var(--detail-muted); font-size:11px; font-weight:550;
+}
+body.app-detail-site.dark .app-pick-card:hover,
+body.app-detail-site.dark .tgm-mini-card:hover {
+  color:#fff; background:#172129; border-color:#293741;
+  transform:translateY(-2px); box-shadow:none;
+}
+body.app-detail-site.dark .app-related-section .grid { grid-auto-columns:minmax(105px,1fr); }
+body.app-detail-site.dark .app-description-toggle {
+  margin:0 0 16px; padding:5px 0; color:var(--detail-green);
+  background:transparent; border:0; font:inherit; font-size:13px;
+  font-weight:750; cursor:pointer;
+}
+body.app-detail-site.dark #descriptionSection.is-collapsed {
+  max-height:280px; overflow:hidden; position:relative;
+}
+body.app-detail-site.dark #descriptionSection.is-collapsed::after {
+  position:absolute; right:0; bottom:0; left:0; height:58px; content:"";
+  background:linear-gradient(180deg,rgba(16,23,29,0),#10171d);
+  pointer-events:none;
+}
+body.app-detail-site.dark .app-faq-list { display:grid; gap:8px; }
+body.app-detail-site.dark .app-faq-list details {
+  padding:13px 15px; background:#10171d; border:1px solid #29343d;
+  border-radius:10px;
+}
+body.app-detail-site.dark .app-faq-list summary {
+  color:#f1f4f6; font-size:14px; font-weight:700; cursor:pointer;
+}
+body.app-detail-site.dark .app-faq-list details p {
+  margin:10px 0 0; color:#c3cdd4; font-size:13px; line-height:1.6;
+}
+body.app-detail-site.dark .app-data-safety ul {
+  display:grid; gap:9px; margin:0; padding-left:19px;
+}
+body.app-detail-site.dark .app-data-safety li {
+  color:#c3cdd4; font-size:13px; line-height:1.6;
+}
+body.app-detail-site.dark .app-data-safety li strong { color:#f2f5f7; }
+body.app-detail-site.dark .app-review-section { margin-top:20px; }
+body.app-detail-site.dark .app-review-heading .app-download-count[hidden] { display:none !important; }
+@media(max-width:720px) {
+  body.app-detail-site.dark .app-facts-section { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; }
+  body.app-detail-site.dark .app-detail-fact:nth-child(3n) { border-right:1px solid rgba(220,230,238,.12); }
+  body.app-detail-site.dark .app-detail-fact:nth-child(2n) { border-right:0; }
+  body.app-detail-site.dark .app-detail-fact:nth-child(n+3) { border-top:1px solid rgba(220,230,238,.09); }
+  body.app-detail-site.dark .app-picks-section .app-picks-grid,
+  body.app-detail-site.dark .app-related-section .grid { grid-auto-columns:98px; gap:7px; }
+  body.app-detail-site.dark .app-pick-card img,
+  body.app-detail-site.dark .tgm-mini-card img { width:56px; height:56px; }
+  body.app-detail-site.dark .app-faq-list details { padding:11px 12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  body.app-detail-site.dark .app-pick-card,
+  body.app-detail-site.dark .tgm-mini-card { transition:none !important; }
+}
