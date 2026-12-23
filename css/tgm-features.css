@@ -923,3 +923,19 @@ body.app-detail-site.dark header.tgm-shared-header {
   .download-mini-card { transition:none !important; }
   .download-mini-card:hover { transform:none !important; }
 }
+
+
+/* Final shared-shell alignment: the same header scale across home, app and download. */
+.tgm-shared-header-inner { min-height:80px; }
+.tgm-shared-brand { font-size:15px; font-weight:800; }
+.tgm-shared-brand img { width:50px; height:50px; flex-basis:50px; }
+.tgm-shared-search { height:42px; }
+.tgm-shared-nav a { font-size:14px; font-weight:650; }
+body.app-detail-site.dark .app-action-links #requestUpdateLink {
+  color:var(--detail-green); background:transparent; border:0; box-shadow:none;
+}
+@media(max-width:760px) {
+  .tgm-shared-header-inner { min-height:0; }
+  .tgm-shared-brand { font-size:14px; }
+  .tgm-shared-brand img { width:43px; height:43px; flex-basis:43px; }
+}
