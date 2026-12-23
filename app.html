@@ -1087,64 +1087,86 @@ n>
     }
     document.getElementById("screenshotsSection").hidden = isTutorial || currentScreenshots.length === 0;
 
-    // General recommendations use the latest catalog records, while related
-    // releases below remain tied to the current app's category and purpose.
+    // Discovery tiles are compact, name-led, and deliberately kept separate.
     const recommendedForYouGrid = document.getElementById("recommendedForYouGrid");
     let recommendationSource = catalogApps;
     try {
-      const latestPublished = await window.TGMApi?.listApps({ limit: 60 }, { timeoutMs: 5000 });
+      const latestPublished = await window.TGMApi?.listApps({ limit: 100 }, { timeoutMs: 5000 });
       if (Array.isArray(latestPublished?.apps) && latestPublished.apps.length) {
         recommendationSource = latestPublished.apps.map(window.TGMApi.normalizeListApp);
       }
     } catch (_) {}
-    const latestRecommendations = recommendationSource
-      .filter(candidate => candidate.id !== appId && candidate.category !== "tutorials")
-      .slice()
-      .sort((a, b) => new Date(b.updated || 0).getTime() - new Date(a.updated || 0).getTime())
-      .slice(0, 6);
-    latestRecommendations.forEach(candidate => {
+
+    const appKey = item => String(item.slug || item.id || "").trim();
+    const cleanName = item => String(item.name || "Release").replace(/\s+MOD(?: APK)?$/i, "").trim();
+    const categoryLabel = item => {
+      const value = String(item.category || item.category_slug || "").toLowerCase();
+      return value === "games" ? "Game" : value === "tutorials" ? "Tutorial" : (item.genre || "App");
+    };
+    const tileImage = item => window.TGMApi?.imageForApp
+      ? window.TGMApi.imageForApp({ ...item, icon_url: item.icon_url || item.image || "" })
+      : (item.image || item.icon_url || "images/logo.png");
+    const makeDiscoveryTile = (item, extraLabel) => {
       const card = document.createElement("a");
-      card.className = "app-pick-card";
-      card.href = `app.html?id=${encodeURIComponent(candidate.id)}`;
+      card.className = "tgm-mini-card";
+      card.href = "app.html?id=" + encodeURIComponent(appKey(item));
       const image = document.createElement("img");
-      image.src = window.TGMApi?.imageForApp
-        ? window.TGMApi.imageForApp({ ...candidate, icon_url: candidate.icon_url || candidate.image || "" })
-        : (candidate.image || "images/logo.png");
-      image.alt = `${candidate.name} icon`;
+      image.src = tileImage(item);
+      image.alt = cleanName(item);
+      image.loading = "lazy";
       image.onerror = () => { image.onerror = null; image.src = "images/logo.png"; };
-      const name = document.createElement("strong");
-      name.textContent = candidate.name;
-      const version = document.createElement("small");
-      version.textContent = candidate.version ? `v${candidate.version}` : "Latest release";
-      card.append(image, name, version);
-      recommendedForYouGrid.appendChild(card);
-    });
+      const title = document.createElement("strong");
+      title.textContent = cleanName(item);
+      const metadata = document.createElement("small");
+      const rating = Number(item.rating);
+      const category = categoryLabel(item);
+      metadata.textContent = (extraLabel || category) + (rating > 0 ? " · " + rating.toFixed(1) + " ★" : "");
+      card.append(image, title, metadata);
+      return card;
+    };
+
+    const latestRecommendations = recommendationSource
+      .filter(candidate => appKey(candidate) && appKey(candidate) !== String(app.id) && category(candidate) !== "tutorials")
+      .slice()
+      .sort((a,b) => String(b.updated || b.updated_at || "").localeCompare(String(a.updated || a.updated_at || "")))
+      .slice(0, 8);
+    const recommendedIds = new Set(latestRecommendations.map(appKey));
+    latestRecommendations.forEach(candidate => recommendedForYouGrid.appendChild(makeDiscoveryTile(candidate)));
     document.getElementById("recommendedForYouSection").hidden = latestRecommendations.length === 0;
 
-    // Verification state: never claim a package is clean or signed unless the V2 verifier has actually checked it.
+    // Developer listings are matched only on the actual publisher field.
+    const publisherKey = String(app.publisher || "").trim().toLowerCase();
+    const moreFromDeveloper = recommendationSource
+      .filter(candidate => appKey(candidate) && appKey(candidate) !== String(app.id))
+      .filter(candidate => publisherKey && String(candidate.publisher || "").trim().toLowerCase() === publisherKey)
+      .filter(candidate => !recommendedIds.has(appKey(candidate)))
+      .slice()
+      .sort((a,b) => String(b.updated || b.updated_at || "").localeCompare(String(a.updated || a.updated_at || "")))
+      .slice(0, 10);
+    const moreFromDeveloperGrid = document.getElementById("moreFromDeveloperGrid");
+    moreFromDeveloperGrid.replaceChildren();
+    moreFromDeveloper.forEach(candidate => moreFromDeveloperGrid.appendChild(makeDiscoveryTile(candidate)));
+    document.getElementById("moreFromDeveloperTitle").textContent = "More from " + (app.publisher || "this developer");
+    document.getElementById("moreFromDeveloperSection").hidden = moreFromDeveloper.length === 0;
+    const developerIds = new Set(moreFromDeveloper.map(appKey));
+
     const trustBox = document.getElementById("trustBox");
     trustBox.hidden = true;
     trustBox.replaceChildren();
 
-    // Related apps are managed from the Admin CMS. Legacy records fall back
-    // to same-category/same-genre recommendations until relations are set.
+    // Similar releases use the existing Admin-managed related-app data, with a
+    // conservative same-category fallback when the CMS has no saved relations.
     const recommendedGrid = document.getElementById("recommendedGrid");
-    document.getElementById("recommendedTitle").textContent = isTutorial
-      ? "Related videos"
-      : "Related apps";
+    const similarTitle = document.getElementById("recommendedTitle");
+    similarTitle.textContent = isTutorial ? "Related videos" : "Similar " + cleanAppName;
     const browseRelatedLink = document.getElementById("browseRelatedLink");
     browseRelatedLink.href = isTutorial ? "index.html#tutorials" : (app.category === "games" ? "index.html#games" : "index.html#apps");
-    browseRelatedLink.firstChild.textContent = isTutorial ? "Browse tutorials " : (app.category === "games" ? "Browse games " : "Browse apps ");
+    browseRelatedLink.textContent = "More";
+
     if (!relatedApps.length) {
       const currentCategory = String(app.category || "").trim().toLowerCase();
-      const sourceFallback = {
-        name: app.name,
-        genre: app.genre,
-        category: currentCategory,
-        mod_info: app.modTitle
-      };
+      const sourceFallback = { name:app.name, genre:app.genre, category:currentCategory, mod_info:app.modTitle };
       const sourceDomains = new Set(relatedDomains(sourceFallback));
-
       relatedApps = sourceDomains.size
         ? catalogApps
             .filter(candidate =>
@@ -1153,77 +1175,35 @@ n>
             )
             .filter(candidate => {
               const candidateDomains = relatedDomains({
-                name: candidate.name,
-                genre: candidate.genre,
-                category: candidate.category,
-                mod_info: candidate.modTitle
+                name:candidate.name, genre:candidate.genre, category:candidate.category, mod_info:candidate.modTitle
               });
               return candidateDomains.some(domain => sourceDomains.has(domain));
             })
-            .slice(0, 12)
-            .map(a => ({
-              id: a.id,
-              slug: a.id,
-              name: a.name,
-              version: a.version,
-              size: a.size,
-              image: a.image,
-              genre: a.genre,
-              category_slug: a.category
+            .map(candidate => ({
+              id:candidate.id, slug:candidate.id, name:candidate.name,
+              image:candidate.image, icon_url:candidate.icon_url, genre:candidate.genre,
+              category_slug:candidate.category, publisher:candidate.publisher,
+              rating:candidate.rating
             }))
         : [];
     }
-    // Show the full ranked related set returned by the live API.
-    relatedApps.slice(0, 6).forEach(rec => {
-      const card = document.createElement('div');
-      card.className = 'card';
 
-      const image = document.createElement('img');
-      image.src = window.TGMApi?.imageForApp
-        ? window.TGMApi.imageForApp({ ...rec, icon_url: rec.icon_url || rec.image || "" })
-        : (rec.image || 'images/logo.png');
-      image.style.width = '70px';
-      image.style.height = '70px';
-      image.style.borderRadius = '14px';
-      image.style.marginBottom = '10px';
-      image.onerror = () => { image.src = 'images/logo.png'; };
-      card.appendChild(image);
-
-      const h3 = document.createElement('h3');
-      h3.textContent = rec.name || 'Related app';
-      card.appendChild(h3);
-
-      const p = document.createElement('p');
-      const versionText = rec.version && rec.version !== '—' ? rec.version : 'Release';
-      let sizeText = '';
-      if (rec.size && rec.size !== '—') {
-        sizeText = ' • ' + (typeof rec.size === 'number'
-          ? (window.TGMApi ? window.TGMApi.formatBytes(rec.size) : String(rec.size))
-          : rec.size);
-      }
-      p.textContent = versionText + sizeText;
-      card.appendChild(p);
-
-      const a = document.createElement('a');
-      a.href = 'app.html?id=' + encodeURIComponent(rec.slug || rec.id);
-      a.textContent = isTutorial ? 'Watch Tutorial' : 'View Mod';
-      card.appendChild(a);
-
-      recommendedGrid.appendChild(card);
-    });
-
-    // Keep related releases in a compact clustered grid instead of a long
-    // single vertical/horizontal strip on mobile.
-    if (recommendedGrid) {
-      const recommendationSection = document.querySelector(".app-related-section");
-      if (recommendationSection) recommendationSection.hidden = recommendedGrid.children.length === 0;
-      recommendedGrid.classList.add("tgm-related-cluster-grid");
-      recommendedGrid.style.display = "grid";
-      recommendedGrid.style.width = "100%";
-      recommendedGrid.style.minWidth = "0";
-      recommendedGrid.style.gridTemplateColumns = "";
-      recommendedGrid.style.gap = "10px";
-    }
+    const seenSimilar = new Set();
+    const distinctSimilar = relatedApps.filter(candidate => {
+      const key = appKey(candidate);
+      if (!key || key === String(app.id) || recommendedIds.has(key) || developerIds.has(key) || seenSimilar.has(key)) return false;
+      seenSimilar.add(key);
+      return true;
+    }).slice(0, 10);
+    recommendedGrid.replaceChildren();
+    distinctSimilar.forEach(candidate => recommendedGrid.appendChild(makeDiscoveryTile(candidate)));
+    document.getElementById("similarAppsSection").hidden = distinctSimilar.length === 0;
+    recommendedGrid.classList.add("tgm-related-cluster-grid");
+    recommendedGrid.style.display = "grid";
+    recommendedGrid.style.width = "100%";
+    recommendedGrid.style.minWidth = "0";
+    recommendedGrid.style.gridTemplateColumns = "";
+    recommendedGrid.style.gap = "10px";
 
     // Optional release config / extra downloads.
     const assetsSection = document.getElementById("releaseAssetsSection");
