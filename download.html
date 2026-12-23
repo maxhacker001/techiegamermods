@@ -5,10 +5,11 @@
   <title>Download | Techie Gamer Mods</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Download and version information for Techie Gamer Mods releases.">
-  <meta name="robots" content="noindex,follow">
+  <meta name="robots" content="index,follow">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#18242c">
-  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261213-1">
+  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261223-1">
+  <link rel="stylesheet" href="css/tgm-features.css?v=20261223-1">
 </head>
 
 <body>
@@ -35,42 +36,57 @@
 <!-- OVERLAY -->
 <div id="overlay"></div>
 
-<header>
-  <div class="nav">
-    <div class="logo">
-      <!-- ONLY SITE LOGO IN HEADER -->
-      <img src="images/logo.png" alt="TECHIE GAMER MODS" style="height:28px; border-radius:8px; margin-right:10px;">
+<header class="tgm-shared-header">
+  <div class="tgm-shared-header-inner">
+    <a class="tgm-shared-brand" href="index.html" aria-label="Techie Gamer Mods home">
+      <img src="images/techie-gamer-mascot.svg?v=20261222-1" alt="">
       <span>TECHIE GAMER MODS</span>
-    </div>
+    </a>
+    <form class="tgm-shared-search" action="index.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Search apps &amp; games..." aria-label="Search apps and games">
+      <button type="submit" aria-label="Search">⌕</button>
+    </form>
+    <nav class="tgm-shared-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#apps">Apps</a>
+      <a href="index.html#games">Games</a>
+      <a href="index.html#tutorials">Tutorials</a>
+      <a href="index.html#updates">Updates</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
   </div>
 </header>
 
 <div class="app-page">
 
-  <!-- App icon and release title -->
-  <div class="app-header" style="display:flex; align-items:center; padding:20px; gap:20px;">
-    <img id="appIconDownload" src="images/logo.png" alt="App Icon" style="width:80px; height:80px; border-radius:15px;">
-    <div>
+  <!-- App and release title -->
+  <div class="download-breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a><span aria-hidden="true">›</span>
+    <a href="index.html#apps" id="downloadCategoryLink">Apps</a><span aria-hidden="true">›</span>
+    <a href="#" id="downloadAppLink">App page</a><span aria-hidden="true">›</span>
+    <span>Download</span>
+  </div>
+  <div class="app-header download-app-header">
+    <img id="appIconDownload" src="images/logo.png" alt="App icon" width="80" height="80">
+    <div class="download-app-heading">
       <h1 id="downloadTitle">Download: Loading...</h1>
-      <p id="downloadDate" style="color:var(--muted); margin:5px 0;">Loading...</p>
+      <p><time id="downloadDate">Loading...</time><span aria-hidden="true"> · </span><a id="downloadDeveloper" href="index.html#apps">Developer</a></p>
     </div>
   </div>
 
+  <section class="download-discovery-section" id="topRecommendedSection" aria-labelledby="topRecommendedTitle">
+    <div class="download-section-heading"><h2 id="topRecommendedTitle">Top Recommended</h2></div>
+    <div class="download-mini-grid" id="topRecommendedGrid"></div>
+  </section>
+
   <!-- Release download options -->
-  <div class="red-banner" style="background:#c00; color:white; padding:15px; text-align:center; font-size:20px; font-weight:bold; margin:0 20px 20px;">
-    <span id="redBannerText">Loading... - All Mod</span>
-  </div>
+  <div class="download-release-heading"><span id="redBannerText">Available Releases</span></div>
 
   <!-- MOD VERSIONS -->
   <div class="download-section" id="release-options" style="margin:0 20px 20px;">
     <div id="modVersions">
       <!-- Filled by JS -->
     </div>
-  </div>
-
-  <!-- Original release option -->
-  <div class="green-banner" style="background:#0a0; color:white; padding:15px; text-align:center; font-size:18px; font-weight:bold; margin:0 20px 20px;">
-    Original file on Google Play
   </div>
 
   <!-- ORIGINAL VERSIONS -->
@@ -81,55 +97,68 @@
   </div>
 
   <!-- Download notes -->
-  <div class="notes-section" style="padding:20px; margin:0 20px 30px;">
+  <section class="notes-section download-notes">
     <p>You are now ready to download <span id="notesAppName">Loading...</span> for free. Here are some notes:</p>
-    <ul style="padding-left:20px; margin:15px 0;">
-      <li>Please read our MOD Info and installation instructions carefully for the game & app to work properly</li>
-      <li>Published files are served directly from Techie Gamer Mods storage.</li>
-    </ul>
-  </div>
+    <ol>
+      <li>If Play Protect displays a warning, read it carefully and verify the file source and details before deciding whether to continue.</li>
+      <li>If Android reports that the app is incompatible, check the listed Android version and CPU architecture. A different ARM build or older compatible release may be required.</li>
+    </ol>
+  </section>
 
-  <!-- SOCIAL ICONS -->
-  <div class="social-section" style="text-align:center; margin:40px 0;">
-    <a href="https://chat.whatsapp.com/I4Wvi5vhWHYGNEfrlwgEMv" target="_blank" rel="noopener noreferrer" style="margin:0 15px;" title="Join Techie Gamer Mods on WhatsApp">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Community" width="45" height="45">
-    </a>
-    <a href="https://t.me/techiegamer10" target="_blank" rel="noopener noreferrer" style="margin:0 15px;" title="Join Techie Gamer Mods on Telegram">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" width="45" height="45">
-    </a>
-    <a href="https://youtube.com/yourchannel" target="_blank" style="margin:0 15px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" width="45" height="45">
-    </a>
-    <a href="https://instagram.com/yourinsta" target="_blank" style="margin:0 15px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" width="45" height="45">
-    </a>
-    <a href="https://facebook.com/yourpage" target="_blank" style="margin:0 15px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" width="45" height="45">
-    </a>
-  </div>
-
-  <!-- RECOMMENDED -->
-  <div class="recommended-section">
-    <h3 style="color:var(--accent); text-align:center; margin:40px 0 20px;">Related apps</h3>
-    <div class="grid" id="recommendedGrid">
-      <!-- Filled by JS -->
+  <section class="download-faq-section" aria-labelledby="downloadFaqTitle">
+    <div class="download-section-heading"><h2 id="downloadFaqTitle">Download FAQs</h2><a href="https://wa.me/2349034211288" target="_blank" rel="noopener noreferrer">Request help</a></div>
+    <div class="download-faq-list">
+      <details><summary>How do I install an XAPK or split package?</summary><p>Use a reputable installer that supports the package type. Install all required split files together and check the app identity before confirming.</p></details>
+      <details><summary>Do I need an APK installer?</summary><p>A standard APK can usually be opened with Android's package installer. Bundled or split packages may need a compatible installer.</p></details>
+      <details><summary>What should I do if a download link is broken?</summary><p>Refresh the page and check whether the version is still listed as available. You can report a broken link using the Request help link above.</p></details>
+      <details><summary>What if the mod does not work?</summary><p>Check the app version, Android requirement and architecture listed for the release. Some features may also depend on the app's online service.</p></details>
+      <details><summary>Why does Android say “App not installed”?</summary><p>A conflicting signature, an older installed build, insufficient storage or an incompatible device can block installation. Back up important data before removing another build.</p></details>
+      <details><summary>Can I update without losing my data?</summary><p>Data retention depends on package identity and signing. Back up important data before updating or replacing an app.</p></details>
     </div>
-  </div>
+  </section>
 
-  <div class="ad-slot">
-    <span>— Advertisement —</span>
-    <div class="ad-box">Your ad here (728x90)</div>
-  </div>
+  <section class="download-discovery-section" id="maybeYouLikeSection">
+    <div class="download-section-heading"><h2>Maybe You Like</h2></div>
+    <div class="download-mini-grid" id="recommendedGrid"></div>
+  </section>
 
-</div>
+  <section class="download-discovery-section" id="downloadMoreFromSection" hidden>
+    <div class="download-section-heading"><h2 id="downloadMoreFromTitle">More from this developer</h2></div>
+    <div class="download-mini-grid" id="downloadMoreFromGrid"></div>
+  </section>
 
 <!-- FOOTER -->
-<footer class="site-footer"><div class="site-footer-inner"><div class="site-footer-brand"><strong>TECHIE GAMER MODS</strong><p>Android apps, games and practical guides.</p></div><nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#apps">Apps</a><a href="index.html#games">Games</a><a href="index.html#tutorials">Tutorials</a><a href="index.html#faq">FAQ</a></nav><small>© 2026 Techie Gamer Mods. All rights reserved.</small></div></footer>
+<footer class="site-footer">
+  <div class="site-footer-inner tgm-footer-grid">
+    <section class="site-footer-brand" aria-labelledby="footerAboutTitle">
+      <strong id="footerAboutTitle">TECHIE GAMER MODS</strong>
+      <p>Android app and game listings, release information and practical guides.</p>
+      <div class="site-footer-links">
+        <a href="index.html#about">About</a>
+        <a href="https://wa.me/2349034211288" target="_blank" rel="noopener noreferrer">Contact</a>
+        <a href="https://wa.me/2349034211288" target="_blank" rel="noopener noreferrer">Request a Mod</a>
+        <a href="https://wa.me/2349034211288" target="_blank" rel="noopener noreferrer">Report</a>
+      </div>
+      <div class="site-footer-social">
+        <a href="https://chat.whatsapp.com/I4Wvi5vhWHYGNEfrlwgEMv" target="_blank" rel="noopener noreferrer">WhatsApp Community</a>
+        <a href="https://t.me/techiegamer10" target="_blank" rel="noopener noreferrer">Telegram Channel</a>
+      </div>
+    </section>
+    <section class="site-footer-sections" aria-labelledby="footerSectionsTitle">
+      <strong id="footerSectionsTitle">Useful Sections</strong>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a><a href="index.html#apps">Apps</a><a href="index.html#games">Games</a>
+        <a href="index.html#tutorials">Tutorials</a><a href="index.html#updates">Updates</a><a href="index.html#faq">FAQ</a>
+      </nav>
+    </section>
+    <small class="site-footer-copyright">© 2026 Techie Gamer Mods. All rights reserved.</small>
+  </div>
+</footer>
 
 <script src="js/pwa.js?v=20261213-2"></script>
-<script src="js/site-ui.js?v=20261211-1"></script>
+<script src="js/site-ui.js?v=20261223-1"></script>
 <script src="js/site-config.js"></script>
-<script src="js/api.js?v=20261213-1"></script>
+<script src="js/api.js?v=20261223-1"></script>
 <script src="js/data.js"></script>
 
 <script>
