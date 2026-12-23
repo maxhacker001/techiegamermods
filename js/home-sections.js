@@ -1,380 +1,214 @@
 (() => {
   if (window.TGMHomeSections) return;
 
-  const esc = (value) => String(value ?? "")
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#039;");
+  const text = value => String(value || "").trim();
+  const norm = value => text(value).toLowerCase();
+  const escapeHtml = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+  }[ch]));
+  const category = app => text(app.category || app.category_slug || "apps");
+  const displayName = app => text(app.name).replace(/\s+MOD(?: APK)?$/i, "").trim() || "Untitled";
+  const dateValue = value => {
+    if (!value) return "";
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString(undefined, { year:"numeric", month:"short", day:"numeric" });
+  };
+  const newest = list => list.slice().sort((a,b) =>
+    String(b.updated || b.updated_at || "").localeCompare(String(a.updated || a.updated_at || "")) ||
+    displayName(a).localeCompare(displayName(b))
+  );
 
-  const text = (value) => String(value || "").trim();
-  const norm = (value) => text(value).toLowerCase();
-
-  const featureLine = (app) => {
-    const features = Array.isArray(app.features)
-      ? app.features.filter(Boolean).map(text).filter(Boolean)
-      : [];
-    if (features.length) return features.slice(0,3).join(" • ");
-    const info = text(app.modTitle);
-    return info || text(app.genre) || "Updated release";
+  const scoreForEssential = app => {
+    const hay = [app.name,app.genre,app.description,app.slug].join(" ").toLowerCase();
+    return ["tiktok","spotify","youtube","snap","photo","video","editor","music","browser","download","whatsapp","telegram","vpn","file","utility","social"]
+      .reduce((score, term) => score + (hay.includes(term) ? 10 : 0), 0);
   };
 
-  const card = (app) => {
-    const name = text(app.name) || "Untitled";
-    const version = text(app.version) && text(app.version) !== "—" ? text(app.version) : "—";
-    const size = text(app.size) && text(app.size) !== "—" ? text(app.size) : "—";
-    const image = text(app.image) || text(app.icon_url) || "images/logo.png";
-    const id = encodeURIComponent(app.slug || app.id || "");
-    const category = norm(app.category);
-    const badge = category === "games" ? "MOD" : "MOD";
-
-    return `
-      <article class="tgm-app-row" data-app-href="app.html?id=${id}" role="link" tabindex="0" aria-label="View ${esc(name)}">
-        <a class="tgm-app-image-link" href="app.html?id=${id}" aria-label="View ${esc(name)}">
-          <img src="${esc(image)}" alt="${esc(name)}" loading="lazy" onerror="this.src='images/logo.png'">
-        </a>
-        <div class="tgm-app-copy">
-          <h3 title="${esc(name)}">${esc(name)}</h3>
-        <div class="tgm-meta"><span>v${esc(version)}</span><span aria-hidden="true">·</span><span>${esc(size)}</span></div>
-        <div class="tgm-featureline">${esc(featureLine(app))}</div>
-        </div>
-        <a class="tgm-badge" href="app.html?id=${id}">${badge}</a>
-      </article>
-    `;
+  const imageFor = app => {
+    const raw = text(app.image || app.icon || app.icon_url);
+    return raw || (window.TGMApi && window.TGMApi.imageForApp ? window.TGMApi.imageForApp(app) : "images/logo.png");
   };
 
-  const bindCardNavigation = (root) => {
+  const bindCardNavigation = root => {
     root.querySelectorAll(".tgm-app-row").forEach(row => {
       if (row.dataset.cardBound) return;
       row.dataset.cardBound = "1";
       row.addEventListener("click", event => {
         if (event.target.closest("a,button,input,select,textarea")) return;
-        const href = row.dataset.appHref;
-        if (href) window.location.href = href;
+        if (row.dataset.appHref) window.location.href = row.dataset.appHref;
       });
       row.addEventListener("keydown", event => {
         if (event.key !== "Enter" && event.key !== " ") return;
         if (event.target.closest("a,button,input,select,textarea")) return;
         event.preventDefault();
-        const href = row.dataset.appHref;
-        if (href) window.location.href = href;
+        if (row.dataset.appHref) window.location.href = row.dataset.appHref;
       });
     });
   };
 
-  const renderGrid = (id, apps, emptyText) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.innerHTML = apps.length
-      ? apps.map(card).join("")
-      : `<p style="grid-column:1/-1;color:var(--muted);font-size:12px;padding:8px 2px">${esc(emptyText || "No releases yet.")}</p>`;
-    bindCardNavigation(el);
+  const rowCard = app => {
+    const name = displayName(app);
+    const slug = encodeURIComponent(app.slug || app.id || "");
+    const kind = category(app);
+    const categoryLabel = kind === "games" ? "Game" : kind === "tutorials" ? "Tutorial" : (text(app.genre) || "App");
+    const rating = Number(app.rating);
+    const meta = categoryLabel + (rating > 0 ? " · " + rating.toFixed(1) + " ★" : "");
+    const image = imageFor(app);
+    return '<article class="tgm-app-row" data-app-href="app.html?id=' + slug + '" role="link" tabindex="0" aria-label="View ' + escapeHtml(name) + '">' +
+      '<a class="tgm-app-image-link" href="app.html?id=' + slug + '" aria-label="Open ' + escapeHtml(name) + '">' +
+      '<img src="' + escapeHtml(image) + '" alt="' + escapeHtml(name) + '" loading="lazy" decoding="async" onerror="this.src=&#39;images/logo.png&#39;"></a>' +
+      '<div class="tgm-app-copy"><h3 title="' + escapeHtml(name) + '">' + escapeHtml(name) + '</h3>' +
+      '<div class="tgm-meta"><span>' + escapeHtml(meta) + '</span></div></div></article>';
   };
 
-  const scoreForEssential = (app) => {
-    const hay = norm([app.name,app.genre,app.description,app.slug].join(" "));
-    const terms = ["tiktok","spotify","youtube","snap","photo","video","editor","music","browser","download","whatsapp","telegram","vpn","file","utility","social"];
-    return terms.reduce((score, term) => score + (hay.includes(term) ? 10 : 0), 0);
+  const renderGrid = (id, apps, emptyText, limit) => {
+    const target = document.getElementById(id);
+    if (!target) return [];
+    const list = Array.isArray(apps) ? apps.slice(0, limit || apps.length) : [];
+    target.innerHTML = list.length
+      ? list.map(rowCard).join("")
+      : '<p class="tgm-empty-grid">' + escapeHtml(emptyText || "No releases are available yet.") + '</p>';
+    bindCardNavigation(target);
+    return list;
   };
 
-  const renderCategories = (apps) => {
-    const appLinks = document.getElementById("appCategoryLinks");
-    const gameLinks = document.getElementById("gameCategoryLinks");
-    if (!appLinks || !gameLinks) return;
+  const collectionGroups = [
+    { title:"Video & Photo Editing", test:app => /video|photo|image|editor|motion|camera/.test([app.name,app.genre,app.modTitle].join(" ").toLowerCase()) },
+    { title:"Music & Social", test:app => /music|audio|social|communication|messenger|streaming/.test([app.name,app.genre].join(" ").toLowerCase()) },
+    { title:"Tools & Utilities", test:app => /tool|utility|browser|file manager|downloader|productivity|vpn/.test([app.name,app.genre].join(" ").toLowerCase()) }
+  ];
 
-    const build = (category) => [...new Set(
-      apps.filter(a => a.category === category)
-        .map(a => text(a.genre))
-        .filter(Boolean)
-    )].sort((a,b) => a.localeCompare(b));
-
-    const makeLinks = (genres, category) => genres.length
-      ? genres.map(genre =>
-          `<a href="#" data-hub-genre="${esc(genre)}" data-hub-category="${esc(category)}">${esc(genre)}</a>`
-        ).join("")
-      : "<span style='color:var(--muted);font-size:12px'>No categories yet.</span>";
-
-    appLinks.innerHTML = makeLinks(build("apps"), "apps");
-    gameLinks.innerHTML = makeLinks(build("games"), "games");
-
-    if (!document.body.dataset.hubGenreBound) {
-      document.body.dataset.hubGenreBound = "1";
-      document.addEventListener("click", event => {
-        const anchor = event.target.closest("[data-hub-genre]");
-        if (!anchor) return;
-        event.preventDefault();
-        window.TGMLiveCatalog?.showGenre(
-          anchor.dataset.hubCategory || "apps",
-          anchor.dataset.hubGenre || ""
-        );
-      });
+  const renderCollections = apps => {
+    const grid = document.getElementById("collectionsGrid");
+    const section = document.getElementById("collections-section");
+    if (!grid || !section) return;
+    const groups = collectionGroups.map(group => ({
+      title:group.title,
+      items:apps.filter(app => category(app) === "apps" && group.test(app))
+    })).filter(group => group.items.length);
+    if (!groups.length) {
+      section.hidden = true;
+      return;
     }
-  };
-
-  let featuredKey = "";
-  let featuredTimer = 0;
-  let featuredIndex = 0;
-  let featuredSlides = [];
-
-  const showFeaturedSlide = (index) => {
-    if (!featuredSlides.length) return;
-    featuredIndex = (index + featuredSlides.length) % featuredSlides.length;
-    featuredSlides.forEach((slide, slideIndex) => {
-      const active = slideIndex === featuredIndex;
-      slide.classList.toggle("is-active", active);
-      slide.setAttribute("aria-hidden", active ? "false" : "true");
-      document.getElementById("featuredDots")?.children[slideIndex]
-        ?.setAttribute("aria-current", active ? "true" : "false");
+    section.hidden = false;
+    grid.replaceChildren();
+    groups.slice(0,3).forEach(group => {
+      const card = document.createElement("a");
+      card.className = "tgm-collection-card";
+      card.href = "index.html#apps";
+      card.setAttribute("aria-label", group.title + ", " + group.items.length + " listings");
+      const stack = document.createElement("span");
+      stack.className = "tgm-collection-stack";
+      group.items.slice(0,3).forEach((app,index) => {
+        const img = document.createElement("img");
+        img.src = imageFor(app);
+        img.alt = "";
+        img.loading = "lazy";
+        img.style.setProperty("--stack-index", String(index));
+        img.onerror = () => { img.onerror = null; img.src = "images/logo.png"; };
+        stack.appendChild(img);
+      });
+      const title = document.createElement("strong");
+      title.textContent = group.title;
+      const count = document.createElement("span");
+      count.textContent = group.items.length + (group.items.length === 1 ? " listing" : " listings");
+      card.append(stack,title,count);
+      grid.appendChild(card);
     });
   };
 
-  const startFeaturedTimer = () => {
-    clearInterval(featuredTimer);
-    if (featuredSlides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    featuredTimer = window.setInterval(() => showFeaturedSlide(featuredIndex + 1), 7000);
+  const loadGuides = async () => {
+    try {
+      const response = await fetch("data/tutorials.json", { cache:"no-cache" });
+      if (!response.ok) return [];
+      const data = await response.json();
+      return Array.isArray(data) ? data : [];
+    } catch (_) { return []; }
   };
+  let guidePromise = null;
 
-  const renderFeatured = async (apps) => {
-    const root = document.getElementById("featuredCarousel");
-    const track = document.getElementById("featuredTrack");
-    const dots = document.getElementById("featuredDots");
-    if (!root || !track || !dots || !window.TGMApi) return;
-
-    const published = apps.filter(app => app && app.id && app.category !== "tutorials");
-    const chosen = published.slice()
-      .sort((a,b) => String(b.updated || "").localeCompare(String(a.updated || "")))
-      .slice(0, 6);
-    const nextKey = chosen.map(app => `${app.slug || app.id}:${app.updated || ""}`).join("|");
-    root.hidden = !chosen.length;
-    if (!chosen.length || nextKey === featuredKey) return;
-    featuredKey = nextKey;
-    clearInterval(featuredTimer);
-    featuredIndex = 0;
-    featuredSlides = [];
-    track.replaceChildren();
-    dots.replaceChildren();
-
-    const detailRows = await Promise.all(chosen.map(async app => {
-      try {
-        const detail = await window.TGMApi.getApp(app.slug || app.id, { timeoutMs: 6000 });
-        const screenshot = (detail.screenshots || [])[0];
-        return { app, art: screenshot ? window.TGMApi.imageUrl(screenshot.media_url) : window.TGMApi.imageForApp(app) };
-      } catch (_) {
-        return { app, art: window.TGMApi.imageForApp(app) };
-      }
+  const renderTutorialsUpdates = async apps => {
+    const grid = document.getElementById("tutorialsUpdatesGrid");
+    const section = document.getElementById("tutorials-updates-section");
+    if (!grid || !section) return;
+    guidePromise = guidePromise || loadGuides();
+    const guides = await guidePromise;
+    const guidesFeed = guides.slice(0,2).map(guide => ({
+      type:"Tutorial",
+      title:guide.title,
+      excerpt:guide.excerpt,
+      meta:guide.readingMinutes ? guide.readingMinutes + " min read" : (guide.category || "Guide"),
+      href:"index.html#tutorials",
+      date:""
     }));
-    if (featuredKey !== nextKey) return;
-
-    detailRows.forEach(({ app, art }, index) => {
-      const link = document.createElement("a");
-      link.className = "tgm-featured-slide";
-      link.href = "app.html?id=" + encodeURIComponent(app.slug || app.id);
-      link.setAttribute("aria-label", "View " + (app.name || "featured release"));
-      link.setAttribute("aria-hidden", index === 0 ? "false" : "true");
-      link.style.setProperty("--feature-art", 'url("' + String(art).replace(/["\\]/g, "\\$&") + '")');
-
-      const artWrap = document.createElement("div");
-      artWrap.className = "tgm-featured-art-wrap";
-      const image = document.createElement("img");
-      image.className = "tgm-featured-art";
-      image.src = art;
-      image.alt = (app.name || "App") + " preview";
-      image.loading = index === 0 ? "eager" : "lazy";
-      image.onerror = () => { image.src = window.TGMApi.imageForApp(app); };
-      artWrap.appendChild(image);
-
-      const copy = document.createElement("div");
-      copy.className = "tgm-featured-copy";
-      const eyebrow = document.createElement("span");
-      eyebrow.className = "tgm-featured-eyebrow";
-      eyebrow.textContent = app.category === "games" ? "Featured game" : "Featured app";
-      const heading = document.createElement("h2");
-      heading.textContent = app.name || "Featured release";
-      const description = document.createElement("p");
-      description.textContent = String(app.modTitle || app.genre || "Explore the latest release on Techie Gamer Mods.")
-        .replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 150);
-      const meta = document.createElement("div");
-      meta.className = "tgm-featured-meta";
-      const icon = document.createElement("img");
-      icon.src = window.TGMApi.imageForApp(app);
-      icon.alt = "";
-      const name = document.createElement("strong");
-      name.textContent = app.name || "Release";
-      const kind = document.createElement("span");
-      kind.textContent = app.category === "games" ? "Game" : "App";
-      meta.append(icon, name, kind);
-      const cta = document.createElement("span");
-      cta.className = "tgm-featured-cta";
-      cta.innerHTML = "Explore release <span aria-hidden=\"true\">→</span>";
-      copy.append(eyebrow, heading, description, meta, cta);
-      link.append(artWrap, copy);
-      track.appendChild(link);
-      featuredSlides.push(link);
-
-      const dot = document.createElement("button");
-      dot.className = "tgm-featured-dot";
-      dot.type = "button";
-      dot.setAttribute("aria-label", "Show featured release " + (index + 1));
-      dot.setAttribute("aria-current", index === 0 ? "true" : "false");
-      dot.addEventListener("click", () => { showFeaturedSlide(index); startFeaturedTimer(); });
-      dots.appendChild(dot);
-    });
-
-    if (!root.dataset.carouselBound) {
-      root.dataset.carouselBound = "1";
-      document.getElementById("featuredPrev")?.addEventListener("click", () => { showFeaturedSlide(featuredIndex - 1); startFeaturedTimer(); });
-      document.getElementById("featuredNext")?.addEventListener("click", () => { showFeaturedSlide(featuredIndex + 1); startFeaturedTimer(); });
-      root.addEventListener("pointerenter", () => clearInterval(featuredTimer));
-      root.addEventListener("pointerleave", startFeaturedTimer);
-      root.addEventListener("focusin", () => clearInterval(featuredTimer));
-      root.addEventListener("focusout", startFeaturedTimer);
-      root.addEventListener("keydown", event => {
-        if (event.key === "ArrowLeft") { showFeaturedSlide(featuredIndex - 1); startFeaturedTimer(); }
-        if (event.key === "ArrowRight") { showFeaturedSlide(featuredIndex + 1); startFeaturedTimer(); }
-      });
-      let pointerStart = null;
-      root.addEventListener("touchstart", event => { pointerStart = event.changedTouches[0]?.clientX ?? null; }, { passive: true });
-      root.addEventListener("touchend", event => {
-        const end = event.changedTouches[0]?.clientX;
-        const start = pointerStart;
-        pointerStart = null;
-        if (start == null || end == null || Math.abs(end - start) < 42) return;
-        showFeaturedSlide(featuredIndex + (end < start ? 1 : -1));
-        startFeaturedTimer();
-      }, { passive: true });
+    const updatesFeed = newest(apps.filter(app => app.updated || app.updated_at)).slice(0,3).map(app => ({
+      type:"Release update",
+      title:displayName(app) + (app.version ? " v" + app.version : ""),
+      excerpt:text(app.modTitle || app.genre || "Release information"),
+      meta:category(app) === "games" ? "Game" : "App",
+      href:"app.html?id=" + encodeURIComponent(app.slug || app.id),
+      date:app.updated || app.updated_at
+    }));
+    const feed = guidesFeed.concat(updatesFeed).slice(0,3);
+    if (!feed.length) {
+      section.hidden = true;
+      return;
     }
-    showFeaturedSlide(0);
-    startFeaturedTimer();
+    section.hidden = false;
+    grid.replaceChildren();
+    feed.forEach(item => {
+      const link = document.createElement("a");
+      link.className = "tgm-feed-card";
+      link.href = item.href;
+      const kind = document.createElement("span");
+      kind.className = "tgm-feed-kind";
+      kind.textContent = item.type;
+      const title = document.createElement("strong");
+      title.textContent = item.title;
+      const excerpt = document.createElement("p");
+      excerpt.textContent = item.excerpt;
+      const meta = document.createElement("span");
+      meta.className = "tgm-feed-meta";
+      meta.textContent = (dateValue(item.date) ? dateValue(item.date) + " · " : "") + item.meta;
+      link.append(kind,title,excerpt,meta);
+      grid.appendChild(link);
+    });
   };
 
   const sectionApps = (sectionId, apps) => {
-    const published = apps.filter(a => a && a.id).slice().sort((a,b) =>
-      String(b.updated || "").localeCompare(String(a.updated || ""))
-    );
-    const appRows = published.filter(a => a.category === "apps");
-    const gameRows = published.filter(a => a.category === "games");
-
-    if (sectionId === "essential-apps") {
-      return appRows
-        .filter(a => scoreForEssential(a) > 0)
-        .sort((a,b) =>
-          scoreForEssential(b) - scoreForEssential(a) ||
-          String(a.name).localeCompare(String(b.name))
-        );
-    }
-
-    if (sectionId === "games-mod-latest") {
-      return gameRows;
-    }
-
-    if (sectionId === "premium-apps-latest") {
-      return appRows.filter(a =>
-        /premium|pro|unlocked|ad.?free|no ads|mod/i.test(
-          [a.modTitle,a.description,a.genre].join(" ")
-        )
-      );
-    }
-
-    if (sectionId === "editors-choice") {
-      const essential = new Set(
-        appRows.filter(a => scoreForEssential(a) > 0).map(a => a.id)
-      );
-      const premium = new Set(
-        appRows.filter(a =>
-          /premium|pro|unlocked|ad.?free|no ads|mod/i.test(
-            [a.modTitle,a.description,a.genre].join(" ")
-          )
-        ).map(a => a.id)
-      );
-      const games = new Set(gameRows.map(a => a.id));
-      return published.filter(a =>
-        !essential.has(a.id) && !premium.has(a.id) && !games.has(a.id)
-      );
-    }
-
-    if (sectionId === "early-access") {
-      return published.filter(a =>
-        /early access|beta|early-access|preview|test build/i.test(
-          [a.name,a.genre,a.description].join(" ")
-        )
-      );
-    }
-
+    const appRows = apps.filter(app => category(app) === "apps");
+    const gameRows = apps.filter(app => category(app) === "games");
+    if (sectionId === "essential-apps") return appRows.filter(app => scoreForEssential(app) > 0).sort((a,b) => scoreForEssential(b)-scoreForEssential(a));
+    if (sectionId === "games-mod-latest") return newest(gameRows);
+    if (sectionId === "latest-apps") return newest(appRows);
+    if (sectionId === "premium-apps-latest") return appRows.filter(app => /premium|pro|unlocked|ad.?free|no ads|mod/i.test([app.modTitle,app.description,app.genre].join(" ")));
     return [];
   };
 
   const renderSection = (sectionId, apps) => {
-    const gridBySection = {
-      "essential-apps": "essentialAppsGrid",
-      "games-mod-latest": "gamesLatestGrid",
-      "premium-apps-latest": "premiumAppsGrid",
-      "editors-choice": "editorsChoiceGrid",
-      "early-access": "earlyAccessGrid"
+    const map = {
+      "essential-apps":"essentialAppsGrid",
+      "games-mod-latest":"gamesLatestGrid",
+      "latest-apps":"latestAppsGrid",
+      "premium-apps-latest":"premiumAppsGrid"
     };
-    const gridId = gridBySection[sectionId];
-    if (!gridId) return [];
-
-    const matches = sectionApps(sectionId, apps);
-    const labels = {
-      "essential-apps": "No essential app releases yet.",
-      "games-mod-latest": "No game releases yet.",
-      "premium-apps-latest": "No premium app releases yet.",
-      "editors-choice": "No editor's choice releases yet.",
-      "early-access": "No early-access releases yet."
-    };
-    renderGrid(gridId, matches, labels[sectionId]);
-    return matches;
+    if (!map[sectionId]) return [];
+    return renderGrid(map[sectionId],sectionApps(sectionId,apps),"No matching releases are available.");
   };
 
-  const render = (apps) => {
+  const render = apps => {
     if (!Array.isArray(apps)) return;
-
-    const published = apps.filter(a => a && a.id).slice().sort((a,b) =>
-      String(b.updated || "").localeCompare(String(a.updated || ""))
-    );
-
-    const appRows = published.filter(a => a.category === "apps");
-    const gameRows = published.filter(a => a.category === "games");
-
-    renderFeatured(published);
-
-    const essential = appRows
-      .slice()
-      .sort((a,b) => scoreForEssential(b)-scoreForEssential(a) || String(a.name).localeCompare(String(b.name)))
-      .slice(0,4);
-
-    const gamesLatest = gameRows.slice(0,4);
-
-    const premium = appRows.slice(0,8).filter(a =>
-      /premium|pro|unlocked|ad.?free|no ads|mod/i.test(
-        [a.modTitle,a.description,a.genre].join(" ")
-      )
-    ).slice(0,4);
-
-    const used = new Set([...essential,...gamesLatest,...premium].map(a => a.id));
-    const editors = published
-      .filter(a => !used.has(a.id))
-      .slice(0,4);
-
-    const early = published.filter(a =>
-      /early access|beta|early-access|preview|test build/i.test(
-        [a.name,a.genre,a.description].join(" ")
-      )
-    ).slice(0,4);
-
-    renderGrid("essentialAppsGrid", essential, "No essential app releases yet.");
-    renderGrid("gamesLatestGrid", gamesLatest, "No game releases yet.");
-    renderGrid("premiumAppsGrid", premium, "No premium app releases yet.");
-    renderGrid("editorsChoiceGrid", editors, "No editor's choice releases yet.");
-
-    const earlySection = document.getElementById("early-access");
-    if (earlySection) {
-      earlySection.hidden = early.length === 0;
-      if (early.length) renderGrid("earlyAccessGrid", early, "No early-access releases yet.");
-    }
-
-    renderCategories(published);
+    const published = newest(apps.filter(app => app && app.id));
+    const appRows = published.filter(app => category(app) === "apps");
+    const gameRows = published.filter(app => category(app) === "games");
+    const essential = appRows.slice().sort((a,b) => scoreForEssential(b)-scoreForEssential(a)).slice(0,4);
+    const premium = appRows.filter(app => /premium|pro|unlocked|ad.?free|no ads|mod/i.test([app.modTitle,app.description,app.genre].join(" "))).slice(0,6);
+    renderGrid("essentialAppsGrid",essential,"No essential app releases yet.");
+    renderGrid("gamesLatestGrid",newest(gameRows),"No game releases yet.",12);
+    renderGrid("latestAppsGrid",newest(appRows),"No app releases yet.",12);
+    renderGrid("premiumAppsGrid",premium,"No premium app releases yet.",6);
+    renderCollections(published);
+    renderTutorialsUpdates(published);
   };
 
   window.TGMHomeSections = { render, renderSection, sectionApps };
