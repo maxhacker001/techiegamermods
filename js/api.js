@@ -7,7 +7,9 @@
     if (!n) return "—";
     const units = ["B","KB","MB","GB","TB"];
     const i = Math.min(Math.floor(Math.log(n) / Math.log(1024)), units.length - 1);
-    return (n / Math.pow(1024, i)).toFixed(i ? 2 : 0) + " " + units[i];
+    const amount = n / Math.pow(1024, i);
+    const label = i ? amount.toFixed(2).replace(/\\.?0+$/, "") : String(Math.round(amount));
+    return label + " " + units[i];
   };
 
   // Catalog icons are stored locally from official Google Play listings.
