@@ -1135,7 +1135,7 @@ n>
       title.textContent = cleanName(item);
       const metadata = document.createElement("small");
       const rating = Number(item.rating);
-      const category = categoryLabel(item);
+      const category = candidateCategoryLabel(item);
       metadata.textContent = (extraLabel || category) + (rating > 0 ? " · " + rating.toFixed(1) + " ★" : "");
       card.append(image, title, metadata);
       return card;
