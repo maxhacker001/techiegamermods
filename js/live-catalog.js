@@ -782,6 +782,7 @@
       if (state.apps.length) {
         renderHashRoute();
         window.addEventListener("popstate", renderHashRoute);
+        window.addEventListener("hashchange", renderHashRoute);
       } else {
         render(grid, []);
       }
