@@ -188,6 +188,9 @@
         '<div class="download-box"><p style="margin:0;color:var(--muted)">Open an app from the catalog and use its Download button to reach the correct release.</p></div>';
       document.getElementById("originalVersions").innerHTML = "";
       document.getElementById("notesAppName").textContent = "the selected app";
+      document.getElementById("topRecommendedSection").hidden = true;
+      document.getElementById("maybeYouLikeSection").hidden = true;
+      document.getElementById("downloadMoreFromSection").hidden = true;
       return;
     }
 
@@ -541,15 +544,29 @@
     const app = apps.find(a => a.id === appId);
     if (!app) return;
 
-    document.getElementById("appIconDownload").src = app.image;
+    const displayAppName = String(app.name || "App").replace(/\s+MOD(?: APK)?$/i, "").trim();
+    const cleanDate = app.updated ? new Date(app.updated) : null;
+    const cleanDateLabel = cleanDate && !Number.isNaN(cleanDate.getTime())
+      ? cleanDate.toLocaleDateString(undefined, { year:"numeric", month:"long", day:"numeric" })
+      : "Release date unavailable";
+    document.title = "Download " + displayAppName + (app.version ? " v" + app.version : "") + " MOD APK | Techie Gamer Mods";
+    document.getElementById("appIconDownload").src = app.image || "images/logo.png";
+    document.getElementById("appIconDownload").alt = displayAppName;
     document.getElementById("downloadTitle").textContent =
-      "Download: " + app.name + " v" + app.version + " MOD APK (" +
-      (app.modTitle || "Premium Unlocked") + ")";
-    document.getElementById("downloadDate").textContent =
-      app.updated || "Release date unavailable";
-    document.getElementById("redBannerText").textContent =
-      app.name + " - All Mod";
-    document.getElementById("notesAppName").textContent = app.name;
+      "Download: " + displayAppName + (app.version ? " v" + app.version : "") + " MOD APK (" +
+      (app.modTitle || "Release information") + ")";
+    document.getElementById("downloadDate").textContent = cleanDateLabel;
+    const legacyDeveloper = document.getElementById("downloadDeveloper");
+    legacyDeveloper.textContent = app.publisher || "Developer not listed";
+    legacyDeveloper.href = app.publisher ? "index.html?q=" + encodeURIComponent(app.publisher) : "#";
+    document.getElementById("downloadCategoryLink").textContent = app.category === "games" ? "Games" : "Apps";
+    document.getElementById("downloadCategoryLink").href = app.category === "games" ? "index.html#games" : "index.html#apps";
+    document.getElementById("downloadAppLink").textContent = displayAppName;
+    document.getElementById("downloadAppLink").href = "app.html?id=" + encodeURIComponent(app.id);
+    document.getElementById("redBannerText").textContent = "Available Releases";
+    document.getElementById("notesAppName").textContent = displayAppName;
+    const legacyCanonical = document.querySelector('link[rel="canonical"]') || document.head.appendChild(Object.assign(document.createElement("link"), { rel:"canonical" }));
+    legacyCanonical.href = window.location.href;
 
     const modVersions = document.getElementById("modVersions");
     const originalVersions = document.getElementById("originalVersions");
@@ -573,12 +590,12 @@
       box.className = "download-box";
       const button = document.createElement("button");
       button.className = "download-btn";
-      button.textContent = "⬇ DOWNLOAD MOD APK";
+      button.textContent = "DOWNLOAD APK · " + (app.modTitle || "MOD APK") + " · " + (app.size || "Size unavailable");
       button.addEventListener("click", () => { window.location.href = app.download_apk; });
       box.appendChild(button);
 
       const info = document.createElement("p");
-      info.textContent = "v" + app.version + " - " + (app.modTitle || "Premium Unlocked");
+      info.textContent = "v" + app.version + " - " + (app.modTitle || "Release information");
       const size = document.createElement("span");
       size.style.float = "right";
       size.textContent = app.size || "—";
@@ -599,7 +616,21 @@
       const info = document.createElement("p");
       info.textContent = "Official Google Play listing";
       box.appendChild(info);
+      const link = document.createElement("a");
+      link.className = "download-store-link";
+      link.href = app.playstore;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Original file on Google Play · Open official listing";
+      box.replaceChildren(link);
       originalVersions.appendChild(box);
+      originalVersions.style.display = "";
+    } else {
+      originalVersions.style.display = "none";
+    }
+
+    if (!isUsableUrl(app.download_apk)) {
+      modVersions.innerHTML = '<div class="download-box"><p>No published APK file is available for this listing yet.</p></div>';
     }
 
     window.__TGM_RELATED_GENRE = String(app.genre || "").trim().toLowerCase();
@@ -663,7 +694,7 @@
         };
       })
       .filter(Boolean)
-      .slice(0, 4);
+      .slice(0, 12);
     await renderDiscovery(relatedLegacy, appId, app);
     focusReleaseOptions();
   });
