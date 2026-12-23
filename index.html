@@ -11,8 +11,8 @@
   <meta property="og:description" content="Android apps, games, and modding tutorials.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://techiegamermods.vercel.app/">
-  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261222-1">
-  <link rel="stylesheet" href="css/tgm-features.css?v=20261222-1">
+  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261223-1">
+  <link rel="stylesheet" href="css/tgm-features.css?v=20261223-1">
 
   <!-- PWA MANIFEST & ICONS -->
   <link rel="manifest" href="manifest.json">
@@ -55,85 +55,52 @@
           <img src="images/techie-gamer-mascot.svg?v=20261222-1" alt="Techie Gamer Mods">
           <div class="tgm-brand-copy">
             <strong><span>TECHIE</span> <b>GAMER MODS</b></strong>
-            <small>APPS • GAMES • TUTORIALS • UPDATES</small>
+            
           </div>
         </div>
 
         <div class="tgm-top-search">
           <span>⌕</span>
-          <input id="topSearchInput" placeholder="Search for apps, games, mods..." autocomplete="off">
+          <input id="topSearchInput" placeholder="Search apps & games..." autocomplete="off">
           <button id="topSearchBtn" aria-label="Search">⌕</button>
         </div>
 
         <nav class="tgm-main-nav" aria-label="Primary">
           <a href="#" class="top-nav-link home active"><span>Home</span></a>
-          <a href="#" class="top-nav-link" data-category="apps"><span>Apps</span></a>
-          <a href="#" class="top-nav-link" data-category="games"><span>Games</span></a>
-          <a href="#" class="top-nav-link" data-category="tutorials"><span>Tutorials</span></a>
-          <a href="#" class="top-nav-link blog updates" data-page="updates"><span>Updates</span></a>
-          <button type="button" class="top-nav-theme mode-toggle" aria-label="Toggle theme">Dark mode</button>
-        </nav>
+          <a href="#apps" class="top-nav-link" data-category="apps"><span>Apps</span></a>
+          <a href="#games" class="top-nav-link" data-category="games"><span>Games</span></a>
+          <a href="#tutorials" class="top-nav-link" data-category="tutorials"><span>Tutorials</span></a>
+          <a href="#updates" class="top-nav-link blog updates" data-page="updates"><span>Updates</span></a>
+          <a href="#faq" class="top-nav-link" data-page="faq"><span>FAQ</span></a>
+        </nav>  </nav>
       </div>
     </header>
 
     <div id="catalogDashboard" class="tgm-dashboard">
-      <section class="tgm-featured-section" id="featuredCarousel" aria-label="Featured apps and games">
-        <div class="tgm-featured-track" id="featuredTrack" aria-live="off"></div>
-        <button class="tgm-featured-arrow is-prev" type="button" id="featuredPrev" aria-label="Previous featured release">‹</button>
-        <button class="tgm-featured-arrow is-next" type="button" id="featuredNext" aria-label="Next featured release">›</button>
-        <div class="tgm-featured-dots" id="featuredDots" aria-label="Choose a featured release"></div>
-      </section>
-
       <section class="tgm-catalog-section" id="trendingSection">
-        <div class="tgm-section-head">
-          <div class="tgm-section-title"><span>A</span><h2>Essential Apps</h2><p>Popular apps and tools</p></div>
-          <a href="#essential-apps" class="tgm-view-more" data-home-section="essential-apps">View More <span>→</span></a>
-        </div>
+        <div class="tgm-section-head"><div class="tgm-section-title"><h2>Essential Apps</h2></div><a href="index.html#apps" class="tgm-view-more">More</a></div>
         <div class="tgm-two-col-grid" id="essentialAppsGrid"></div>
       </section>
-
       <section class="tgm-catalog-section" id="games-mod-latest">
-        <div class="tgm-section-head">
-          <div class="tgm-section-title"><span>G</span><h2>Latest Games</h2><p>New and updated games</p></div>
-          <a href="#games-mod-latest" class="tgm-view-more" data-home-section="games-mod-latest">View More <span>→</span></a>
-        </div>
+        <div class="tgm-section-head"><div class="tgm-section-title"><h2>Latest Games</h2></div><a href="index.html#games" class="tgm-view-more">More</a></div>
         <div class="tgm-two-col-grid" id="gamesLatestGrid"></div>
       </section>
-
+      <section class="tgm-catalog-section" id="latest-apps">
+        <div class="tgm-section-head"><div class="tgm-section-title"><h2>Latest Apps</h2></div><a href="index.html#apps" class="tgm-view-more">More</a></div>
+        <div class="tgm-two-col-grid" id="latestAppsGrid"></div>
+      </section>
+      <section class="tgm-catalog-section" id="collections-section">
+        <div class="tgm-section-head"><div class="tgm-section-title"><h2>Collections</h2></div><a href="index.html#apps" class="tgm-view-more">More</a></div>
+        <div class="tgm-collection-grid" id="collectionsGrid"></div>
+      </section>
       <section class="tgm-catalog-section" id="premium-apps-latest">
-        <div class="tgm-section-head">
-          <div class="tgm-section-title"><span>P</span><h2>Premium Apps</h2><p>Apps with extra features</p></div>
-          <a href="#premium-apps-latest" class="tgm-view-more" data-home-section="premium-apps-latest">View More <span>→</span></a>
-        </div>
+        <div class="tgm-section-head"><div class="tgm-section-title"><h2>Premium Apps</h2></div><a href="index.html#apps" class="tgm-view-more">More</a></div>
         <div class="tgm-two-col-grid" id="premiumAppsGrid"></div>
       </section>
-
-      <section class="tgm-catalog-section" id="editors-choice">
-        <div class="tgm-section-head">
-          <div class="tgm-section-title"><span>★</span><h2>Editor's Choice</h2><p>Handpicked releases</p></div>
-          <a href="#editors-choice" class="tgm-view-more" data-home-section="editors-choice">View More <span>→</span></a>
-        </div>
-        <div class="tgm-two-col-grid" id="editorsChoiceGrid"></div>
+      <section class="tgm-catalog-section" id="tutorials-updates-section">
+        <div class="tgm-section-head"><div class="tgm-section-title"><h2>Tutorials &amp; Updates</h2></div><a href="index.html#updates" class="tgm-view-more">More</a></div>
+        <div class="tgm-feed-grid" id="tutorialsUpdatesGrid"></div>
       </section>
-
-      <section class="tgm-catalog-section" id="early-access" hidden>
-        <div class="tgm-section-head">
-          <div class="tgm-section-title"><span>↗</span><h2>Early Access</h2><p>New and early releases</p></div>
-          <a href="#early-access" class="tgm-view-more" data-home-section="early-access">View More <span>→</span></a>
-        </div>
-        <div class="tgm-two-col-grid" id="earlyAccessGrid"></div>
-      </section>
-
-      <section class="tgm-category-section" id="catalog-categories">
-        <div class="tgm-section-head">
-          <div class="tgm-section-title"><span>▦</span><h2>Browse by category</h2><p>Find apps and games by type</p></div>
-        </div>
-        <div class="tgm-category-columns">
-          <div><h3>Apps</h3><div id="appCategoryLinks" class="tgm-category-grid"></div></div>
-          <div><h3>Games</h3><div id="gameCategoryLinks" class="tgm-category-grid"></div></div>
-        </div>
-      </section>
-
       <div id="legacySearchArea" class="legacy-search-area">
         <div class="catalog-results-header" id="catalogResultsHeader" hidden>
           <div><span>Browse</span><h2 id="catalogResultsTitle">Apps</h2><p id="catalogResultsMeta"></p></div>
@@ -215,50 +182,42 @@
 
 </div>
 
+  <!-- ABOUT PAGE -->
+  <div id="aboutPage" style="display:none; padding:20px; max-width:900px; margin:0 auto;">
+    <h2 style="color:var(--accent); text-align:left; margin:24px 0 12px;">About Techie Gamer Mods</h2>
+    <div class="tgm-static-content">
+      <p>Techie Gamer Mods is an independent catalogue for Android apps, games and practical installation guides.</p>
+      <p>Each listing shows the release information supplied for that app. A download is available only when a published release file is attached to the listing.</p>
+      <p>Check the package name, Android requirements and file details before installing a package from outside an official app store.</p>
+    </div>
+  </div>
 <!-- Footer -->
 <footer class="site-footer">
-  <div class="site-footer-inner">
-    <div class="site-footer-brand"><strong>TECHIE GAMER MODS</strong><p>Android apps, games and practical guides.</p></div>
-    <nav aria-label="Footer"><a href="index.html">Home</a><a href="#" data-category="apps">Apps</a><a href="#" data-category="games">Games</a><a href="#" data-category="tutorials">Tutorials</a><a href="#" data-page="faq">FAQ</a></nav>
-    <small>© 2026 Techie Gamer Mods. All rights reserved.</small>
+  <div class="site-footer-inner tgm-footer-grid">
+    <section class="site-footer-brand" aria-labelledby="footerAboutTitle">
+      <strong id="footerAboutTitle">TECHIE GAMER MODS</strong>
+      <p>Android app and game listings, release information and practical guides.</p>
+      <div class="site-footer-links">
+        <a href="index.html#about">About</a>
+        <a href="https://wa.me/2349034211288" target="_blank" rel="noopener noreferrer">Contact</a>
+        <a href="https://wa.me/2349034211288" target="_blank" rel="noopener noreferrer">Request a Mod</a>
+        <a href="https://wa.me/2349034211288" target="_blank" rel="noopener noreferrer">Report</a>
+      </div>
+      <div class="site-footer-social">
+        <a href="https://chat.whatsapp.com/I4Wvi5vhWHYGNEfrlwgEMv" target="_blank" rel="noopener noreferrer">WhatsApp Community</a>
+        <a href="https://t.me/techiegamer10" target="_blank" rel="noopener noreferrer">Telegram Channel</a>
+      </div>
+    </section>
+    <section class="site-footer-sections" aria-labelledby="footerSectionsTitle">
+      <strong id="footerSectionsTitle">Useful Sections</strong>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a><a href="index.html#apps">Apps</a><a href="index.html#games">Games</a>
+        <a href="index.html#tutorials">Tutorials</a><a href="index.html#updates">Updates</a><a href="index.html#faq">FAQ</a>
+      </nav>
+    </section>
+    <small class="site-footer-copyright">© 2026 Techie Gamer Mods. All rights reserved.</small>
   </div>
 </footer>
-
-<!-- FLOATING WHATSAPP BUTTON -->
-<a href="https://wa.me/2349034211288" target="_blank" rel="noopener noreferrer" id="whatsapp-float" title="Chat with Techie Gamer on WhatsApp">
-  💬
-</a>
-
-<!-- PWA INSTALL PROMPT SCRIPT -->
-<script>
-  let deferredPrompt;
-  const installBtn = document.createElement('div');
-  installBtn.className = 'pwa-install-prompt';
-  installBtn.style.display = 'none';
-  installBtn.textContent = '📲 Install App';
-  document.body.appendChild(installBtn);
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    installBtn.style.display = 'block';
-  });
-
-  installBtn.addEventListener('click', () => {
-    installBtn.style.display = 'none';
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then((choice) => {
-      if (choice.outcome === 'accepted') {
-        console.log('User installed the app');
-      }
-      deferredPrompt = null;
-    });
-  });
-
-  window.addEventListener('appinstalled', () => {
-    installBtn.style.display = 'none';
-  });
-</script>
 
 <script src="js/site-config.js"></script>
 <script src="js/api.js?v=20261218-3"></script>
