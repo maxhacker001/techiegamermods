@@ -53,7 +53,7 @@
   };
 
   const showPage = (name) => {
-    ["homePage", "categoryPage", "blogPage", "faqPage"].forEach(id => {
+    ["homePage", "categoryPage", "blogPage", "faqPage", "aboutPage"].forEach(id => {
       const el = $(id);
       if (el) el.style.display = id === name ? "block" : "none";
     });
@@ -66,7 +66,9 @@
         ? "home"
         : (link.dataset.category ||
           (link.dataset.page === "updates" ? "updates" :
-          (link.classList.contains("blog") ? "blog" : "")));
+          (link.dataset.page === "faq" ? "faq" :
+          (link.dataset.page === "about" ? "about" :
+          (link.classList.contains("blog") ? "blog" : "")))));
       if (key === activeKey) link.classList.add("active");
     });
   };
@@ -122,7 +124,7 @@
     const terms = q.split(" ").filter(Boolean);
     return source
       .filter(app => {
-        const nameAndSlug = normalizeSearch([app.name, app.slug].join(" "));
+        const nameAndSlug = normalizeSearch([app.name, app.slug, app.publisher, app.genre, app.modTitle, app.description].join(" "));
         return terms.every(term => nameAndSlug.includes(term));
       })
       .sort((a, b) =>
@@ -400,7 +402,7 @@
     if (resultsHeader) resultsHeader.hidden = true;
 
     showPage("homePage");
-    setActiveNav(pageId === "blogPage" ? "blog" : "faq");
+    setActiveNav(pageId === "blogPage" ? "blog" : pageId === "aboutPage" ? "about" : "faq");
     dashboard.style.display = "block";
     dashboard.querySelectorAll(".tgm-featured-section, .tgm-catalog-section, .tgm-category-section")
       .forEach(section => {
@@ -582,6 +584,10 @@
           categoryRender(item.dataset.category);
         } else if (item.dataset.page === "updates") {
           renderUpdatesPage("blog");
+        } else if (item.dataset.page === "faq") {
+          renderStaticPage("faqPage");
+        } else if (item.dataset.page === "about") {
+          renderStaticPage("aboutPage");
         } else if (item.classList.contains("blog")) {
           renderStaticPage("blogPage");
         }
@@ -619,9 +625,11 @@
           event.preventDefault();
           return;
         }
-        event.preventDefault();
         const sectionId = item.dataset.homeSection;
-        if (sectionId) renderSectionPage(sectionId);
+        if (sectionId) {
+          event.preventDefault();
+          renderSectionPage(sectionId);
+        }
       });
     });
 
@@ -715,10 +723,14 @@
       renderStaticPage("blogPage");
     } else if (hash === "faq") {
       renderStaticPage("faqPage");
+    } else if (hash === "about") {
+      renderStaticPage("aboutPage");
     } else {
       state.category = "apps";
       state.genre = "";
-      state.query = "";
+      state.query = String(new URLSearchParams(window.location.search).get("q") || "").trim();
+      const topSearch = $("topSearchInput");
+      if (topSearch) topSearch.value = state.query;
       showPage("homePage");
       setActiveNav("home");
       homeRender();
