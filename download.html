@@ -259,61 +259,83 @@
       return [...new Set(domains)];
     };
 
-    const renderRelated = (items, currentId, sourceApp) => {
-      const grid = document.getElementById("recommendedGrid");
-      if (!grid) return;
-      grid.innerHTML = "";
+    const appKey = item => String(item.slug || item.id || "").trim();
+    const cleanName = item => String(item.name || "Release").replace(/\s+MOD(?: APK)?$/i, "").trim();
+    const tileImage = item => window.TGMApi?.imageForApp
+      ? window.TGMApi.imageForApp({ ...item, icon_url: item.icon_url || item.image || "" })
+      : (item.image || item.icon_url || "images/logo.png");
+    const categoryLabel = item => {
+      const category = String(item.category_slug || item.category || "").toLowerCase();
+      return category === "games" ? "Game" : (item.genre || "App");
+    };
+    const discoveryCard = item => {
+      const card = document.createElement("a");
+      card.className = "download-mini-card";
+      card.href = "app.html?id=" + encodeURIComponent(appKey(item));
+      const image = document.createElement("img");
+      image.src = tileImage(item);
+      image.alt = cleanName(item);
+      image.loading = "lazy";
+      image.onerror = () => { image.onerror = null; image.src = "images/logo.png"; };
+      const name = document.createElement("strong");
+      name.textContent = cleanName(item);
+      const meta = document.createElement("small");
+      const rating = Number(item.rating);
+      meta.textContent = categoryLabel(item) + (rating > 0 ? " · " + rating.toFixed(1) + " ★" : "");
+      card.append(image,name,meta);
+      return card;
+    };
+
+    const renderDiscovery = async (relatedItems, currentId, sourceApp) => {
+      let catalog = Array.isArray(window.apps) ? window.apps.slice() : [];
+      if (window.TGMApi) {
+        try {
+          const response = await window.TGMApi.listApps({ limit:100 }, { timeoutMs:5000 });
+          if (Array.isArray(response.apps) && response.apps.length) {
+            catalog = response.apps.map(window.TGMApi.normalizeListApp);
+          }
+        } catch (_) {}
+      }
+      const sortNewest = list => list.slice().sort((a,b) =>
+        String(b.updated || b.updated_at || "").localeCompare(String(a.updated || a.updated_at || ""))
+      );
+      const base = sortNewest(catalog.filter(item => appKey(item) && appKey(item) !== String(currentId)));
+      const topItems = base.filter(item => String(item.category || item.category_slug || "") !== "tutorials").slice(0,5);
+      const topIds = new Set(topItems.map(appKey));
+      const topGrid = document.getElementById("topRecommendedGrid");
+      topGrid.replaceChildren();
+      topItems.forEach(item => topGrid.appendChild(discoveryCard(item)));
+      document.getElementById("topRecommendedSection").hidden = topItems.length === 0;
+
+      const publisher = String((sourceApp || {}).publisher || "").trim().toLowerCase();
+      const devItems = base.filter(item =>
+        publisher &&
+        String(item.publisher || "").trim().toLowerCase() === publisher &&
+        !topIds.has(appKey(item))
+      ).slice(0,10);
+      const devIds = new Set(devItems.map(appKey));
+      const devGrid = document.getElementById("downloadMoreFromGrid");
+      devGrid.replaceChildren();
+      devItems.forEach(item => devGrid.appendChild(discoveryCard(item)));
+      document.getElementById("downloadMoreFromTitle").textContent = "More from " + (sourceApp?.publisher || "this developer");
+      document.getElementById("downloadMoreFromSection").hidden = devItems.length === 0;
 
       const sourceDomains = new Set(relatedDomains(sourceApp || {}));
-      const sourceCategory = String((sourceApp || {}).category_slug || (sourceApp || {}).category || "")
-        .trim().toLowerCase();
-
-      const list = (items || [])
-        .filter(item => (item.slug || item.id) !== currentId)
+      const sourceCategory = String((sourceApp || {}).category_slug || (sourceApp || {}).category || "").trim().toLowerCase();
+      const related = (relatedItems || [])
+        .filter(item => appKey(item) && appKey(item) !== String(currentId))
+        .filter(item => !topIds.has(appKey(item)) && !devIds.has(appKey(item)))
         .filter(item => {
-          const itemCategory = String(item.category_slug || item.category || "")
-            .trim().toLowerCase();
+          const itemCategory = String(item.category_slug || item.category || "").trim().toLowerCase();
           if (sourceCategory && itemCategory && itemCategory !== sourceCategory) return false;
           if (!sourceDomains.size) return false;
-          const itemDomains = relatedDomains(item);
-          return itemDomains.some(domain => sourceDomains.has(domain));
+          return relatedDomains(item).some(domain => sourceDomains.has(domain));
         })
-        .slice(0, 4);
-
-      list.forEach(rec => {
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const img = document.createElement("img");
-        img.src = window.TGMApi?.imageForApp
-          ? window.TGMApi.imageForApp({ ...rec, icon_url: rec.icon_url || rec.image || "" })
-          : (rec.image || "images/logo.png");
-        img.onerror = () => { img.src = "images/logo.png"; };
-        card.appendChild(img);
-
-        const title = document.createElement("h3");
-        title.textContent = rec.name || "Related app";
-        card.appendChild(title);
-
-        const p = document.createElement("p");
-        const version = rec.version && rec.version !== "—" ? rec.version : "Release";
-        const size = rec.size_bytes
-          ? window.TGMApi.formatBytes(rec.size_bytes)
-          : (rec.size && rec.size !== "—" ? rec.size : "");
-        p.textContent = version + (size ? " • " + size : "");
-        card.appendChild(p);
-
-        const a = document.createElement("a");
-        a.href = "app.html?id=" + encodeURIComponent(rec.slug || rec.id);
-        a.textContent = "View Mod";
-        card.appendChild(a);
-
-        grid.appendChild(card);
-      });
-
-      if (!list.length) {
-        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted);">No related apps yet.</p>';
-      }
+        .slice(0,10);
+      const relatedGrid = document.getElementById("recommendedGrid");
+      relatedGrid.replaceChildren();
+      related.forEach(item => relatedGrid.appendChild(discoveryCard(item)));
+      document.getElementById("maybeYouLikeSection").hidden = related.length === 0;
     };
 
     // Live release path: published Worker/R2 files get real internal download buttons.
@@ -327,46 +349,63 @@
           const assets = live.assets || [];
           const tutorials = live.tutorials || [];
 
-          document.title = (app.name || "Download") + " | Techie Gamer Mods";
+          const displayAppName = String(app.name || "App").replace(/\s+MOD(?: APK)?$/i, "").trim();
+          const latestVersion = versions[0]?.version_name || "";
+          const modLabel = versions[0]?.mod_info || "MOD APK";
+          document.title = "Download " + displayAppName + (latestVersion ? " v" + latestVersion : "") + " MOD APK | Techie Gamer Mods";
           document.getElementById("appIconDownload").src = window.TGMApi.imageForApp(app);
+          document.getElementById("appIconDownload").alt = displayAppName;
           document.getElementById("downloadTitle").textContent =
-            "Download: " + app.name + (versions[0] ? " v" + versions[0].version_name : "");
-          document.getElementById("downloadDate").textContent =
-            app.updated_at || "Release date unavailable";
-          document.getElementById("redBannerText").textContent =
-            app.name + " - Available Releases";
-          document.getElementById("notesAppName").textContent = app.name;
+            "Download: " + displayAppName + (latestVersion ? " v" + latestVersion : "") + " MOD APK" + (modLabel ? " (" + modLabel + ")" : "");
+          const updatedDate = app.updated_at ? new Date(app.updated_at) : null;
+          const dateLabel = updatedDate && !Number.isNaN(updatedDate.getTime())
+            ? updatedDate.toLocaleDateString(undefined, { year:"numeric", month:"long", day:"numeric" })
+            : "Release date unavailable";
+          document.getElementById("downloadDate").textContent = dateLabel;
+          const developerLink = document.getElementById("downloadDeveloper");
+          developerLink.textContent = app.publisher || "Developer not listed";
+          developerLink.href = app.publisher ? "index.html?q=" + encodeURIComponent(app.publisher) : "#";
+          const categoryLink = document.getElementById("downloadCategoryLink");
+          categoryLink.textContent = app.category_name || (app.category_slug === "games" ? "Games" : "Apps");
+          categoryLink.href = app.category_slug === "games" ? "index.html#games" : (app.category_slug === "tutorials" ? "index.html#tutorials" : "index.html#apps");
+          const appPageLink = document.getElementById("downloadAppLink");
+          appPageLink.textContent = displayAppName;
+          appPageLink.href = "app.html?id=" + encodeURIComponent(app.slug || app.id);
+          document.getElementById("redBannerText").textContent = "Available Releases";
+          document.getElementById("notesAppName").textContent = displayAppName;
+          const canonical = document.querySelector('link[rel="canonical"]') || document.head.appendChild(Object.assign(document.createElement("link"), { rel:"canonical" }));
+          canonical.href = window.location.href;
 
           const modVersions = document.getElementById("modVersions");
           modVersions.innerHTML = "";
 
-          versions.forEach(version => {
+          versions.forEach((version, versionIndex) => {
             const versionFiles = files.filter(file => file.version_id === version.id);
-            const box = document.createElement("div");
+            const box = document.createElement("details");
             box.className = "download-box";
+            box.open = versionIndex === 0;
 
-            const heading = document.createElement("p");
-            heading.style.margin = "0 0 10px";
-            heading.style.color = "var(--accent)";
-            heading.style.fontWeight = "800";
+            const heading = document.createElement("summary");
+            heading.className = "download-version-summary";
             heading.textContent = "v" + version.version_name +
               (version.mod_info ? " — " + version.mod_info : "");
             box.appendChild(heading);
 
             const metadata = document.createElement("div");
+            metadata.className = "download-version-metadata";
             metadata.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0 14px;";
             const metaItems = [
-              ["Architecture", version.architecture || "Not specified"],
-              ["Minimum SDK", version.min_sdk || "Not specified"],
-              ["Target SDK", version.target_sdk || "Not specified"]
-            ];
+              ["Architecture", version.architecture],
+              ["Minimum SDK", version.min_sdk],
+              ["Target SDK", version.target_sdk]
+            ].filter(([, value]) => String(value || "").trim());
             metaItems.forEach(([label, value]) => {
               const item = document.createElement("div");
               item.style.cssText = "padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-muted);";
               item.textContent = label + ": " + value;
               metadata.appendChild(item);
             });
-            box.appendChild(metadata);
+            if (metaItems.length) box.appendChild(metadata);
 
             const apkFiles = versionFiles.filter(
               file => String(file.file_type || "").toLowerCase() === "apk"
@@ -383,7 +422,8 @@
               const file = apkFiles[0];
               const button = document.createElement("button");
               button.className = "download-btn";
-              button.textContent = "⬇ DOWNLOAD MOD APK";
+              const fileSizeLabel = window.TGMApi.formatBytes(file.bytes);
+              button.textContent = "DOWNLOAD APK · " + (version.mod_info || "MOD APK") + " · " + fileSizeLabel;
               button.addEventListener("click", () => {
                 window.location.href =
                   window.TGMApi.base + "/download/" + encodeURIComponent(file.id);
@@ -391,9 +431,7 @@
               box.appendChild(button);
 
               const info = document.createElement("p");
-              info.textContent =
-                String(file.original_name || "Download") + " • " +
-                window.TGMApi.formatBytes(file.bytes);
+              info.textContent = String(file.original_name || "APK file");
               if (file.sha256) info.title = "SHA-256: " + file.sha256;
               box.appendChild(info);
             }
@@ -448,22 +486,18 @@
           }
 
           const originalVersions = document.getElementById("originalVersions");
-          originalVersions.innerHTML = "";
+          originalVersions.replaceChildren();
           if (app.play_store_url) {
-            const box = document.createElement("div");
-            box.className = "download-box original";
-            const button = document.createElement("button");
-            button.className = "download-btn";
-            button.textContent = "↗ OPEN OFFICIAL STORE";
-            button.addEventListener("click", () =>
-              window.open(app.play_store_url, "_blank", "noopener")
-            );
-            box.appendChild(button);
-
-            const info = document.createElement("p");
-            info.textContent = "Official Google Play listing";
-            box.appendChild(info);
-            originalVersions.appendChild(box);
+            const link = document.createElement("a");
+            link.className = "download-store-link";
+            link.href = app.play_store_url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Original file on Google Play · Open official listing";
+            originalVersions.appendChild(link);
+            originalVersions.style.display = "";
+          } else {
+            originalVersions.style.display = "none";
           }
 
           const tutorialLink = tutorials.find(t => t.video_url);
@@ -476,7 +510,7 @@
             mod_info: versions[0]?.mod_info || "",
             description_html: app.description_html || ""
           });
-          renderRelated(live.related_apps || [], app.slug || app.id, app);
+          await renderDiscovery(live.related_apps || [], app.slug || app.id, app);
           focusReleaseOptions();
           
           if (tutorialLink) {
@@ -630,7 +664,7 @@
       })
       .filter(Boolean)
       .slice(0, 4);
-    renderRelated(relatedLegacy, appId, app);
+    await renderDiscovery(relatedLegacy, appId, app);
     focusReleaseOptions();
   });
 </script>
