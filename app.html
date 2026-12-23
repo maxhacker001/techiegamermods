@@ -902,7 +902,8 @@ n>
       ? app.name + " — Modding Tutorial"
       : cleanAppName + (app.version && app.version !== "—" ? " v" + app.version : "");
     document.getElementById("heroVersion").textContent = isTutorial ? "Online" : (app.version || "—");
-    document.getElementById("heroSize").textContent = isTutorial ? "Video" : (app.size || "—");
+    const cleanSizeLabel = String(app.size || "—").replace(/(\d+)\.00(?=\s*(?:B|KB|MB|GB|TB)\b)/gi, "$1");
+    document.getElementById("heroSize").textContent = isTutorial ? "Video" : cleanSizeLabel;
     const updatedValue = app.updated ? new Date(app.updated) : null;
     document.getElementById("detailUpdatedDate").textContent = updatedValue && !Number.isNaN(updatedValue.getTime())
       ? updatedValue.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
@@ -923,7 +924,7 @@ n>
     const hasPackageValue = Boolean(packageValue && !/^not specified$/i.test(packageValue));
     document.getElementById("appPackageName").textContent = hasPackageValue ? packageValue : "Not supplied";
     document.getElementById("appPackageFact").hidden = !hasPackageValue;
-    document.getElementById("appSizeTable").textContent = isTutorial ? "Watch online" : (app.size || "—");
+    document.getElementById("appSizeTable").textContent = isTutorial ? "Watch online" : cleanSizeLabel;
     document.getElementById("appVersionTable").textContent = isTutorial ? (app.version && app.version !== "—" ? app.version : "Online") : app.version;
     const heroSummary = String(app.description || "")
       .replace(/<[^>]*>/g, " ")
