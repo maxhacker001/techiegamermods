@@ -271,7 +271,9 @@ n>
       document.getElementById("modTitle").textContent = title;
       document.getElementById("appNameTable").textContent = "—";
       document.getElementById("appPublisher").textContent = "—";
-      document.getElementById("appGenre").textContent = "—";
+      document.getElementById("appDeveloperStat").textContent = "—";
+      document.getElementById("appPackageFact").hidden = true;
+      document.getElementById("appGenreLink").textContent = "—";
       document.getElementById("appSizeTable").textContent = "—";
       document.getElementById("appVersionTable").textContent = "—";
       document.getElementById("modInfo").textContent = "—";
@@ -377,6 +379,7 @@ n>
                 id: liveApp.slug || liveApp.id || appId,
                 name: liveApp.name || legacy.name || appId,
                 category: liveApp.category_slug || legacy.category || "apps",
+                packageName: liveApp.package_name || legacy.packageName || "",
                 version: liveApp.latest_version || legacy.version || "—",
                 size: liveApp.latest_size_bytes
                   ? window.TGMApi.formatBytes(liveApp.latest_size_bytes)
@@ -590,6 +593,7 @@ n>
             id: liveApp.slug || liveApp.id || appId,
             name: liveApp.name || legacy.name,
             category: liveApp.category_slug || legacy.category,
+            packageName: liveApp.package_name || legacy.packageName || "",
             version: latest?.version_name || legacy.version || "—",
             size: latestFile
               ? window.TGMApi.formatBytes(latestFile.bytes)
@@ -629,10 +633,13 @@ n>
     const breadcrumbCategory = document.getElementById("appBreadcrumbCategory");
     const categoryLabel = isTutorial ? "Tutorials" : (app.category === "games" ? "Games" : "Apps");
     const appBreadcrumbGenre = document.getElementById("appBreadcrumbGenre");
+    const cleanAppName = String(app.name || "").replace(/\s+MOD(?: APK)?$/i, "").trim() || "App";
+    const categoryHref = isTutorial ? "index.html#tutorials" : (app.category === "games" ? "index.html#games" : "index.html#apps");
     appBreadcrumbGenre.textContent = app.genre || (isTutorial ? "Video guide" : (app.category === "games" ? "Games" : "Apps"));
+    appBreadcrumbGenre.href = "index.html#browse/" + encodeURIComponent(app.category || "apps") + "/" + encodeURIComponent(app.genre || "");
     document.getElementById("appDetailKicker").textContent = isTutorial
       ? "VIDEO GUIDE"
-      : (/\bmod\b/i.test(app.name) ? app.name : `${app.name} MOD`);
+      : "MOD: " + (app.modTitle || "Release details");
     breadcrumbCategory.textContent = categoryLabel;
     breadcrumbCategory.href = isTutorial ? "index.html#tutorials" : (app.category === "games" ? "index.html#games" : "index.html#apps");
     const primaryActions = document.getElementById("appPrimaryActions");
@@ -725,8 +732,10 @@ n>
       document.getElementById("reviewCount").textContent =
         Number(payload.review_count || 0) === 1 ? "1 review" : `${Number(payload.review_count || 0).toLocaleString()} reviews`;
       document.getElementById("detailRatingCount").textContent = Number(payload.review_count || 0) === 1 ? "1 review" : `${Number(payload.review_count || 0).toLocaleString()} reviews`;
-      document.getElementById("reviewDownloadCount").textContent = Number(payload.download_count || 0).toLocaleString();
-      document.getElementById("detailDownloadCount").textContent = Number(payload.download_count || 0).toLocaleString();
+      const downloadCount = Number(payload.download_count || 0);
+      document.getElementById("reviewDownloadCount").textContent = downloadCount.toLocaleString();
+      document.getElementById("reviewDownloadCountWrap").hidden = downloadCount < 1;
+      document.getElementById("detailDownloadCount").textContent = downloadCount.toLocaleString();
       reviewList.replaceChildren();
       const reviews = Array.isArray(payload.reviews) ? payload.reviews : [];
       if (!reviews.length) {
@@ -777,6 +786,7 @@ n>
       document.getElementById("reviewAverage").textContent = "—";
       document.getElementById("reviewCount").textContent = "Not available";
       document.getElementById("reviewDownloadCount").textContent = "—";
+      document.getElementById("reviewDownloadCountWrap").hidden = true;
       document.getElementById("detailRatingScore").textContent = "—";
       document.getElementById("detailRatingCount").textContent = "Not available";
       document.getElementById("detailDownloadCount").textContent = "—";
@@ -785,6 +795,7 @@ n>
         document.getElementById("reviewAverage").textContent = "—";
         document.getElementById("reviewCount").textContent = "Reviews unavailable";
         document.getElementById("reviewDownloadCount").textContent = "—";
+        document.getElementById("reviewDownloadCountWrap").hidden = true;
         document.getElementById("detailRatingScore").textContent = "—";
         document.getElementById("detailRatingCount").textContent = "Reviews unavailable";
         document.getElementById("detailDownloadCount").textContent = "—";
@@ -855,7 +866,7 @@ n>
 
     document.title = isTutorial
       ? app.name + " | Techie Gamer Mods"
-      : app.name + " v" + app.version + " | Techie Gamer Mods";
+      : cleanAppName + (app.version && app.version !== "—" ? " v" + app.version : "") + " MOD APK | Techie Gamer Mods";
 
     let descriptionMeta = document.querySelector('meta[name="description"]');
     if (!descriptionMeta) {
@@ -881,7 +892,7 @@ n>
     // Title
     document.getElementById("modTitle").textContent = isTutorial
       ? app.name + " — Modding Tutorial"
-      : app.name + " v" + app.version + " MOD APK (" + (app.modTitle || "Premium Unlocked") + ")";
+      : cleanAppName + (app.version && app.version !== "—" ? " v" + app.version : "");
     document.getElementById("heroVersion").textContent = isTutorial ? "Online" : (app.version || "—");
     document.getElementById("heroSize").textContent = isTutorial ? "Video" : (app.size || "—");
     const updatedValue = app.updated ? new Date(app.updated) : null;
@@ -891,13 +902,27 @@ n>
 
     // Table
     document.getElementById("appNameTable").textContent = app.name;
-    document.getElementById("appPublisher").textContent = isTutorial ? (app.publisher || "TECHIE GAMER MODS") : (app.publisher || "TECHIE GAMER MODS");
-    document.getElementById("appGenre").textContent = isTutorial ? (app.genre || "Modding Tutorial") : (app.genre || "Tools");
+    const developerName = app.publisher || "TECHIE GAMER MODS";
+    const developerSearchHref = "index.html?q=" + encodeURIComponent(developerName);
+    document.getElementById("appPublisher").textContent = developerName;
+    document.getElementById("appPublisher").href = developerSearchHref;
+    document.getElementById("appDeveloperStat").textContent = developerName;
+    document.getElementById("appDeveloperStat").href = developerSearchHref;
+    const genreValue = isTutorial ? (app.genre || "Modding Tutorial") : (app.genre || "Tools");
+    document.getElementById("appGenreLink").textContent = genreValue;
+    document.getElementById("appGenreLink").href = "index.html#browse/" + encodeURIComponent(app.category || "apps") + "/" + encodeURIComponent(genreValue);
+    document.getElementById("appPackageName").textContent = app.packageName || "Not supplied";
+    document.getElementById("appPackageFact").hidden = !app.packageName;
     document.getElementById("appSizeTable").textContent = isTutorial ? "Watch online" : (app.size || "—");
     document.getElementById("appVersionTable").textContent = isTutorial ? (app.version && app.version !== "—" ? app.version : "Online") : app.version;
+    const heroSummary = String(app.description || "")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
     document.getElementById("modInfo").textContent = isTutorial
       ? (tutorialInfoLines[0] || "Step-by-step video guide")
-      : (app.modTitle || "Premium Unlocked");
+      : (heroSummary.slice(0, 155) || "Open the listing for release details and compatibility information.");
 
     const extraRows = [
       ["androidMinRow", "appAndroidMin", isTutorial ? "" : app.androidMin],
@@ -918,11 +943,10 @@ n>
 
     document.getElementById("contentTypeMeta").textContent = isTutorial ? "VIDEO GUIDE" : "MOD APK";
     document.getElementById("labelName").textContent = isTutorial ? "Video title" : "App name";
-    document.getElementById("labelPublisher").textContent = isTutorial ? "Creator" : "Publisher";
+    document.getElementById("labelPublisher").textContent = isTutorial ? "Creator" : "Developer";
     document.getElementById("labelGenre").textContent = isTutorial ? "Topic" : "Genre";
     document.getElementById("labelSize").textContent = isTutorial ? "Duration" : "Size";
     document.getElementById("labelVersion").textContent = isTutorial ? "Published" : "Version";
-    document.getElementById("labelPrimaryInfo").textContent = isTutorial ? "Guide overview" : "MOD info";
     document.getElementById("featureSectionLabel").textContent = isTutorial ? "Guide overview" : "MOD info";
     document.getElementById("playStoreRow").style.display = isTutorial ? "none" : "flex";
     document.getElementById("screenshotsSection").style.display = isTutorial ? "none" : "block";
@@ -983,6 +1007,22 @@ n>
       document.getElementById("descriptionSection").appendChild(tutorialBody);
     }
 
+    const descriptionSection = document.getElementById("descriptionSection");
+    const descriptionToggle = document.getElementById("descriptionToggle");
+    if (descriptionSection && descriptionToggle) {
+      requestAnimationFrame(() => {
+        const shouldCollapse = descriptionSection.scrollHeight > 300;
+        descriptionSection.classList.toggle("is-collapsed", shouldCollapse);
+        descriptionToggle.hidden = !shouldCollapse;
+      });
+      descriptionToggle.addEventListener("click", () => {
+        const expanded = descriptionToggle.getAttribute("aria-expanded") === "true";
+        descriptionToggle.setAttribute("aria-expanded", String(!expanded));
+        descriptionSection.classList.toggle("is-collapsed", expanded);
+        descriptionToggle.textContent = expanded ? "Read more" : "Read less";
+      });
+    }
+
     // VIDEO INFO / MOD INFO bullet list
     const modFeaturesList = document.getElementById("modFeaturesList");
     modFeaturesList.innerHTML = "";
@@ -990,9 +1030,17 @@ n>
     const featureSource = isTutorial
       ? (tutorialPoints.length ? tutorialPoints : (app.features || []))
       : app.features;
-    const featuresToShow = featureSource.length
+    const rawFeatures = featureSource.length
       ? featureSource
       : (isTutorial ? ["Complete step-by-step video guide"] : ["Release information"]);
+    const seenFeatureKeys = new Set();
+    const featuresToShow = rawFeatures.filter(feature => {
+      const value = String(feature || "").trim();
+      const key = value.toLowerCase().replace(/\s+/g, " ");
+      if (!key || seenFeatureKeys.has(key)) return false;
+      seenFeatureKeys.add(key);
+      return true;
+    });
     featuresToShow.forEach(feature => {
       const li = document.createElement('li');
       li.textContent = feature;
@@ -1003,7 +1051,10 @@ n>
     const screenshotsGrid = document.getElementById("screenshotsGrid");
     const currentScreenshots = app.screenshots || [];
     const heroArtwork = document.getElementById("appHeroArtwork");
-    heroArtwork.src = currentScreenshots[0] || app.image || "images/logo.png";
+    const screenshotSource = value => typeof value === "string"
+      ? value
+      : (value && (value.media_url || value.url || value.src)) || "";
+    heroArtwork.src = screenshotSource(currentScreenshots[0]) || app.image || "images/logo.png";
     heroArtwork.onerror = () => {
       heroArtwork.onerror = null;
       heroArtwork.src = app.image || "images/techie-gamer-icon.webp?v=20261005-logo2";
@@ -1012,8 +1063,8 @@ n>
     if (currentScreenshots.length > 0) {
       currentScreenshots.forEach((src, index) => {
         const img = document.createElement('img');
-        img.src = src;
-        img.alt = "Screenshot";
+        img.src = screenshotSource(src);
+        img.alt = (typeof src === "object" && src && src.alt_text) || (cleanAppName + " screenshot " + (index + 1));
         img.style.width = '100%';
         img.style.height = 'auto';
         img.style.borderRadius = '10px';
@@ -1027,6 +1078,7 @@ n>
     const viewAllScreenshots = document.getElementById("viewAllScreenshots");
     if (viewAllScreenshots) {
       viewAllScreenshots.disabled = currentScreenshots.length === 0;
+      viewAllScreenshots.textContent = "View all (" + currentScreenshots.length + ")";
       viewAllScreenshots.addEventListener("click", () => {
         if (!currentScreenshots.length) return;
         document.getElementById("screenshotsGrid").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1071,9 +1123,8 @@ n>
 
     // Verification state: never claim a package is clean or signed unless the V2 verifier has actually checked it.
     const trustBox = document.getElementById("trustBox");
-    trustBox.innerHTML = isTutorial
-      ? "<span>Video guide</span><span>Creator details</span>"
-      : "<span>Release details</span><span>Modified package</span><span>Review the file before installing</span>";
+    trustBox.hidden = true;
+    trustBox.replaceChildren();
 
     // Related apps are managed from the Admin CMS. Legacy records fall back
     // to same-category/same-genre recommendations until relations are set.
