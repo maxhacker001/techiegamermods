@@ -509,7 +509,6 @@
           const tutorialLink = tutorials.find(t => t.video_url);
           window.__TGM_RELATED_GENRE = String(app.genre || "").trim().toLowerCase();
           window.__TGM_RELATED_CATEGORY = String(app.category_slug || "").trim().toLowerCase();
-          window.__TGM_RELATED_CATEGORY = String(app.category_slug || "").trim().toLowerCase();
           window.__TGM_RELATED_DOMAINS = relatedDomains({
             name: app.name,
             genre: app.genre,
@@ -519,19 +518,20 @@
           await renderDiscovery(live.related_apps || [], app.slug || app.id, app);
           focusReleaseOptions();
           
-          if (tutorialLink) {
-            const social = document.querySelector(".social-section");
-            if (social && !social.querySelector(".live-tutorial-link")) {
-              const a = document.createElement("a");
-              a.className = "live-tutorial-link";
-              a.href = tutorialLink.video_url;
-              a.target = "_blank";
-              a.rel = "noopener";
-              a.textContent = "📺 Tutorial";
-              a.style.color = "var(--accent)";
-              a.style.display = "inline-block";
-              a.style.marginTop = "10px";
-              social.appendChild(a);
+          if (tutorialLink && isUsableUrl(tutorialLink.video_url)) {
+            const notes = document.querySelector(".download-notes");
+            if (notes && !notes.querySelector(".live-tutorial-link")) {
+              const tutorial = document.createElement("a");
+              tutorial.className = "live-tutorial-link";
+              tutorial.href = tutorialLink.video_url;
+              tutorial.target = "_blank";
+              tutorial.rel = "noopener noreferrer";
+              tutorial.textContent = "Watch the installation tutorial";
+              tutorial.style.display = "inline-flex";
+              tutorial.style.marginTop = "12px";
+              tutorial.style.color = "var(--accent-strong)";
+              tutorial.style.fontWeight = "700";
+              notes.appendChild(tutorial);
             }
           }
           return;
