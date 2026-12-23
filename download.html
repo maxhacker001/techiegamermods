@@ -401,7 +401,10 @@
               ["Architecture", version.architecture],
               ["Minimum SDK", version.min_sdk],
               ["Target SDK", version.target_sdk]
-            ].filter(([, value]) => String(value || "").trim());
+            ].filter(([, value]) => {
+              const text = String(value || "").trim();
+              return text && !/^(?:not specified|n\/a|—)$/i.test(text);
+            });
             metaItems.forEach(([label, value]) => {
               const item = document.createElement("div");
               item.style.cssText = "padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-muted);";
@@ -590,7 +593,8 @@
       box.className = "download-box";
       const button = document.createElement("button");
       button.className = "download-btn";
-      button.textContent = "DOWNLOAD APK · " + (app.modTitle || "MOD APK") + " · " + (app.size || "Size unavailable");
+      const legacySize = String(app.size || "Size unavailable").replace(/(\d+)\.00(?=\s*(?:B|KB|MB|GB|TB)\b)/gi, "$1");
+      button.textContent = "DOWNLOAD APK · " + (app.modTitle || "MOD APK") + " · " + legacySize;
       button.addEventListener("click", () => { window.location.href = app.download_apk; });
       box.appendChild(button);
 
