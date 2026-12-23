@@ -8,8 +8,8 @@
   <meta name="robots" content="index,follow">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0b1015">
-  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261222-1">
-  <link rel="stylesheet" href="css/tgm-features.css?v=20261222-1">
+  <link rel="stylesheet" href="css/techie-gamer-ui.css?v=20261223-1">
+  <link rel="stylesheet" href="css/tgm-features.css?v=20261223-1">
   <link rel="icon" type="image/webp" href="images/techie-gamer-icon.webp?v=20261005-logo2">
 </head>
 
@@ -37,13 +37,24 @@
 <!-- OVERLAY -->
 <div id="overlay"></div>
 
-<header>
-  <div class="nav">
-    <div class="logo">
+<header class="tgm-shared-header">
+  <div class="tgm-shared-header-inner">
+    <a class="tgm-shared-brand" href="index.html" aria-label="Techie Gamer Mods home">
       <img src="images/techie-gamer-mascot.svg?v=20261222-1" alt="">
       <span>TECHIE GAMER MODS</span>
-    </div>
-    <a class="app-header-search" href="index.html#topSearchInput" aria-label="Search apps and games"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></a>
+    </a>
+    <form class="tgm-shared-search" action="index.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Search apps &amp; games..." aria-label="Search apps and games">
+      <button type="submit" aria-label="Search">⌕</button>
+    </form>
+    <nav class="tgm-shared-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#apps">Apps</a>
+      <a href="index.html#games">Games</a>
+      <a href="index.html#tutorials">Tutorials</a>
+      <a href="index.html#updates">Updates</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
   </div>
 </header>
 
@@ -51,7 +62,7 @@
   <section class="app-detail-hero" id="appHero" aria-labelledby="modTitle">
     <div class="app-hero-art" aria-hidden="true"><img id="appHeroArtwork" src="images/logo.png" alt=""></div>
     <nav class="app-breadcrumb" aria-label="Breadcrumb">
-      <a href="index.html">Home</a><span aria-hidden="true">›</span><a href="index.html#apps" id="appBreadcrumbCategory">Apps</a><span aria-hidden="true">›</span><span id="appBreadcrumbGenre">Loading...</span>
+      <a href="index.html">Home</a><span aria-hidden="true">›</span><a href="index.html#apps" id="appBreadcrumbCategory">Apps</a><span aria-hidden="true">›</span><a href="#" id="appBreadcrumbGenre">Loading...</a>
     </nav>
     <p class="app-detail-kicker" id="appDetailKicker">Loading...</p>
     <div class="app-detail-copy">
@@ -60,10 +71,10 @@
         <div class="app-detail-title-wrap">
           <span class="app-type-badge" id="contentTypeMeta">MOD</span>
           <h1 id="modTitle">Loading...</h1>
-          <p class="app-publisher-line"><span id="labelPublisher" class="sr-only">Publisher</span><span id="appPublisher">Loading...</span></p>
+          <p class="app-publisher-line"><span id="labelPublisher" class="sr-only">Developer</span><a id="appPublisher" href="index.html#apps">Loading...</a></p>
         </div>
       </div>
-      <p class="app-mod-summary"><span id="labelPrimaryInfo">MOD info</span><span id="modInfo">Loading...</span></p>
+      <p class="app-mod-summary"><span id="modInfo">Loading...</span></p>
     </div>
     <div class="app-headline-facts" aria-label="Release overview">
       <div class="app-headline-stat"><strong id="heroVersion">—</strong><span>Version</span></div>
@@ -84,17 +95,22 @@
       <button type="button" id="notifyMeButton" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>Notify me</button>
       <a id="requestUpdateLink" href="https://wa.me/2349034211288" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8m0-4v4h4m-4 5a8 8 0 0 0 14 5l2-2m0 4v-4h-4"/></svg>Request update</a>
     </div>
+
+  <section class="app-recommendations app-picks-section" id="recommendedForYouSection" aria-labelledby="recommendedForYouTitle">
+    <div class="app-section-heading"><div class="app-section-titleline"><span class="app-rec-star" aria-hidden="true">★</span><div><h2 id="recommendedForYouTitle">Recommended for you</h2><p>Useful releases picked from the catalogue.</p></div></div><a class="app-section-more" href="index.html#apps">More</a></div>
+    <div class="app-picks-grid" id="recommendedForYouGrid"></div>
+  </sectio
     <p class="app-action-status" id="appActionStatus" role="status" aria-live="polite"></p>
   </div>
 
   <section class="app-facts-section" aria-label="Release details">
     <div class="app-detail-fact"><span class="info-label" id="labelVersion">Version</span><strong class="info-value" id="appVersionTable">Loading...</strong><small>Latest release</small></div>
-    <div class="app-detail-fact"><span class="info-label" id="labelSize">Size</span><strong class="info-value" id="appSizeTable">Loading...</strong><small>Download size</small></div>
-    <div class="app-detail-fact"><span class="info-label" id="labelGenre">Genre</span><strong class="info-value" id="appGenre">Loading...</strong><small>Category</small></div>
-    <div class="app-detail-fact"><span class="info-label">Downloads</span><strong class="info-value" id="detailDownloadCount">—</strong><small>Recorded on this site</small></div>
+    <div class="app-detail-fact"><span class="info-label" id="labelSize">Size</span><strong class="info-value" id="appSizeTable">Loading...</strong><small>Total</small></div>
+    <div class="app-detail-fact"><span class="info-label" id="labelGenre">Genre</span><strong class="info-value"><a href="#" id="appGenreLink">Loading...</a></strong><small>Category</small></div>
+    <div class="app-detail-fact"><span class="info-label">Developer</span><strong class="info-value"><a href="#" id="appDeveloperStat">—</a></strong><small>Publisher</small></div>
+    <div class="app-detail-fact" id="appPackageFact"><span class="info-label">Package</span><strong class="info-value" id="appPackageName">—</strong><small>App identity</small></div>
     <div class="app-detail-fact"><span class="info-label">Updated</span><strong class="info-value" id="detailUpdatedDate">—</strong><small>Last updated</small></div>
-    <div class="app-detail-fact"><span class="info-label">Platform</span><strong class="info-value">Android</strong><small>APK release</small></div>
-  </section>
+  </section>n>
 
   <section class="screenshots-section app-content-section app-gallery-section" id="screenshotsSection" aria-labelledby="screenshotsTitle">
     <div class="app-section-heading"><div class="app-section-titleline"><span class="app-gallery-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><h2 id="screenshotsTitle">Screenshots</h2></div><button class="app-section-more" id="viewAllScreenshots" type="button">View all <span aria-hidden="true">›</span></button></div>
@@ -104,19 +120,22 @@
   <div class="warning-box" id="warningBox" hidden></div>
   <div class="warning-box" id="guideBox"><strong>Video guide</strong><br>Follow the video below for the complete walkthrough.</div>
 
-  <section class="app-recommendations app-picks-section" id="recommendedForYouSection" aria-labelledby="recommendedForYouTitle">
-    <div class="app-section-heading"><div class="app-section-titleline"><span class="app-rec-star" aria-hidden="true">★</span><div><h2 id="recommendedForYouTitle">Recommended for you</h2><p>Hand-picked apps &amp; games from Techie Gamer Mods</p></div></div><a class="app-section-more" href="index.html#apps">View all <span aria-hidden="true">›</span></a></div>
-    <div class="app-picks-grid" id="recommendedForYouGrid"></div>
+n>
+
+  <section class="app-recommendations app-related-section" id="moreFromDeveloperSection" aria-labelledby="moreFromDeveloperTitle" hidden>
+    <div class="app-section-heading"><div class="app-section-titleline"><h2 id="moreFromDeveloperTitle">More from this developer</h2></div><a class="app-section-more" href="index.html#apps">More</a></div>
+    <div class="grid" id="moreFromDeveloperGrid"></div>
   </section>
 
-  <section class="app-recommendations app-related-section" aria-labelledby="recommendedTitle">
-    <div class="app-section-heading"><div class="app-section-titleline"><span class="app-related-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg></span><h2 id="recommendedTitle">Related apps</h2></div><a class="app-section-more" href="index.html#apps" id="browseRelatedLink">Browse apps <span aria-hidden="true">›</span></a></div>
+  <section class="app-recommendations app-related-section app-similar-section" id="similarAppsSection" aria-labelledby="recommendedTitle">
+    <div class="app-section-heading"><div class="app-section-titleline"><h2 id="recommendedTitle">Similar apps</h2></div><a class="app-section-more" href="index.html#apps" id="browseRelatedLink">More</a></div>
     <div class="grid" id="recommendedGrid"></div>
-  </section>
+  </section>n>
 
   <section class="app-content-section app-about-section" aria-labelledby="aboutAppTitle">
     <div class="app-section-heading"><div><span class="app-section-kicker">Release information</span><h2 id="aboutAppTitle">About this app</h2></div></div>
     <div class="description-section" id="descriptionSection"><p id="appDescription">Loading...</p></div>
+    <button class="app-description-toggle" id="descriptionToggle" type="button" aria-expanded="false" hidden>Read more</button>
     <div class="mod-info-table">
       <div class="mod-info-header"><h3 id="featureSectionLabel">MOD info</h3></div>
       <div class="mod-info-content"><ul id="modFeaturesList"></ul></div>
@@ -132,12 +151,35 @@
     </div>
   </section>
 
+  <section class="app-content-section app-help-section" id="appHelp" aria-labelledby="appHelpTitle">
+    <div class="app-section-heading"><div><span class="app-section-kicker">Support</span><h2 id="appHelpTitle">Help &amp; FAQ</h2></div><a class="app-section-more" href="https://wa.me/2349034211288" target="_blank" rel="noopener noreferrer">Request help</a></div>
+    <div class="app-faq-list">
+      <details><summary>Which Android version do I need?</summary><p>Check the Android requirement shown in the technical details above. If no minimum version is listed, compatibility has not been supplied for this release.</p></details>
+      <details><summary>Why is a download not available?</summary><p>A download appears only when a release file has been published for this app and version. An archived catalogue entry does not automatically include a working APK.</p></details>
+      <details><summary>How do I install an APK?</summary><p>Open the downloaded APK with Android's package installer. Review the app name and package identity before confirming installation.</p></details>
+      <details><summary>Why does Android say “App not installed”?</summary><p>A conflicting package signature, an incompatible Android version, or an unsupported device architecture can prevent installation. Check the release requirements before trying another version.</p></details>
+      <details><summary>Does this release require root?</summary><p>Use the release notes and MOD information above. Root requirements are not assumed when they have not been provided by the listing.</p></details>
+      <details><summary>Can I update without losing my data?</summary><p>That depends on the package signature and app build. Back up important app data before replacing an installed version.</p></details>
+    </div>
+  </section>
+
+  <section class="app-content-section app-data-safety" id="appDataSafety" aria-labelledby="appDataSafetyTitle">
+    <div class="app-section-heading"><div><span class="app-section-kicker">Privacy information</span><h2 id="appDataSafetyTitle">Data safety</h2></div></div>
+    <ul>
+      <li><strong>Developer privacy policy:</strong> Check the official store listing or developer website where available.</li>
+      <li><strong>Data handling:</strong> App-specific data collection details have not been supplied in this listing.</li>
+      <li><strong>Permissions:</strong> Review Android's permission prompts and the app's settings after installation.</li>
+      <li><strong>Account and deletion:</strong> Contact the developer for account or data-deletion requests.</li>
+    </ul>
+  </section>
+
   <section class="app-review-section" id="appReviews" aria-labelledby="appReviewsTitle">
     <div class="app-review-heading">
       <div>
         <h2 id="appReviewsTitle">Ratings &amp; comments</h2>
         <p>Rate this release and share your experience.</p>
-        <span class="app-download-count"><span aria-hidden="true">↓</span> <strong id="reviewDownloadCount">—</strong> recorded downloads</span>
+        <span class="app-download-count" id="reviewDownloadCountWrap" hidden><span aria-hidden="true">↓</span> <strong id="reviewDownloadCount">—</strong> downloads</span>
+        <span id="detailDownloadCount" hidden>—</span>
       </div>
       <div class="app-rating-summary" aria-label="Community rating">
         <span class="app-rating-score" id="reviewAverage">—</span>
@@ -166,7 +208,7 @@
     <div class="app-review-list" id="reviewList" aria-live="polite"></div>
   </section>
 
-  <div class="trust-box" id="trustBox"></div>
+  <div class="trust-box" id="trustBox" hidden></div>
 
   <!-- VIDEO ACTIONS -->
   <div style="text-align:center; margin:40px 0;" id="videoActions">
@@ -183,21 +225,36 @@
     <div id="releaseAssetsList" class="app-release-assets"></div>
   </section>
 
-  <!-- SOCIAL ICONS -->
-  <div class="social-section" style="text-align:center; margin:40px 0;">
-    <a href="https://chat.whatsapp.com/I4Wvi5vhWHYGNEfrlwgEMv" target="_blank" rel="noopener noreferrer" style="margin:0 15px;" title="Join Techie Gamer Mods on WhatsApp">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Community" width="45" height="45">
-    </a>
-    <a href="https://t.me/techiegamer10" target="_blank" rel="noopener noreferrer" style="margin:0 15px;" title="Join Techie Gamer Mods on Telegram">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" width="45" height="45">
-    </a>
-  </div>
-
   <!-- RECOMMENDED -->
 </main>
 
 <!-- FOOTER -->
-<footer class="site-footer"><div class="site-footer-inner"><div class="site-footer-brand"><strong>TECHIE GAMER MODS</strong><p>Android apps, games and practical guides.</p></div><nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#apps">Apps</a><a href="index.html#games">Games</a><a href="index.html#tutorials">Tutorials</a><a href="index.html#faq">FAQ</a></nav><small>© 2026 Techie Gamer Mods. All rights reserved.</small></div></footer>
+<footer class="site-footer">
+  <div class="site-footer-inner tgm-footer-grid">
+    <section class="site-footer-brand" aria-labelledby="footerAboutTitle">
+      <strong id="footerAboutTitle">TECHIE GAMER MODS</strong>
+      <p>Android app and game listings, release information and practical guides.</p>
+      <div class="site-footer-links">
+        <a href="index.html#about">About</a>
+        <a href="https://wa.me/2349034211288" target="_blank" rel="noopener noreferrer">Contact</a>
+        <a href="https://wa.me/2349034211288" target="_blank" rel="noopener noreferrer">Request a Mod</a>
+        <a href="https://wa.me/2349034211288" target="_blank" rel="noopener noreferrer">Report</a>
+      </div>
+      <div class="site-footer-social">
+        <a href="https://chat.whatsapp.com/I4Wvi5vhWHYGNEfrlwgEMv" target="_blank" rel="noopener noreferrer">WhatsApp Community</a>
+        <a href="https://t.me/techiegamer10" target="_blank" rel="noopener noreferrer">Telegram Channel</a>
+      </div>
+    </section>
+    <section class="site-footer-sections" aria-labelledby="footerSectionsTitle">
+      <strong id="footerSectionsTitle">Useful Sections</strong>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a><a href="index.html#apps">Apps</a><a href="index.html#games">Games</a>
+        <a href="index.html#tutorials">Tutorials</a><a href="index.html#updates">Updates</a><a href="index.html#faq">FAQ</a>
+      </nav>
+    </section>
+    <small class="site-footer-copyright">© 2026 Techie Gamer Mods. All rights reserved.</small>
+  </div>
+</footer>
 
 <script src="js/pwa.js?v=20261218-2"></script>
 <script src="js/site-config.js"></script>
