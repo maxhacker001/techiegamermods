@@ -909,7 +909,7 @@ n>
       : (app.updated || "—");
 
     // Table
-    document.getElementById("appNameTable").textContent = app.name;
+    document.getElementById("appNameTable").textContent = cleanAppName;
     const developerName = app.publisher || "TECHIE GAMER MODS";
     const developerSearchHref = "index.html?q=" + encodeURIComponent(developerName);
     document.getElementById("appPublisher").textContent = developerName;
@@ -919,8 +919,10 @@ n>
     const genreValue = isTutorial ? (app.genre || "Modding Tutorial") : (app.genre || "Tools");
     document.getElementById("appGenreLink").textContent = genreValue;
     document.getElementById("appGenreLink").href = "index.html#browse/" + encodeURIComponent(app.category || "apps") + "/" + encodeURIComponent(genreValue);
-    document.getElementById("appPackageName").textContent = app.packageName || "Not supplied";
-    document.getElementById("appPackageFact").hidden = !app.packageName;
+    const packageValue = String(app.packageName || "").trim();
+    const hasPackageValue = Boolean(packageValue && !/^not specified$/i.test(packageValue));
+    document.getElementById("appPackageName").textContent = hasPackageValue ? packageValue : "Not supplied";
+    document.getElementById("appPackageFact").hidden = !hasPackageValue;
     document.getElementById("appSizeTable").textContent = isTutorial ? "Watch online" : (app.size || "—");
     document.getElementById("appVersionTable").textContent = isTutorial ? (app.version && app.version !== "—" ? app.version : "Online") : app.version;
     const heroSummary = String(app.description || "")
@@ -932,6 +934,11 @@ n>
       ? (tutorialInfoLines[0] || "Step-by-step video guide")
       : (heroSummary.slice(0, 155) || "Open the listing for release details and compatibility information.");
 
+    const cleanTechnicalValue = value => {
+      const valueText = String(value || "").trim();
+      if (!valueText || /^(?:not specified|legacy catalog import|—)$/i.test(valueText)) return "";
+      return valueText;
+    };
     const extraRows = [
       ["androidMinRow", "appAndroidMin", isTutorial ? "" : app.androidMin],
       ["architectureRow", "appArchitecture", isTutorial ? "" : app.architecture],
@@ -942,7 +949,7 @@ n>
     extraRows.forEach(([rowId, valueId, value]) => {
       const row = document.getElementById(rowId);
       const target = document.getElementById(valueId);
-      const text = String(value || "").trim();
+      const text = cleanTechnicalValue(value);
       if (row && target) {
         row.style.display = text ? "flex" : "none";
         target.textContent = text || "—";
@@ -1051,7 +1058,7 @@ n>
     });
     featuresToShow.forEach(feature => {
       const li = document.createElement('li');
-      li.textContent = feature;
+      li.textContent = String(feature).replace(/\byoutube shorts\b/gi, "YouTube Shorts");
       modFeaturesList.appendChild(li);
     });
 
