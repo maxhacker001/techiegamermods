@@ -8,7 +8,7 @@
     const units = ["B","KB","MB","GB","TB"];
     const i = Math.min(Math.floor(Math.log(n) / Math.log(1024)), units.length - 1);
     const amount = n / Math.pow(1024, i);
-    const label = i ? amount.toFixed(2).replace(/\\.?0+$/, "") : String(Math.round(amount));
+    const label = i ? amount.toFixed(2).replace(/\.?0+$/, "") : String(Math.round(amount));
     return label + " " + units[i];
   };
 
