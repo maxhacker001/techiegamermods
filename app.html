@@ -193,7 +193,7 @@ n>
       </fieldset>
       <textarea id="reviewComment" name="comment" maxlength="1200" placeholder="Write a comment…" aria-label="Write a comment" required></textarea>
       <input class="app-review-honey" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="app-review-status" id="reviewStatus" aria-live="polite">Share a useful, respectful review. Your comment will appear publicly after you send it.</p>
+      <p class="app-review-status" id="reviewStatus" aria-live="polite">Add a rating and comment about this release.</p>
       <button class="app-review-submit" id="reviewSubmit" type="submit">Send review</button>
     </form>
     <p class="app-review-empty" id="reviewUnavailable" hidden>Community reviews are available for releases published in the live catalog.</p>
@@ -284,6 +284,8 @@ n>
       document.getElementById("guideBox").style.display = "none";
       document.getElementById("appPrimaryActions").style.display = "none";
       document.getElementById("appReviews").style.display = "none";
+      document.getElementById("appHelp").hidden = true;
+      document.getElementById("appDataSafety").hidden = true;
       document.querySelectorAll(".app-recommendations").forEach(section => { section.style.display = "none"; });
       document.querySelector(".app-facts-section").style.display = "none";
       document.getElementById("screenshotsGrid").innerHTML = "";
@@ -632,6 +634,10 @@ n>
     const isTutorial = app.category === "tutorials";
     const detailPage = document.querySelector(".app-page");
     detailPage?.classList.toggle("is-tutorial-detail", isTutorial);
+    if (isTutorial) {
+      document.getElementById("appHelp").hidden = true;
+      document.getElementById("appDataSafety").hidden = true;
+    }
     const breadcrumbCategory = document.getElementById("appBreadcrumbCategory");
     const categoryLabel = isTutorial ? "Tutorials" : (app.category === "games" ? "Games" : "Apps");
     const appBreadcrumbGenre = document.getElementById("appBreadcrumbGenre");
