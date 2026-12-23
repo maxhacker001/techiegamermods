@@ -1107,7 +1107,7 @@ n>
 
     const appKey = item => String(item.slug || item.id || "").trim();
     const cleanName = item => String(item.name || "Release").replace(/\s+MOD(?: APK)?$/i, "").trim();
-    const categoryLabel = item => {
+    const candidateCategoryLabel = item => {
       const value = String(item.category || item.category_slug || "").toLowerCase();
       return value === "games" ? "Game" : value === "tutorials" ? "Tutorial" : (item.genre || "App");
     };
